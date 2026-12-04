@@ -1,0 +1,1612 @@
+taxonomies:
+- slug: sparta
+  name: SPARTA Techniques
+  description: Aerospace Corporation SPARTA v4.0.1 space-system adversary tactics, techniques and sub-techniques.
+    The Aerospace Corporation. This work is reproduced and distributed with the permission of The Aerospace
+    Corporation.
+  source_url: https://sparta.aerospace.org/
+  entries:
+  # ST0001 Reconnaissance
+  - external_id: REC-0001
+    title: Gather Spacecraft Design Information
+    description: 'Reconnaissance (ST0001): Threat actors seek a coherent picture of the spacecraft and its
+      supporting ecosystem to reduce uncertainty and plan follow-on actions. Useful design information spans
+      avionics architecture, command and data handling, comms and RF chains, power and thermal control,
+      flight dynamics constraints, payload-to-bus interfaces, redundancy schemes, and ground segment dependencies.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0001/
+  - external_id: REC-0001.01
+    title: Software Design
+    description: 'Reconnaissance (ST0001): Adversaries target knowledge of flight and ground software to
+      identify exploitable seams and to build high-fidelity emulators for rehearsal. Valuable details include
+      RTOS selection and version, process layout, inter-process messaging patterns, memory maps and linker
+      scripts, fault-detection/isolation/recovery logic, mode management and safing behavior, command handlers
+      and table services, bootloaders, patch/update mechanisms, crypto libraries, device drivers, and test
+      harnesses.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0001/01/
+  - external_id: REC-0001.02
+    title: Firmware
+    description: 'Reconnaissance (ST0001): Firmware intelligence covers microcontroller images, programmable
+      logic bitstreams, boot ROM behavior, peripheral configuration blobs, and anti-rollback or secure-boot
+      settings for devices on the bus. Knowing device types, versions, and footprints enables inference
+      of default passwords, debug interfaces (JTAG, SWD, UART), timing tolerances, and error handling under
+      brownout or thermal stress.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0001/02/
+  - external_id: REC-0001.03
+    title: Cryptographic Algorithms
+    description: 'Reconnaissance (ST0001): Adversaries look for the complete crypto picture: algorithms
+      and modes, key types and lifecycles, authentication schemes, counter or time-tag handling, anti-replay
+      windows, link-layer protections, and any differences between uplink and downlink policy.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0001/03/
+  - external_id: REC-0001.04
+    title: Data Bus
+    description: 'Reconnaissance (ST0001): Bus intelligence focuses on which protocols are used (e.g., MIL-STD-1553,
+      SpaceWire, etc.), controller roles, addressing, timings, arbitration, redundancy management, and the
+      location of critical endpoints on each segment.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0001/04/
+  - external_id: REC-0001.05
+    title: Thermal Control System
+    description: 'Reconnaissance (ST0001): Adversaries seek a working map of the thermal architecture and
+      its operating envelopes to anticipate stress points and plan timing for other techniques. Valuable
+      details include passive elements (MLI, coatings, radiators, heat pipes/straps, louvers) and active
+      control (survival and control heaters, thermostats, pumped loops), plus sensor placement, setpoints,
+      deadbands, heater priority tables, and autonomy rules that protect critical hardware during eclipses
+      and anomalies.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0001/05/
+  - external_id: REC-0001.06
+    title: Maneuver & Control
+    description: 'Reconnaissance (ST0001): Threat actors collect details of the guidance, navigation, and
+      control (GNC) stack to predict vehicle response and identify leverage points during station-keeping,
+      momentum management, and anomaly recovery. Useful specifics include propulsion type and layout (monoprop/biprop/electric;
+      thruster locations, minimum impulse bit, plume keep-out zones), reaction wheels/CMGs and desaturation
+      logic, control laws and gains, estimator design (e.g., EKF), timing and synchronization, detumble/safe-mode
+      behaviors, and the full sensor suite (star trackers, sun sensors, gyros/IMUs, GNSS).'
+    reference_url: https://sparta.aerospace.org/technique/REC-0001/06/
+  - external_id: REC-0001.07
+    title: Payload
+    description: 'Reconnaissance (ST0001): Adversaries pursue a clear picture of payload type, operating
+      modes, command set, and data paths to and from the bus and ground. High-value details include vendor
+      and model, operating constraints (thermal, pointing, contamination), mode transition logic, timing
+      of calibrations, safety inhibits and interlocks, firmware/software update paths, data formatting and
+      compression, and any crypto posture differences between payload links and the main command link.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0001/07/
+  - external_id: REC-0001.08
+    title: Power
+    description: 'Reconnaissance (ST0001): Reconnaissance of the electrical power system (EPS) focuses on
+      generation, storage, distribution, and autonomy. Useful details include solar array topology and SADA
+      behavior, MPPT algorithms, array string voltages, eclipse depth assumptions, battery chemistry and
+      configuration, BMS charge/discharge limits and thermal dependencies, PCDU architecture, load-shed
+      priorities, latching current limiters, and survival power rules.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0001/08/
+  - external_id: REC-0001.09
+    title: Fault Management
+    description: 'Reconnaissance (ST0001): Fault management (FDIR/autonomy/safing) materials are a prime
+      reconnaissance target because they encode how the spacecraft detects, classifies, and responds to
+      off-nominal states. Adversaries seek trigger thresholds and persistence timers, voting logic, inhibit
+      and recovery ladders, safe-mode entry/exit criteria, command authority in safed states, watchdog/reset
+      behavior, and any differences between flight and maintenance builds.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0001/09/
+  - external_id: REC-0002
+    title: Gather Spacecraft Descriptors
+    description: 'Reconnaissance (ST0001): Threat actors compile a concise but highly actionable dossier
+      of “who/what/where/when” attributes about the spacecraft and mission. Descriptors include identity
+      elements (mission name, NORAD catalog number, COSPAR international designator, call signs), mission
+      class and operator, country of registry, launch vehicle and date, orbit regime and typical ephemerides,
+      and any publicly filed regulatory artifacts (e.g., ITU/FCC filings).'
+    reference_url: https://sparta.aerospace.org/technique/REC-0002/
+  - external_id: REC-0002.01
+    title: Identifiers
+    description: 'Reconnaissance (ST0001): Adversaries enumerate and correlate all identifiers that uniquely
+      tag the vehicle throughout its lifecycle and across systems. Examples include NORAD/Satellite Catalog
+      numbers, COSPAR designators, mission acronyms, spacecraft serials and bus IDs, regulatory call signs,
+      network addresses used by mission services, and any constellation slot or plane tags.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0002/01/
+  - external_id: REC-0002.02
+    title: Organization
+    description: 'Reconnaissance (ST0001): Threat actors map the human and institutional terrain surrounding
+      the mission to find leverage for phishing, credential theft, invoice fraud, or supply-chain compromise.
+      Targeted details include the owner/operator, prime and subcontractors (bus, payload, ground, launch),
+      key facilities and labs, cloud/SaaS providers, organizational charts, distribution lists, and role/responsibility
+      boundaries for operations, security, and engineering.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0002/02/
+  - external_id: REC-0002.03
+    title: Operations
+    description: 'Reconnaissance (ST0001): Adversaries collect high-level operational descriptors to predict
+      when the mission will be busy, distracted, or temporarily less instrumented. Useful items include
+      CONOPS overviews, daily/weekly activity rhythms, ground pass schedules, DSN or commercial network
+      windows, calibration and maintenance timelines, planned wheel unloads or thruster burns, conjunction-assessment
+      cycles, and anomaly response playbooks at the level of “who acts when.” For constellations, they seek
+      plane/slot assignments, phasing and drift strategies, crosslink usage, and failover rules between
+      vehicles.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0002/03/
+  - external_id: REC-0003
+    title: Gather Spacecraft Communications Information
+    description: 'Reconnaissance (ST0001): Threat actors assemble a detailed picture of the mission’s RF
+      and networking posture across TT&C and payload links. Useful elements include frequency bands and
+      allocations, emission designators, modulation/coding, data rates, polarization sense, Doppler profiles,
+      timing and ranging schemes, link budgets, and expected Eb/N0 margins.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0003/
+  - external_id: REC-0003.01
+    title: Communications Equipment
+    description: 'Reconnaissance (ST0001): Adversaries inventory space and ground RF equipment to infer
+      capabilities, limits, and attack surfaces. On the spacecraft, they seek antenna type and geometry,
+      placement and boresight constraints, polarization, RF front-end chains, transponder type, translation
+      factors, gain control, saturation points, and protective features.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0003/01/
+  - external_id: REC-0003.02
+    title: Commanding Details
+    description: 'Reconnaissance (ST0001): Threat actors study how commands are formed, authorized, scheduled,
+      and delivered. High-value details include the telecommand protocol (e.g., CCSDS TC), framing and CRC/MAC
+      fields, authentication scheme (keys, counters, anti-replay windows), command dictionary/database formats,
+      critical-command interlocks and enable codes, rate and size limits, timetag handling, command queue
+      semantics, and the roles of scripts or procedures that batch actions.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0003/02/
+  - external_id: REC-0003.03
+    title: Mission-Specific Channel Scanning
+    description: 'Reconnaissance (ST0001): Beyond TT&C, many missions expose additional RF or network surfaces:
+      high-rate payload downlinks (e.g., X/Ka-band), user terminals, inter-satellite crosslinks, and hosted-payload
+      channels that may be operated by different organizations.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0003/03/
+  - external_id: REC-0003.04
+    title: Valid Credentials
+    description: 'Reconnaissance (ST0001): Adversaries seek any credential that would let them authenticate
+      as a legitimate actor in space, ground, or supporting cloud networks. Targets include TT&C authentication
+      keys and counters, link-encryption keys, PN codes or spreading sequences, modem and gateway accounts,
+      mission control mission control user and service accounts, station control credentials, VPN and identity-provider
+      tokens, SLE/CSP service credentials, maintenance backdoor accounts, and automation secrets embedded
+      in scripts or CI/CD pipelines.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0003/04/
+  - external_id: REC-0004
+    title: Gather Launch Information
+    description: 'Reconnaissance (ST0001): Adversaries collect structured launch intelligence to forecast
+      when and how mission assets will transition through their most time-compressed, change-prone phase.
+      Useful elements include the launch date/time windows, launch site and range operator, participating
+      organizations (launch provider, integrator, range safety, telemetry networks), vehicle family and
+      configuration, fairing type, and upper-stage restart profiles.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0004/
+  - external_id: REC-0004.01
+    title: Flight Termination
+    description: 'Reconnaissance (ST0001): Threat actors may attempt to learn how the launch vehicle’s flight
+      termination capability is architected and governed, command-destruct versus autonomous flight termination
+      (AFTS), authority chains, cryptographic protections, arming interlocks, inhibit ladders, telemetry
+      indicators, and range rules for safe-flight criteria.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0004/01/
+  - external_id: REC-0005
+    title: Eavesdropping
+    description: 'Reconnaissance (ST0001): Adversaries seek to capture mission communications across terrestrial
+      networks and RF/optical links to reconstruct protocols, extract telemetry, and derive operational
+      rhythms. Collection is most often passive, but may be semi-passive or actively elicited, where the
+      adversary transmits probes or crafted exchanges to provoke identifiable responses from the target
+      rather than waiting to observe them.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0005/
+  - external_id: REC-0005.01
+    title: Uplink Intercept Eavesdropping
+    description: 'Reconnaissance (ST0001): Uplink reconnaissance focuses on capturing the command path from
+      ground to spacecraft to learn telecommand framing, authentication fields, timing, and anti-replay
+      behavior. Valuable artifacts include emission designators, symbol rates, polarization sense, Doppler
+      profiles, and any preambles or ranging tones that gate command acceptance.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0005/01/
+  - external_id: REC-0005.02
+    title: Downlink Intercept
+    description: 'Reconnaissance (ST0001): Downlink collection aims to harvest housekeeping telemetry, event
+      logs, ephemerides, payload data, and operator annotations that reveal system state and procedures.
+      Even when payload content is encrypted, ancillary channels (beacons, health/status, low-rate engineering
+      downlink) can disclose mode transitions, battery and thermal margins, safing events, and next-pass
+      predictions.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0005/02/
+  - external_id: REC-0005.03
+    title: Proximity Operations
+    description: 'Reconnaissance (ST0001): In proximity scenarios, an adversary platform (or co-located
+      payload) attempts to observe emissions and intra-vehicle traffic at close range, RF side-channels,
+      optical/lasercom leakage, and, in extreme cases, electromagnetic emanations consistent with TEMPEST/EMSEC
+      concerns.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0005/03/
+  - external_id: REC-0005.04
+    title: Active Scanning (RF/Optical)
+    description: 'Reconnaissance (ST0001): Active scanning moves beyond passive collection: an adversary
+      transmits or injects probes intended to elicit identifiable responses that reveal frequencies, protocols,
+      or device behavior. Examples include stimulating auto-track or auto-reply beacons, provoking ranging
+      responses, tickling access schemes (TDMA/FDMA bursts), or sending benign-looking frames to observe
+      AGC, saturation, or error counters.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0005/04/
+  - external_id: REC-0006
+    title: Gather FSW Development Information
+    description: 'Reconnaissance (ST0001): Adversaries collect a cradle-to-operations view of how flight
+      software is built, tested, signed, and released. Useful artifacts include architecture docs, source
+      trees and SBOMs, compiler/linker toolchains and flags, RTOS and middleware versions, build scripts,
+      CI/CD pipelines, code-signing workflows, defect trackers, and release notes that describe “as-built”
+      vs. “as-flown” deltas.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0006/
+  - external_id: REC-0006.01
+    title: Development Environment
+    description: 'Reconnaissance (ST0001): Threat actors enumerate the exact environment used to produce
+      flight builds: IDEs and plugins, cross-compilers and SDKs, container images/VMs, environment variables,
+      path conventions, build systems, static libraries, and private package registries.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0006/01/
+  - external_id: REC-0006.02
+    title: Security Testing Tools
+    description: 'Reconnaissance (ST0001): Adversaries study how you test to learn what you don’t test.
+      They inventory static analyzers and coding standards (MISRA/C, CERT, CWE rulesets), dynamic tools
+      (address/UB sanitizers, valgrind-class tools), fuzzers targeted at command parsers and protocols (e.g.,
+      CCSDS TC/TM, payload formats), property-based tests, mutation testing, coverage thresholds, and formal
+      methods applied to mode logic or crypto.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0006/02/
+  - external_id: REC-0007
+    title: Monitor for Safe-Mode Indicators
+    description: 'Reconnaissance (ST0001): Adversaries watch for telltale signs that the spacecraft has
+      entered a safed or survival configuration, typically sun-pointing or torque-limited attitude, reduced
+      payload activity, conservative power/thermal setpoints, and low-rate engineering downlink.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0007/
+  - external_id: REC-0008
+    title: Gather Supply Chain Information
+    description: 'Reconnaissance (ST0001): Threat actors map the end-to-end pathway by which hardware, software,
+      data, and people move from design through AIT, launch, and on-orbit sustainment. They catalog manufacturers
+      and lots, test and calibration houses, logistics routes and waypoints, integrator touchpoints, key
+      certificates and tooling, update and key-loading procedures, and who holds custody at each handoff.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0008/
+  - external_id: REC-0008.01
+    title: Hardware Recon
+    description: 'Reconnaissance (ST0001): Adversaries seek insight into component sources, screening levels,
+      test histories, and configuration states to prepare pre-delivery manipulation of boards and modules.
+      High-value details include ASIC/FPGA part numbers and stepping, security fuses and life-cycle states,
+      JTAG/SWD access policies, secure-boot and anti-rollback configuration, golden bitstream handling,
+      board layouts and test points, conformal coat practices, and acceptance test procedures with allowable
+      tolerances.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0008/01/
+  - external_id: REC-0008.02
+    title: Software Recon
+    description: 'Reconnaissance (ST0001): Threat actors enumerate the software factory: where source lives,
+      how dependencies are pulled, how artifacts are built, signed, stored, and promoted to flight. They
+      inventory repos and access models, CI/CD orchestrators, build containers and base images, package
+      registries, signing services/HSMs, update channels, and the policies that gate promotion (tests, reviews,
+      attestations).'
+    reference_url: https://sparta.aerospace.org/technique/REC-0008/02/
+  - external_id: REC-0008.03
+    title: Known Vulnerabilities
+    description: 'Reconnaissance (ST0001): Adversaries correlate discovered component and software versions
+      with public and private vulnerability sources to assemble a ready exploit catalog. Inputs include
+      CPE/CVE mappings, vendor advisories, CWE-class weaknesses common to selected RTOS/middleware, FPGA
+      IP core errata, cryptographic library issues, and hardware stepping errata that interact with thermal/power
+      regimes.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0008/03/
+  - external_id: REC-0008.04
+    title: Business Relationships
+    description: 'Reconnaissance (ST0001): Threat actors map contractual and operational relationships to
+      identify the weakest well-connected node. They enumerate primes and subs (bus, payload, ground, launch),
+      managed service providers, ground-network operators, cloud/SaaS tenants, testing and calibration labs,
+      logistics and customs brokers, and warranty/repair depots, plus who holds remote access, who moves
+      money, and who approves changes.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0008/04/
+  - external_id: REC-0009
+    title: Gather Mission Information
+    description: 'Reconnaissance (ST0001): Adversaries compile a CONOPS-level portrait of the mission to
+      predict priorities, constraints, and operational rhythms. They harvest stated needs, goals, and performance
+      measures; enumerate key elements/instruments and their duty cycles; and extract mode logic, operational
+      constraints (pointing, keep-outs, contamination, thermal/power margins), and contingency concepts.'
+    reference_url: https://sparta.aerospace.org/technique/REC-0009/
+  # ST0002 Resource Development
+  - external_id: RD-0001
+    title: Acquire Infrastructure
+    description: 'Resource Development (ST0002): Adversaries assemble the people, platforms, and plumbing
+      they will later use to observe, reach, or impersonate mission components. Infrastructure spans RF
+      and optical ground assets (antennas, modems, timing sources, front-ends), compute and storage (on-prem
+      and cloud), network presence (leased ASNs/IP space, VPS fleets, CDN relays), identity fabric (burner
+      accounts, domains, certificates), and fabrication/test environments for hardware and software.'
+    reference_url: https://sparta.aerospace.org/technique/RD-0001/
+  - external_id: RD-0001.01
+    title: Ground Station Equipment
+    description: 'Resource Development (ST0002): Rather than compromising existing stations, adversaries
+      may acquire or assemble their own RF ground stack. Typical building blocks include: steerable mounts
+      with auto-track, time/frequency standards, band-appropriate antennas and feeds, LNAs and filters at
+      the feed, low-loss IF chains, T/R switching, medium/high-power amplifiers with protection and telemetry,
+      and weather protection.'
+    reference_url: https://sparta.aerospace.org/technique/RD-0001/01/
+  - external_id: RD-0001.02
+    title: Commercial Ground Station Services
+    description: 'Resource Development (ST0002): Instead of building dishes, adversaries may rent time on
+      commercial ground networks or cloud-integrated “ground-station-as-a-service.” Access can be obtained
+      legitimately (front companies, weak vetting) or via compromised customer accounts, allowing schedule
+      requests, RF front-end configuration, and data egress through reputable providers.'
+    reference_url: https://sparta.aerospace.org/technique/RD-0001/02/
+  - external_id: RD-0001.03
+    title: Spacecraft
+    description: 'Resource Development (ST0002): A well-resourced actor may field their own spacecraft or
+      hosted payload to gain proximity, visibility, or RF leverage. Small satellites can be launched into
+      nearby planes or phasing orbits to observe emissions, perform spectrum measurements, or test spoofing
+      and denial techniques at short range.'
+    reference_url: https://sparta.aerospace.org/technique/RD-0001/03/
+  - external_id: RD-0001.04
+    title: Launch Facility
+    description: 'Resource Development (ST0002): In practice, adversaries are far more likely to purchase
+      launch services (rideshare slots, hosted-payload opportunities) than to “acquire a launch facility.”
+      Nevertheless, understanding and exploiting launch infrastructure, pads, integration cells, range networks,
+      and control centers, could support resource development (e.g., positioning an asset, staging equipment
+      near range telemetry).'
+    reference_url: https://sparta.aerospace.org/technique/RD-0001/04/
+  - external_id: RD-0002
+    title: Compromise Infrastructure
+    description: 'Resource Development (ST0002): Rather than purchasing or renting assets, adversaries compromise
+      existing infrastructure, mission-owned, third-party, or shared, to obtain ready-made reach into space,
+      ground, or cloud environments with the benefit of plausible attribution.'
+    reference_url: https://sparta.aerospace.org/technique/RD-0002/
+  - external_id: RD-0002.01
+    title: Mission-Operated Ground System
+    description: 'Resource Development (ST0002): Compromising a mission’s own ground system grants the adversary
+      preconfigured access to TT&C and automation. High-value targets include operator workstations, mission
+      control servers, procedure libraries, scheduler/orchestration services, key-loading tools and HSMs,
+      antenna control systems, timing/distribution, and RF modems/baseband units.'
+    reference_url: https://sparta.aerospace.org/technique/RD-0002/01/
+  - external_id: RD-0002.02
+    title: 3rd Party Ground System
+    description: 'Resource Development (ST0002): Third-party networks (commercial ground stations, hosted
+      modems, cloud-integrated ground-station services) present attractive stepping-stones: they already
+      have vetted RF chains, globally distributed apertures, and trusted IP space.'
+    reference_url: https://sparta.aerospace.org/technique/RD-0002/02/
+  - external_id: RD-0002.03
+    title: 3rd-Party Spacecraft
+    description: 'Resource Development (ST0002): By compromising another operator’s spacecraft, or a hosted
+      payload, an adversary can gain proximity, sensing, and relay capabilities that are costly to build
+      from scratch and difficult to attribute. With control of an on-orbit asset, the actor may conduct
+      local spectrum measurement and traffic analysis, attempt selective interference or spoofing at short
+      range, or probe crosslinks and gateways where payload networks bridge to buses.'
+    reference_url: https://sparta.aerospace.org/technique/RD-0002/03/
+  - external_id: RD-0003
+    title: Obtain Cyber Capabilities
+    description: 'Resource Development (ST0002): Adversaries acquire ready-made tools, code, and knowledge
+      so they can move faster and with lower attribution when operations begin. Capabilities span commodity
+      malware and loaders, bespoke implants for mission control mission control and ground enclaves, privilege-escalation
+      and lateral-movement kits, SDR/codec stacks for TT&C and payload links, fuzzers and protocol harnesses,
+      exploit chains for RTOS/middleware and ground services, and databases of configuration playbooks from
+      prior intrusions.'
+    reference_url: https://sparta.aerospace.org/technique/RD-0003/
+  - external_id: RD-0003.01
+    title: Exploit/Payload
+    description: 'Resource Development (ST0002): Threat actors obtain or adapt exploits (the trigger) and
+      payloads (the action after exploitation) for space, ground, and cloud components. Targets include
+      flight software parsers and table loaders, bootloaders and patch/update handlers, bus gateways, payload
+      controllers, and ground services.'
+    reference_url: https://sparta.aerospace.org/technique/RD-0003/01/
+  - external_id: RD-0003.02
+    title: Cryptographic Keys
+    description: 'Resource Development (ST0002): Adversaries seek any cryptographic material that confers
+      command or decryption authority: uplink authentication/MAC keys and counters, link-encryption/session
+      keys and KEKs, loading/transfer keys for HSMs, PN/spreading codes, modem credentials, and station
+      or crosslink keys.'
+    reference_url: https://sparta.aerospace.org/technique/RD-0003/02/
+  - external_id: RD-0004
+    title: Stage Capabilities
+    description: 'Resource Development (ST0002): Before execution, adversaries prepare the ground, literally
+      and figuratively. They upload tooling, exploits, procedures, and datasets to infrastructure they own
+      or have compromised, wire up C2 and telemetry pipelines, and pre-configure RF/baseband chains and
+      protocol stacks to match mission parameters.'
+    reference_url: https://sparta.aerospace.org/technique/RD-0004/
+  - external_id: RD-0004.01
+    title: Identify/Select Delivery Mechanism
+    description: 'Resource Development (ST0002): Adversaries select the pathway that best balances effect,
+      risk, bandwidth, and attribution. Options include over-the-air telecommand injection on TT&C links,
+      manipulation of payload downlinks or user terminals, abuse of crosslinks or gateways, pivoting through
+      commercial ground networks, or pushing malicious updates via supply-chain paths (software, firmware,
+      bitstreams).'
+    reference_url: https://sparta.aerospace.org/technique/RD-0004/01/
+  - external_id: RD-0004.02
+    title: Upload Exploit/Payload
+    description: 'Resource Development (ST0002): Having chosen a path, adversaries pre-position the specific
+      packages and procedures they intend to use: binary exploits, malicious tables and ephemerides, patch
+      images, modem profiles, and operator macros that chain actions.'
+    reference_url: https://sparta.aerospace.org/technique/RD-0004/02/
+  - external_id: RD-0005
+    title: Obtain Non-Cyber Capabilities
+    description: 'Resource Development (ST0002): Adversaries may pursue non-cyber counterspace means to
+      create access, leverage, or effects that complement cyber operations. These capabilities span kinetic
+      physical (e.g., direct-ascent or co-orbital interceptors and attacks on ground segments), non-kinetic
+      physical (e.g., lasers, high-power microwave/EMP), and electronic warfare (jamming and spoofing).'
+    reference_url: https://sparta.aerospace.org/technique/RD-0005/
+  - external_id: RD-0005.01
+    title: Launch Services
+    description: 'Resource Development (ST0002): Rather than “owning a pad,” a realistic path is purchasing
+      launch services (rideshare, hosted payload) to place inspection or relay assets where they confer
+      RF, optical, or proximity advantage. Launch providers deliver integration, testing, and scheduling;
+      an actor can use benign mission covers to field small satellites that measure local spectrum, perform
+      on-orbit characterization of target emissions, or support later rendezvous and proximity operations.'
+    reference_url: https://sparta.aerospace.org/technique/RD-0005/01/
+  - external_id: RD-0005.02
+    title: Non-Kinetic Physical ASAT
+    description: 'Resource Development (ST0002): Non-kinetic physical ASATs damage or degrade without contact,
+      typically via directed energy or intense electromagnetic effects. Ground- or space-based lasers can
+      dazzle or blind optical sensors; high-power microwave or related electromagnetic systems can disrupt
+      or permanently damage susceptible electronics; some concepts aim to generate broader electromagnetic
+      effects.'
+    reference_url: https://sparta.aerospace.org/technique/RD-0005/02/
+  - external_id: RD-0005.03
+    title: Kinetic Physical ASAT
+    description: 'Resource Development (ST0002): Kinetic capabilities physically strike space or ground
+      elements. In space, direct-ascent systems launch from Earth to intercept a satellite on orbit; co-orbital
+      systems maneuver in space to approach and impact a target.'
+    reference_url: https://sparta.aerospace.org/technique/RD-0005/03/
+  - external_id: RD-0005.04
+    title: Electronic ASAT
+    description: 'Resource Development (ST0002): Electronic ASAT attacks target the communications lifelines
+      of space systems rather than their structures: jamming raises the noise floor to deny service; spoofing
+      crafts believable but false signals (navigation, timing, or control).'
+    reference_url: https://sparta.aerospace.org/technique/RD-0005/04/
+  # ST0003 Initial Access
+  - external_id: IA-0001
+    title: Compromise Supply Chain
+    description: 'Initial Access (ST0003): Adversaries achieve first execution before the spacecraft ever
+      flies by inserting malicious code, data, or configuration during manufacturing, integration, or delivery.
+      Targets include software sources and dependencies, build systems and compilers, firmware/bitstreams
+      for MCUs and FPGAs, configuration tables, test vectors, and off-the-shelf avionics.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0001/
+  - external_id: IA-0001.01
+    title: Software Dependencies & Development Tools
+    description: 'Initial Access (ST0003): This technique targets what developers import and the tools that
+      transform source into flight binaries. Methods include dependency confusion and typosquatting, poisoned
+      container/base images, malicious IDE plugins, and compromised compilers, linkers, or build runners
+      that subtly alter output.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0001/01/
+  - external_id: IA-0001.02
+    title: Software Supply Chain
+    description: 'Initial Access (ST0003): Here the manipulation targets software delivered to flight or
+      ground systems: altering source before build, swapping signed binaries at distribution edges, subverting
+      update metadata, or using stolen signing keys to issue malicious patches.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0001/02/
+  - external_id: IA-0001.03
+    title: Hardware Supply Chain
+    description: 'Initial Access (ST0003): Adversaries alter boards, modules, or programmable logic prior
+      to delivery to create latent access or reliability sabotage. Tactics include inserting hardware Trojans
+      in ASIC/FPGA designs, modifying bitstreams or disabling security fuses, leaving debug interfaces (JTAG/SWD/UART)
+      active, substituting near-spec counterfeits, or embedding parts that fail after specific environmental
+      or temporal conditions (“time-bomb” components).'
+    reference_url: https://sparta.aerospace.org/technique/IA-0001/03/
+  - external_id: IA-0002
+    title: Compromise Software Defined Radio
+    description: 'Initial Access (ST0003): Adversaries target SDR-based transceivers and payload radios
+      because reconfigurable waveforms, FPGA bitstreams, and software flowgraphs create programmable footholds.
+      Manipulation can occur in the radio’s development pipeline (toolchains, out-of-tree modules), at integration
+      (loading of bitstreams, DSP coefficients, calibration tables), or in service via update channels that
+      deliver new waveforms or patches.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0002/
+  - external_id: IA-0003
+    title: Crosslink via Compromised Neighbor
+    description: 'Initial Access (ST0003): Where spacecraft exchange data over inter-satellite links (RF
+      or optical), a compromise on one vehicle can become a bridgehead to others. Threat actors exploit
+      crosslink trust: shared routing, time distribution, service discovery, or gateway functions that forward
+      commands and data between vehicles and ground.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0003/
+  - external_id: IA-0004
+    title: Secondary/Backup Communication Channel
+    description: 'Initial Access (ST0003): Adversaries pursue alternative paths to the spacecraft that differ
+      from the primary TT&C in configuration, monitoring, or authentication. Examples include backup MOC/ground
+      networks, contingency TT&C chains, maintenance or recovery consoles, low-rate emergency beacons, and
+      secondary receivers or antennas on the vehicle.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0004/
+  - external_id: IA-0004.01
+    title: Ground Station
+    description: 'Initial Access (ST0003): Threat actors may target the backup ground segment, standby MOC
+      sites, alternate commercial stations, or contingency chains held in reserve. Threat actors establish
+      presence on the backup path (operator accounts, scheduler/orchestration, modem profiles, antenna control)
+      and then exploit moments when operations shift: planned exercises, maintenance at the primary site,
+      weather diversions, or failover during anomalies.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0004/01/
+  - external_id: IA-0004.02
+    title: Receiver
+    description: 'Initial Access (ST0003): Threat actors may target the spacecraft’s secondary (backup)
+      RF receive path, often a differently sourced radio, alternate antenna/feed, or cross-strapped front
+      end that is powered or enabled under specific modes. Threat actors map when the backup comes into
+      play (safing, antenna obscuration, maintenance, link degradation) and what command dictionaries, framing,
+      or authentication it expects.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0004/02/
+  - external_id: IA-0005
+    title: Rendezvous & Proximity Operations
+    description: 'Initial Access (ST0003): Adversaries may execute a sequence of orbital maneuvers to co-orbit
+      and approach a target closely enough for local sensing, signaling, or physical interaction. Proximity
+      yields advantages that are difficult to achieve from Earth: high signal-to-noise for interception,
+      narrowly targeted interference or spoofing, observation of attitude/thermal behavior, and, if interfaces
+      exist, opportunities for mechanical mating.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0005/
+  - external_id: IA-0005.01
+    title: Compromise Emanations
+    description: 'Initial Access (ST0003): With a local vantage point, an adversary analyzes unintentional
+      emissions to infer sensitive information. Crypto modules, command decoders, and main bus controllers
+      can emit patterns correlated with key use, counter updates, or command parsing.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0005/01/
+  - external_id: IA-0005.02
+    title: Docked Vehicle / OSAM
+    description: 'Initial Access (ST0003): Docking, berthing, or service capture during on-orbit servicing,
+      assembly, and manufacturing (OSAM) creates a high-trust bridge between vehicles. Threat actors exploit
+      this moment, either by pre-positioning code on a servicing vehicle or by manipulating ground updates
+      to it, so that, once docked, lateral movement occurs across the mechanical/electrical interface.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0005/02/
+  - external_id: IA-0005.03
+    title: Proximity Grappling
+    description: 'Initial Access (ST0003): In this variant, the attacker employs a capture mechanism (robotic
+      arm, grappling fixture, magnetic or mechanical coupler) to establish physical contact without full
+      docking. Once grappled, covers can be manipulated, temporary umbilicals attached, or exposed test
+      points engaged; if design provisions exist (service ports, checkout connectors, external debug pads),
+      these become direct pathways to device programming interfaces (e.g., JTAG/SWD/UART), mass-storage
+      access, or maintenance command sets.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0005/03/
+  - external_id: IA-0006
+    title: Compromise Hosted Payload
+    description: 'Initial Access (ST0003): Adversaries target hosted payloads as an alternate doorway into
+      the host spacecraft. Hosted payloads often expose their own command sets, file services, and telemetry
+      paths, sometimes via the host’s TT&C chain, sometimes through a parallel ground infrastructure under
+      different operational control.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0006/
+  - external_id: IA-0007
+    title: Compromise Ground System
+    description: 'Initial Access (ST0003): Compromising the ground segment gives an adversary the most direct
+      path to first execution against a spacecraft. Ground systems encompass operator workstations and mission
+      control mission control software, scheduling/orchestration services, front-end processors and modems,
+      antenna control, key-loading tools and HSMs, data gateways (SLE/CSP), identity providers, and cloud-hosted
+      mission services.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0007/
+  - external_id: IA-0007.01
+    title: Compromise On-Orbit Update
+    description: 'Initial Access (ST0003): Adversaries may target the pipeline that produces and transmits
+      updates to an on-orbit vehicle. Manipulation points include source repositories and configuration
+      tables, build and packaging steps that generate images or differential patches, staging areas on ground
+      servers, update metadata (versions, counters, manifests), and the transmission process itself.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0007/01/
+  - external_id: IA-0007.02
+    title: Malicious Commanding via Valid GS
+    description: 'Initial Access (ST0003): Adversaries may use a compromised, mission-owned ground system
+      to transmit legitimate-looking commands to the target spacecraft. Because the ground equipment is
+      already configured for the mission, correct waveforms, framing, dictionaries, and scheduling, the
+      attacker’s traffic blends with routine operations.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0007/02/
+  - external_id: IA-0008
+    title: Rogue External Entity
+    description: 'Initial Access (ST0003): Adversaries obtain a foothold by interacting with the spacecraft
+      from platforms outside the authorized ground architecture. A “rogue external entity” is any actor-controlled
+      transmitter, platform, or node, ground, maritime, airborne, or space-based.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0008/
+  - external_id: IA-0008.01
+    title: Rogue Ground Station
+    description: 'Initial Access (ST0003): Adversaries may field their own ground system, transportable
+      or fixed, to transmit and receive mission-compatible signals. A typical setup couples steerable apertures
+      and GPS-disciplined timing with SDR/modems configured for the target’s bands, modulation/coding, framing,
+      and beacon structure.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0008/01/
+  - external_id: IA-0008.02
+    title: Rogue Spacecraft
+    description: 'Initial Access (ST0003): Adversaries may employ their own satellite or hosted payload
+      to achieve proximity and a privileged RF geometry. After phasing into the appropriate plane or drift
+      orbit, the rogue vehicle operates as a local peer: emitting narrow-beam or crosslink-compatible signals,
+      relaying user-channel traffic that the target will honor, or advertising services that appear to originate
+      from a trusted neighbor.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0008/02/
+  - external_id: IA-0008.03
+    title: ASAT/Counterspace Weapon
+    description: 'Initial Access (ST0003): Adversaries leverage counterspace platforms to create conditions
+      under which initial execution becomes possible or to impose effects directly. Electronic warfare systems
+      can jam or spoof links so that the target shifts to contingency channels or accepts crafted navigation/control
+      signals; directed-energy systems can dazzle sensors or upset electronics, shaping mode transitions
+      and autonomy responses; kinetic or contact-capable systems can enable mechanical interaction that
+      exposes maintenance or debug paths.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0008/03/
+  - external_id: IA-0009
+    title: Trusted Relationship
+    description: 'Initial Access (ST0003): Adversaries obtain first execution by riding connections that
+      the mission already trusts, formal interconnections with partners, vendors, and user communities.
+      Once a third party is compromised, the actor inherits that entity’s approved routes into mission enclaves:
+      VPNs and jump hosts into ground networks, API keys into cloud tenants, automated file drops that feed
+      command or update pipelines, and collaboration spaces where procedures and dictionaries circulate.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0009/
+  - external_id: IA-0009.01
+    title: Mission Collaborator (academia, international, etc.)
+    description: 'Initial Access (ST0003): Missions frequently depend on distributed teams, instrument builders
+      at universities, science operations centers, and international partners, connected by data portals,
+      shared repositories, and federated credentials. A compromise of a collaborator yields access to telescience
+      networks, analysis pipelines, instrument commanding tools, and file exchanges that deliver ephemerides,
+      calibration products, procedures, or configuration tables into mission workflows.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0009/01/
+  - external_id: IA-0009.02
+    title: Vendor
+    description: 'Initial Access (ST0003): Vendors that design, integrate, or support mission systems often
+      hold elevated, persistent routes into operations: remote administration of ground software and modems,
+      access to identity providers and license servers, control of cloud-hosted services, and authority
+      to deliver firmware, bitstreams, or patches.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0009/02/
+  - external_id: IA-0009.03
+    title: User Segment
+    description: 'Initial Access (ST0003): The “user segment” encompasses end users and their equipment
+      that interact with mission services, SATCOM terminals, customer ground gateways, tasking portals,
+      and downstream processing pipelines for delivered data. Where these environments interconnect with
+      mission cores, a compromised user domain becomes a springboard.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0009/03/
+  - external_id: IA-0010
+    title: Unauthorized Access During Safe-Mode
+    description: 'Initial Access (ST0003): Adversaries time their first execution to coincide with safe-mode,
+      when the vehicle prioritizes survival and recovery. In many designs, safe-mode reconfigures attitude,
+      reduces payload activity, lowers data rates, and enables contingency dictionaries or maintenance procedures
+      that are dormant in nominal operations.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0010/
+  - external_id: IA-0011
+    title: Auxiliary Device Compromise
+    description: 'Initial Access (ST0003): Adversaries abuse peripherals and removable media that the spacecraft
+      (or its support equipment) ingests during development, I&T, or on-orbit operations. Small satellites
+      and hosted payloads frequently expose standard interfaces, USB, UART, Ethernet, SpaceWire, CAN, or
+      mount removable storage for loading ephemerides, tables, configuration bundles, or firmware.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0011/
+  - external_id: IA-0012
+    title: Assembly, Test, and Launch Operation Compromise
+    description: 'Initial Access (ST0003): Assembly, Test, and Launch Operation (ATLO) concentrates people,
+      tools, and authority while components first exchange real traffic across flight interfaces. Test controllers,
+      EGSE, simulators, flatsats, loaders, and data recorders connect to the same buses and command paths
+      that will exist on orbit.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0012/
+  - external_id: IA-0013
+    title: Compromise Host Spacecraft
+    description: 'Initial Access (ST0003): The inverse of "IA-0006: Compromise Hosted Payload", this technique
+      describes adversaries that are targeting a hosted payload, the host space vehicle (SV) can serve as
+      an initial access vector to compromise the payload through vulnerabilities in the SV''s onboard systems,
+      communication interfaces, or software.'
+    reference_url: https://sparta.aerospace.org/technique/IA-0013/
+  # ST0004 Execution
+  - external_id: EX-0001
+    title: Replay
+    description: 'Execution (ST0004): Replay is the re-transmission of previously captured traffic, over
+      RF links, crosslinks, or internal buses, to elicit the same processing and effects a second time.
+      Adversaries first observe and record authentic exchanges (telecommands, ranging/acquisition frames,
+      housekeeping telemetry acknowledgments, bus messages), then resend them within acceptance conditions
+      that the system recognizes, matching link geometry, timetags, counters, or mode states.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0001/
+  - external_id: EX-0001.01
+    title: Command Packets
+    description: 'Execution (ST0004): Threat actors may resend authentic-looking telecommands that were
+      previously accepted by the spacecraft. Captures may include whole command PDUs with framing, CRC/MAC,
+      counters, and timetags intact, or they may be reconstructed from operator tooling and procedure logs.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0001/01/
+  - external_id: EX-0001.02
+    title: Bus Traffic Replay
+    description: 'Execution (ST0004): Instead of the RF path, the attacker targets internal command/data
+      handling by injecting or retransmitting messages on the spacecraft bus (e.g., 1553, SpaceWire, custom).
+      Because many subsystems act on the latest message or on message rate rather than on uniqueness, a
+      flood of historical yet well-formed frames can consume bandwidth, starve critical publishers, or cause
+      subsystems to perform the same action repeatedly.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0001/02/
+  - external_id: EX-0002
+    title: Position, Navigation, and Timing (PNT) Geofencing
+    description: 'Execution (ST0004): Malware or implanted procedures execute only when the spacecraft’s
+      state meets geometric and temporal criteria. Triggers can be defined in orbital elements, inertial
+      or Earth-fixed coordinates, relative geometry, lighting conditions, or time references.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0002/
+  - external_id: EX-0003
+    title: Modify Authentication Process
+    description: 'Execution (ST0004): The adversary alters how the spacecraft validates authority so that
+      future inputs are accepted on their terms. Modifications can target code (patching flight binaries,
+      hot-patching functions in memory, hooking command handlers), data (changing key identifiers, policy
+      tables, or counter initialization), or control flow (short-circuiting MAC checks, widening anti-replay
+      windows, bypassing interlocks on specific opcodes).'
+    reference_url: https://sparta.aerospace.org/technique/EX-0003/
+  - external_id: EX-0004
+    title: Compromise Boot Memory
+    description: 'Execution (ST0004): The attacker manipulates memory and configuration used in the earliest
+      stages of boot so that their code runs before normal protections and integrity checks take hold. Targets
+      include boot ROM vectors, first-stage/second-stage bootloaders, boot configuration words and strap
+      pins, one-time-programmable (OTP) fuses, non-volatile images in flash/EEPROM, and scratch regions
+      copied into RAM during cold start.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0004/
+  - external_id: EX-0005
+    title: Exploit Hardware/Firmware Corruption
+    description: 'Execution (ST0004): The adversary achieves execution or effect beneath the software stack,
+      in device firmware, programmable logic, or the hardware itself, either by corrupting that layer or
+      by driving it through interfaces that function exactly as designed.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0005/
+  - external_id: EX-0005.01
+    title: Design Flaws
+    description: 'Execution (ST0004): Threat actors may exploit inherent properties or errata in the hardware/logic
+      design rather than injecting new code. Levers include undocumented or weakly specified behaviors (scan
+      chains, test modes, debug straps), counter/timer rollovers and wraparound, interrupt storms and priority
+      inversions, MMU/TLB corner cases, DMA engines that can write outside intended buffers, and bus arbitration
+      or clock-domain crossing issues that permit stale or reordered writes.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0005/01/
+  - external_id: EX-0005.02
+    title: Malicious Use of Hardware Commands
+    description: 'Execution (ST0004): Threat actors may issue low-level device or maintenance commands that
+      act directly on hardware, bypassing much of the high-level command mediation. These may be memory-mapped
+      register writes forwarded over the bus, vendor-specific instrument/control opcodes, built-in-test
+      and calibration modes, boot-mode or fuse-programming sequences, file/sector operations to on-board
+      non-volatile stores, or actuator primitives for wheels, thrusters, motors, heaters, and RF chains.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0005/02/
+  - external_id: EX-0006
+    title: Disable/Bypass Encryption
+    description: 'Execution (ST0004): The adversary alters how confidentiality or integrity is applied so
+      traffic or data is processed in clear or with weakened protection. Paths include toggling configuration
+      flags that place links or storage into maintenance/test modes; forcing algorithm “fallbacks” or null
+      ciphers; downgrading negotiated suites or keys; manipulating anti-replay/counter state so checks are
+      skipped; substituting crypto libraries or tables during boot/update; and selecting alternate routes
+      that carry the same content without encryption.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0006/
+  - external_id: EX-0007
+    title: Trigger Single Event Upset
+    description: 'Execution (ST0004): The attacker induces or opportunistically exploits a single-event
+      upset (SEU), a transient bit flip or latch disturbance in logic or memory, so that software executes
+      in a state advantageous to the attack. SEUs arise when charge is deposited at sensitive nodes by energetic
+      particles or intense electromagnetic stimuli.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0007/
+  - external_id: EX-0008
+    title: Time Synchronized Execution
+    description: 'Execution (ST0004): Malicious logic is arranged to run at precise times derived from onboard
+      clocks or distributed time sources. The trigger may be absolute or relative.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0008/
+  - external_id: EX-0008.01
+    title: Absolute Time Sequences
+    description: 'Execution (ST0004): Execution is keyed to a fixed wall-clock timestamp or epoch, independent
+      of current vehicle state. The implant watches a trusted time source, GNSS-derived time, crosslink-distributed
+      network time, oscillator-disciplined UTC/TAI, or mission elapsed time anchored at activation, and
+      triggers exactly at a programmed date/time.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0008/01/
+  - external_id: EX-0008.02
+    title: Relative Time Sequences
+    description: 'Execution (ST0004): Execution is keyed to elapsed time since a reference event. The implant
+      latches a start point, boot, reset, safing entry/exit, receipt of a particular telemetry/command pattern,
+      achievement of sun-pointing, and arms a countdown or set of offsets (“N seconds after event,” “repeat
+      every M cycles”).'
+    reference_url: https://sparta.aerospace.org/technique/EX-0008/02/
+  - external_id: EX-0009
+    title: Exploit Code Flaws
+    description: 'Execution (ST0004): The adversary executes actions on-board by abusing defects in software
+      that runs on the vehicle, ranging from application logic in flight software to libraries, drivers,
+      and supporting services. Outcomes range from arbitrary code execution and privilege escalation to
+      silent logic manipulation (e.g., bypassing interlocks, suppressing alarms) that appears operationally
+      plausible.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0009/
+  - external_id: EX-0009.01
+    title: Flight Software
+    description: 'Execution (ST0004): Flight software presents rich attack surface where mission-specific
+      parsing and autonomy live. Vulnerable components include command and telemetry handlers, table loaders,
+      file transfer services, mode management and safing logic, payload control applications, and gateway
+      processes that bridge payload and bus protocols.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0009/01/
+  - external_id: EX-0009.02
+    title: Operating System
+    description: 'Execution (ST0004): At the OS layer, the attacker targets primitives that schedule work
+      and mediate hardware. Modern spacecraft, particularly small satellites, increasingly rely on Linux-based
+      operating systems (e.g., Yocto-derived distributions) rather than traditional RTOSes, significantly
+      expanding the applicable attack surface to include techniques documented in MITRE ATT&CK for Linux
+      - https://attack.mitre.org/matrices/enterprise/linux/ .'
+    reference_url: https://sparta.aerospace.org/technique/EX-0009/02/
+  - external_id: EX-0009.03
+    title: Known Vulnerability (COTS/FOSS)
+    description: 'Execution (ST0004): Using knowledge of the software composition on-board, the adversary
+      maps components and versions to publicly or privately known defects and then crafts inputs to trigger
+      them. Typical targets include standard libraries (libc, STL), cryptographic and compression libraries,
+      protocol stacks (CCSDS implementations, IP over space links, SpaceWire bridges), filesystems and parsers
+      (FITS/CCSDS packetization, custom table formats), and vendor SDKs for radios, sensors, or payloads.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0009/03/
+  - external_id: EX-0010
+    title: Malicious Code
+    description: 'Execution (ST0004): The adversary achieves on-board effects by introducing executable
+      logic that runs on the vehicle, either native binaries and scripts, injected shellcode, or “data payloads”
+      that an interpreter treats as code (e.g., procedure languages, table-driven automations).'
+    reference_url: https://sparta.aerospace.org/technique/EX-0010/
+  - external_id: EX-0010.01
+    title: Ransomware
+    description: 'Execution (ST0004): Ransomware on a spacecraft encrypts data or critical configuration
+      so that nominal operations can no longer proceed without the attacker’s cooperation. Targets include
+      mass-memory file stores (engineering telemetry, payload data), configuration and command tables, event
+      logs, on-board ephemerides, and even intermediate buffers used by downlink pipelines.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0010/01/
+  - external_id: EX-0010.02
+    title: Wiper Malware
+    description: 'Execution (ST0004): Wipers deliberately destroy or irreversibly corrupt data and, in some
+      cases, executable images to impair or end mission operations. Destructive routines may overwrite with
+      patterns or pseudorandom data, repeatedly reformat volumes, trigger wear mechanisms on non-volatile
+      memory, or manipulate low-level translation layers so recovery tools see a blank or inconsistent device.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0010/02/
+  - external_id: EX-0010.03
+    title: Rootkit
+    description: 'Execution (ST0004): A rootkit hides the presence and activity of other malicious components
+      by interposing on the mechanisms that report system state. On spacecraft this can occur within flight
+      software processes, at OS kernel level, inside separation kernels/hypervisors, or down in system firmware
+      where drivers and initialization routines run.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0010/03/
+  - external_id: EX-0010.04
+    title: Bootkit
+    description: 'Execution (ST0004): A bootkit positions itself in the pre-OS boot chain so that it executes
+      before normal integrity checks and can shape what the system subsequently trusts. After seizing early
+      control, the bootkit can redirect image selection, patch kernels or flight binaries in memory, adjust
+      device trees and driver tables, or install hooks that persist across warm resets.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0010/04/
+  - external_id: EX-0010.05
+    title: On-Board Process Injection
+    description: 'Execution (ST0004): Adversaries may inject malicious code into trusted onboard software
+      processes in order to execute arbitrary functionality within the context of legitimate spacecraft
+      software. Targeted processes may include flight software tasks, operating system services, telemetry
+      handlers, middleware, communication daemons, scheduler services, device drivers, or other mission-critical
+      runtime components.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0010/05/
+  - external_id: EX-0011
+    title: Exploit Reduced Protections During Safe-Mode
+    description: 'Execution (ST0004): The adversary times on-board actions to the period when the vehicle
+      is in safe-mode and operating with altered guardrails. In many designs, safe-mode enables contingency
+      command dictionaries, activates alternate receivers or antennas, reduces data rates, and prioritizes
+      survival behaviors (sun-pointing, thermal/power conservation).'
+    reference_url: https://sparta.aerospace.org/technique/EX-0011/
+  - external_id: EX-0012
+    title: Modify On-Board Values
+    description: 'Execution (ST0004): The attacker alters live or persistent data that the spacecraft uses
+      to make decisions and route work. Targets include device and control registers, parameter and limit
+      tables, internal routing/subscriber maps, schedules and timelines, priority/QoS settings, watchdog
+      and timer values, autonomy/FDIR rule tables, ephemeris and attitude references, and power/thermal
+      setpoints.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0012/
+  - external_id: EX-0012.01
+    title: Registers
+    description: 'Execution (ST0004): Threat actors may target the internal registers of the victim spacecraft
+      in order to modify specific values as the FSW is functioning or prevent certain subsystems from working.
+      Most aspects of the spacecraft rely on internal registers to store important data and temporary values.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0012/01/
+  - external_id: EX-0012.02
+    title: Internal Routing Tables
+    description: 'Execution (ST0004): Threat actors may rewrite the maps that tell software where to send
+      and receive things. In publish/subscribe or message-queued flight frameworks, tables map message IDs
+      to subscribers, opcodes to handlers, and pipes to processes; at interfaces, address/port maps define
+      how traffic traverses bridges and gateways (e.g., SpaceWire node/port routes, 1553 RT/subaddress mappings,
+      CAN IDs).'
+    reference_url: https://sparta.aerospace.org/technique/EX-0012/02/
+  - external_id: EX-0012.03
+    title: Memory Write/Loads
+    description: 'Execution (ST0004): The adversary uses legitimate direct-memory commands or load services
+      to place chosen bytes at chosen addresses. Many spacecraft support raw read/write operations, block
+      loads into RAM or non-volatile stores, and table/file loaders that copy content into working memory.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0012/03/
+  - external_id: EX-0012.04
+    title: App/Subscriber Tables
+    description: 'Execution (ST0004): In publish/subscribe flight frameworks, applications and subsystems
+      register interest in specific message classes via subscriber (or application) tables. These tables
+      map message IDs/topics to subscribers, define delivery pipes/queues, and often include filters, priorities,
+      and rate limits.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0012/04/
+  - external_id: EX-0012.05
+    title: Scheduling Algorithm
+    description: 'Execution (ST0004): Spacecraft typically rely on real-time scheduling, fixed-priority
+      or deadline/periodic schemes, driven by timers, tick sources, and per-task parameters. Threat actors
+      target these parameters and associated tables to skew execution order and timing.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0012/05/
+  - external_id: EX-0012.06
+    title: Science/Payload Data
+    description: 'Execution (ST0004): Payload data, and the metadata that gives it meaning, can be altered
+      in place to steal value, mislead users, or degrade mission outputs. Targets include raw detector frames,
+      packetized Level-0 streams, onboard preprocessed products, and file catalogs/directories on mass memory.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0012/06/
+  - external_id: EX-0012.07
+    title: Propulsion Subsystem
+    description: 'Execution (ST0004): Propulsion relies on parameters and sensed values that govern burns,
+      pressure management, and safing. Editable items include thruster calibration and minimum impulse bit,
+      valve timing and duty limits, inhibit masks, delta-V tables, plume keep-out constraints, tank pressure/temperature
+      thresholds, leak-detection limits, and momentum-management coupling with attitude control.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0012/07/
+  - external_id: EX-0012.08
+    title: Attitude Determination & Control Subsystem
+    description: 'Execution (ST0004): ADCS depends on tightly coupled models and parameters: star-tracker
+      catalogs and masks, sensor alignments and bias terms, gyro scale factors and drift rates, estimator
+      covariances and process/measurement noise, controller gains and saturation limits, wheel/CMG torque
+      constants, magnetic torquer maps, and sun sensor thresholds.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0012/08/
+  - external_id: EX-0012.09
+    title: Electrical Power Subsystem
+    description: 'Execution (ST0004): Adversaries alter parameters and sensed values that govern power generation,
+      storage, and distribution so the spacecraft draws or allocates energy in harmful ways. Editable items
+      include bus voltage/current limits, MPPT setpoints and sweep behavior, array and SADA modes, battery
+      charge/discharge thresholds and temperature derates, state-of-charge estimation constants, latching
+      current limiter (LCL) trip/retry settings, load-shed priorities, heater duty limits, and survival/keep-alive
+      rules.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0012/09/
+  - external_id: EX-0012.10
+    title: Command & Data Handling Subsystem
+    description: 'Execution (ST0004): C&DH relies on tables and runtime values that define how commands
+      are parsed, queued, and dispatched and how telemetry is collected, stored, and forwarded. Targets
+      include opcode-to-handler maps, argument limits and schemas, queue depths and priorities, message
+      ID routing, publish/subscribe bindings, timeline/schedule entries, file catalog indices, compression
+      and packetization settings, and event/telemetry filters.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0012/10/
+  - external_id: EX-0012.11
+    title: Watchdog Timer (WDT)
+    description: 'Execution (ST0004): Watchdogs supervise liveness by requiring software to “pet” within
+      defined windows or the system resets. Threat actors manipulate WDT behavior by changing timeout durations,
+      windowed-WDT bounds, reset actions, enable/mask bits, or the source that performs the petting (e.g.,
+      moving it into a low-level ISR so higher layers can be stalled indefinitely).'
+    reference_url: https://sparta.aerospace.org/technique/EX-0012/11/
+  - external_id: EX-0012.12
+    title: System Clock
+    description: 'Execution (ST0004): Spacecraft maintain multiple time bases and distribute time to schedule
+      sequences, validate timetags, manage anti-replay counters, and align navigation/attitude processing.
+      By writing to clock registers, altering time-distribution services, switching disciplining sources,
+      or biasing oscillator parameters, an adversary can skew these references.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0012/12/
+  - external_id: EX-0012.13
+    title: Poison AI/ML Training Data
+    description: 'Execution (ST0004): When missions employ AI/ML, for onboard detection/classification,
+      compression, anomaly screening, guidance aids, or ground-side planning, training data becomes a control
+      surface. Data poisoning inserts crafted examples or labels into the training corpus or fine-tuning
+      set so the resulting model behaves incorrectly while appearing valid.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0012/13/
+  - external_id: EX-0013
+    title: Flooding
+    description: 'Execution (ST0004): Flooding overwhelms a communication or processing path by injecting
+      traffic at rates or patterns the system cannot comfortably absorb. In space contexts this can occur
+      across layers: RF/optical links (continuous carriers, wideband noise, or protocol-shaped bursts);
+      link/protocol layers (valid-looking frames at excessive cadence); application layers (command and
+      telemetry messages that saturate parsers and queues); and internal vehicles buses where repeated messages
+      starve critical publishers.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0013/
+  - external_id: EX-0013.01
+    title: Valid Commands
+    description: 'Execution (ST0004): Here the adversary saturates paths with legitimate telecommands or
+      bus messages so the spacecraft burns scarce resources honoring them. Inputs may be innocuous (no-ops,
+      time queries, telemetry requests) or low-risk configuration edits, but at scale they consume command
+      handler cycles, fill queues, generate events and logs, trigger acknowledgments, and provoke downstream
+      work in subsystems (e.g., repeated state reports, mode toggles, or file listings).'
+    reference_url: https://sparta.aerospace.org/technique/EX-0013/01/
+  - external_id: EX-0013.02
+    title: Erroneous Input
+    description: 'Execution (ST0004): In this variant, the attacker injects non-useful energy or data, noise,
+      malformed frames, or near-valid messages, so receivers and parsers labor to acquire, decode, and reject
+      it. At the RF layer, wideband or protocol-shaped interference drives AGC and clock recovery to hunt,
+      elevates BER, and forces repeated acquisitions; at the link layer, frames with correct preambles but
+      bad CRCs keep decoders busy while yielding no payload; at the application layer, malformed packets
+      force parse/validate/deny cycles that still consume CPU and fill error logs.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0013/02/
+  - external_id: EX-0014
+    title: Spoofing
+    description: 'Execution (ST0004): The adversary forges inputs that subsystems treat as trustworthy truth,
+      time tags, sensor measurements, bus messages, or navigation signals, so onboard logic acts on fabricated
+      reality. Because many control loops and autonomy rules assume data authenticity once it passes basic
+      sanity checks, carefully shaped spoofs can trigger mode transitions, safing, actuator commands, or
+      payload behaviors without touching flight code.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0014/
+  - external_id: EX-0014.01
+    title: Time Spoof
+    description: 'Execution (ST0004): Time underpins sequencing, anti-replay, navigation filtering, and
+      data labeling. An attacker that forges or biases the time seen by onboard consumers can reorder stored
+      command execution, break timetag validation, desynchronize counters, and misalign estimation windows.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0014/01/
+  - external_id: EX-0014.02
+    title: Bus Traffic Spoofing
+    description: 'Execution (ST0004): Here the adversary forges messages on internal command/data paths
+      (e.g., 1553, SpaceWire, CAN, custom). By emitting frames with valid identifiers, addresses, and timing,
+      the attacker can make subscribers accept actuator setpoints, power switch toggles, mode changes, or
+      housekeeping values that originated off-path.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0014/02/
+  - external_id: EX-0014.03
+    title: Sensor Data
+    description: 'Execution (ST0004): The attacker presents fabricated or biased measurements that estimation
+      and control treat as ground truth. Targets include attitude/position sensors (star trackers, gyros/IMUs,
+      sun sensors, magnetometers, GNSS), environmental and health sensors (temperatures, currents, voltages,
+      pressures), and payload measurements used in autonomy.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0014/03/
+  - external_id: EX-0014.04
+    title: Position, Navigation, and Timing (PNT) Spoofing
+    description: 'Execution (ST0004): The adversary transmits GNSS-like signals (or manipulates crosslink-distributed
+      time/ephemeris) so the spacecraft’s navigation solution reflects attacker-chosen states. With believable
+      code phases, Doppler, and navigation messages, the victim can be pulled to a false position/velocity/time,
+      causing downstream functions, attitude pointing limits, station visibility prediction, eclipse timing,
+      antenna pointing, and anti-replay windows, to misbehave.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0014/04/
+  - external_id: EX-0014.05
+    title: Ballistic Missile Spoof
+    description: 'Execution (ST0004): In this variant, attackers deploy decoys or emitters designed to mimic
+      ballistic-missile signatures so early-warning and missile-defense systems allocate interceptors and
+      attention to false targets. Decoys can shape radar cross-section and thermal profiles, stage deployment
+      to simulate staging events, or use cooling/heating to emulate plume and body signatures, while coordinated
+      timing and trajectories reinforce plausibility.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0014/05/
+  - external_id: EX-0015
+    title: Side-Channel Attack
+    description: 'Execution (ST0004): Adversaries extract secrets or steer execution by observing or perturbing
+      physical byproducts of computation rather than the intended interfaces. Passive channels include timing,
+      power draw, electromagnetic emissions, acoustic/optical leakage, and thermal patterns correlated with
+      operations such as key use, counter updates, or parser activity.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0015/
+  - external_id: EX-0016
+    title: Jamming
+    description: 'Execution (ST0004): Jamming is an electronic attack that uses radio frequency energy to
+      deny the use of a signal, whether that signal carries communications, navigation, or timing. A jammer
+      must operate in the same frequency band and within the field of view of the antenna it is targeting.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0016/
+  - external_id: EX-0016.01
+    title: Uplink Jamming
+    description: 'Execution (ST0004): The attacker transmits toward the spacecraft’s uplink receive antenna,
+      within its main lobe or significant sidelobes, at the operating frequency and sufficient power spectral
+      density to drive the uplink Eb/N₀ below the demodulator’s threshold.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0016/01/
+  - external_id: EX-0016.02
+    title: Downlink Jamming
+    description: 'Execution (ST0004): Downlink jammers target the users of a satellite by creating noise
+      in the same frequency as the downlink signal from the satellite. A downlink jammer only needs to be
+      as powerful as the signal being received on the ground and must be within the field of view of the
+      receiving terminal’s antenna.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0016/02/
+  - external_id: EX-0016.03
+    title: Position, Navigation, and Timing (PNT) Jamming
+    description: 'Execution (ST0004): The attacker raises the noise floor in GNSS bands so satellite navigation
+      signals are not acquired or tracked. Loss of PNT manifests as degraded or unavailable position/velocity/time
+      solutions, which in turn disrupts functions that depend on them, time distribution, attitude aiding,
+      scheduling, anti-replay windows, and visibility prediction.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0016/03/
+  - external_id: EX-0017
+    title: Kinetic Physical Attack
+    description: 'Execution (ST0004): The adversary inflicts damage by physically striking space assets
+      or their supporting elements, producing irreversible effects that are generally visible to space situational
+      awareness. Kinetic attacks in orbit are commonly grouped into direct-ascent engagements, launched
+      from Earth to intercept a target on a specific pass, and co-orbital engagements, in which an on-orbit
+      vehicle maneuvers to collide with or detonate near the target.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0017/
+  - external_id: EX-0017.01
+    title: Direct Ascent ASAT
+    description: 'Execution (ST0004): A direct-ascent ASAT is often the most commonly thought of threat
+      to space assets. It typically involves a medium- or long-range missile launching from the Earth to
+      damage or destroy a satellite in orbit.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0017/01/
+  - external_id: EX-0017.02
+    title: Co-Orbital ASAT
+    description: 'Execution (ST0004): A co-orbital ASAT uses a spacecraft already in space to conduct a
+      deliberate collision or near-field detonation. After insertion, often well before any hostile action,
+      the vehicle performs rendezvous and proximity operations to achieve the desired relative geometry,
+      then closes to impact or triggers a kinetic or explosive device.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0017/02/
+  - external_id: EX-0018
+    title: Non-Kinetic Physical Attack
+    description: 'Execution (ST0004): The adversary inflicts physical effects on a satellite without mechanical
+      contact, using energy delivered through the environment. Principal modalities are electromagnetic
+      pulse (EMP), high-power laser (optical/thermal effects), and high-power microwave (HPM).'
+    reference_url: https://sparta.aerospace.org/technique/EX-0018/
+  - external_id: EX-0018.01
+    title: Electromagnetic Pulse (EMP)
+    description: 'Execution (ST0004): An EMP delivers a broadband, high-amplitude electromagnetic transient
+      that couples into spacecraft electronics and harnesses, upsetting or damaging components over wide
+      areas. In space, the archetype is a high-altitude nuclear event whose prompt fields induce immediate
+      upsets and whose secondary radiation environment elevates dose and charging for an extended period
+      along affected orbits.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0018/01/
+  - external_id: EX-0018.02
+    title: High-Powered Laser
+    description: 'Execution (ST0004): A high-powered laser can be used to permanently or temporarily damage
+      critical satellite components (i.e. solar arrays or optical centers). If directed toward a satellite’s
+      optical center, the attack is known as blinding or dazzling.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0018/02/
+  - external_id: EX-0018.03
+    title: High-Powered Microwave
+    description: 'Execution (ST0004): High-powered microwave (HPM) weapons can be used to disrupt or destroy
+      a satellite’s electronics. A “front-door” HPM attack uses a satellite’s own antennas as an entry path,
+      while a “back-door” attack attempts to enter through small seams or gaps around electrical connections
+      and shielding.'
+    reference_url: https://sparta.aerospace.org/technique/EX-0018/03/
+  # ST0005 Persistence
+  - external_id: PER-0001
+    title: Memory Compromise
+    description: 'Persistence (ST0005): The adversary arranges for malicious content to survive resets and
+      mode changes by targeting memories and execution paths that initialize the system. Candidates include
+      boot ROM handoff vectors, first/second-stage loaders, non-volatile images (flash/EEPROM), “golden”
+      fallback partitions, configuration words/fuses, and RAM regions reconstructed at start-up from stored
+      files or tables.'
+    reference_url: https://sparta.aerospace.org/technique/PER-0001/
+  - external_id: PER-0002
+    title: Backdoor
+    description: 'Persistence (ST0005): A backdoor is a covert access path that bypasses normal authentication,
+      authorization, or operational checks so the attacker can reenter the system on demand. Backdoors may
+      be preexisting (undocumented service modes, maintenance accounts, debug features) or introduced by
+      the adversary during development, integration, or on-orbit updates.'
+    reference_url: https://sparta.aerospace.org/technique/PER-0002/
+  - external_id: PER-0002.01
+    title: Hardware Backdoor
+    description: 'Persistence (ST0005): Hardware backdoors leverage properties of the physical design to
+      provide durable, low-visibility reentry. Examples include enabled test/scan chains, manufacturing
+      or boot-strap modes invoked by pins or registers, persistent debug interfaces (JTAG/SWD/UART), undocumented
+      device commands, and logic inserted in FPGA/ASIC designs that activates under specific stimuli.'
+    reference_url: https://sparta.aerospace.org/technique/PER-0002/01/
+  - external_id: PER-0002.02
+    title: Software Backdoor
+    description: 'Persistence (ST0005): Software backdoors are code paths intentionally crafted or later
+      inserted to provide privileged functionality on cue. In flight contexts, they appear as hidden command
+      handlers, alternate authentication checks, special user/role constructs, or procedure/script hooks
+      that accept nonpublic inputs.'
+    reference_url: https://sparta.aerospace.org/technique/PER-0002/02/
+  - external_id: PER-0003
+    title: Ground System Presence
+    description: 'Persistence (ST0005): The adversary maintains long-lived access by residing within mission
+      ground infrastructure that already has end-to-end reach to the spacecraft. Persistence can exist in
+      operator workstations and mission control software, schedulers/orchestrators, station control (antenna/mount,
+      modem/baseband), automation scripts and procedure libraries, identity and ticketing systems, and cloud-hosted
+      mission services.'
+    reference_url: https://sparta.aerospace.org/technique/PER-0003/
+  - external_id: PER-0004
+    title: Replace Cryptographic Keys
+    description: 'Persistence (ST0005): The adversary cements control by changing the cryptographic material
+      the spacecraft uses to authenticate or protect links and updates. Targets include uplink authentication
+      keys and counters, link-encryption/session keys and key-encryption keys (KEKs), key identifiers/selectors,
+      and algorithm profiles.'
+    reference_url: https://sparta.aerospace.org/technique/PER-0004/
+  - external_id: PER-0005
+    title: Credentialed Persistence
+    description: 'Persistence (ST0005): Threat actors may acquire or leverage valid credentials to maintain
+      persistent access to a spacecraft or its supporting command and control (C2) systems. These credentials
+      may include system service accounts, user accounts, maintenance access credentials, cryptographic
+      keys, or other authentication mechanisms that enable continued entry without triggering access alarms.'
+    reference_url: https://sparta.aerospace.org/technique/PER-0005/
+  # ST0006 Defense Evasion
+  - external_id: DE-0001
+    title: Disable Fault Management
+    description: 'Defense Evasion (ST0006): The adversary suppresses or alters fault detection, isolation,
+      and recovery (FDIR) so unauthorized actions proceed without triggering safing or alerts. Targets include
+      watchdogs and heartbeat monitors; limit and sanity checks on sensor/command values; command interlocks
+      and inhibit masks; voting and redundancy-management logic; and event/alert generation and routing.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0001/
+  - external_id: DE-0002
+    title: Disrupt or Deceive Downlink
+    description: 'Defense Evasion (ST0006): Threat actors may target any point in the telemetry chain, onboard
+      generation and transmission, the downlink path itself, or ground-side reception, processing, and display,
+      to disrupt the operator’s visibility into spacecraft health and activity.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0002/
+  - external_id: DE-0002.01
+    title: Inhibit Ground System Functionality
+    description: 'Defense Evasion (ST0006): Threat actors may utilize access to the ground system to inhibit
+      its ability to accurately process, render, or interpret spacecraft telemetry, effectively leaving
+      ground controllers unaware of the spacecraft’s true state or activity.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0002/01/
+  - external_id: DE-0002.02
+    title: Jam Link Signal
+    description: 'Defense Evasion (ST0006): Threat actors may overwhelm/jam the downlink signal to prevent
+      transmitted telemetry signals from reaching their destination without severe modification/interference,
+      effectively leaving ground controllers unaware of vehicle activity during this time.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0002/02/
+  - external_id: DE-0002.03
+    title: Inhibit Spacecraft Functionality
+    description: 'Defense Evasion (ST0006): In this variant, telemetry is suppressed at the source by manipulating
+      on-board generation or transmission. Methods include disabling or pausing telemetry publishers, altering
+      packet filters and rates, muting event/report channels, reconfiguring recorder playback, retuning/muting
+      transmitters, or switching to modes that emit only minimal beacons.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0002/03/
+  - external_id: DE-0003
+    title: On-Board Values Obfuscation
+    description: 'Defense Evasion (ST0006): The adversary manipulates housekeeping and control values that
+      operators and autonomy rely on to judge activity, health, and command hygiene. Targets include command/telemetry
+      counters, event/severity flags, downlink/reporting modes, cryptographic-mode indicators, and the system
+      clock.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0003/
+  - external_id: DE-0003.01
+    title: Vehicle Command Counter (VCC)
+    description: 'Defense Evasion (ST0006): The VCC tracks how many commands the spacecraft has accepted.
+      An adversary masks activity by zeroing, freezing, or selectively decrementing the VCC, or by steering
+      actions through paths that do not increment it (maintenance dictionaries, alternate receivers, hidden
+      handlers).'
+    reference_url: https://sparta.aerospace.org/technique/DE-0003/01/
+  - external_id: DE-0003.02
+    title: Rejected Command Counter
+    description: 'Defense Evasion (ST0006): This counter records commands that failed checks or were refused.
+      To hide probing and trial-and-error, the adversary suppresses increments, periodically clears the
+      value, or forges the downlinked field so rejection rates appear benign.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0003/02/
+  - external_id: DE-0003.03
+    title: Command Receiver On/Off Mode
+    description: 'Defense Evasion (ST0006): By toggling receiver enable states (per-receiver, per-antenna,
+      or per-band), the adversary creates deliberate “quiet windows” in which outside intervention cannot
+      arrive. Turning a command receiver off, or shifting to a configuration that ignores the primary path,
+      allows queued actions or onboard procedures to run without interruption, while operators perceive
+      a transient loss of commandability consistent with geometry or environment.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0003/03/
+  - external_id: DE-0003.04
+    title: Command Receivers Received Signal Strength
+    description: 'Defense Evasion (ST0006): Threat actors may target the on-board command receivers received
+      signal parameters (i.e., automatic gain control (AGC)) in order to stop specific commands or signals
+      from being processed by the spacecraft. For ground controllers to communicate with spacecraft in orbit,
+      the on-board receivers need to be configured to receive signals with a specific signal to noise ratio
+      (ratio of signal power to the noise power).'
+    reference_url: https://sparta.aerospace.org/technique/DE-0003/04/
+  - external_id: DE-0003.05
+    title: Command Receiver Lock Modes
+    description: 'Defense Evasion (ST0006): Receivers advertise acquisition states, bit lock, frame lock,
+      and command lock, that indicate readiness to accept telecommands. Adversaries leverage these indicators
+      in two ways: (1) use command-lock tests to validate geometry, power, Doppler, and polarization without
+      risking visible command execution; and (2) tamper with the values that report lock status so ground
+      views never show that lock was achieved.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0003/05/
+  - external_id: DE-0003.06
+    title: Telemetry Downlink Modes
+    description: 'Defense Evasion (ST0006): Spacecraft expose modes that control what telemetry is sent
+      and how, real-time channels, recorder playback, beacon/summary only, event-driven reporting, and per-virtual-channel/APID
+      selections. By switching modes or editing the associated parameters (rates, filters, playback queues,
+      index ranges), an adversary can thin, defer, or reroute observability.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0003/06/
+  - external_id: DE-0003.07
+    title: Cryptographic Modes
+    description: 'Defense Evasion (ST0006): Many missions separate authentication from confidentiality and
+      allow on-orbit selection of algorithms, keys, profiles, or “crypto off/clear” states. Adversaries
+      manipulate these mode controls and selectors to desynchronize ground and space or to hide content:
+      flipping to a profile that the ground is not using, requesting clear telemetry while maintaining authenticated
+      uplink, or rotating key IDs so frames validate internally but appear undecodable to external tools.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0003/07/
+  - external_id: DE-0003.08
+    title: Received Commands
+    description: 'Defense Evasion (ST0006): Spacecraft typically maintain histories of accepted, rejected,
+      and executed commands, buffers, logs, or file records that can be downlinked on demand or periodically.
+      An adversary conceals activity by editing or pruning these artifacts: removing entries, altering opcodes
+      or arguments, rewriting timestamps and source identifiers, rolling logs early, or repopulating with
+      benign-looking commands to balance counters.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0003/08/
+  - external_id: DE-0003.09
+    title: System Clock for Evasion
+    description: 'Defense Evasion (ST0006): The adversary biases the spacecraft’s authoritative time so
+      that telemetry, event logs, and command histories appear shifted or inconsistent. By writing clock
+      registers, altering disciplining sources (e.g., GNSS vs. free-running oscillator), or tweaking distribution
+      services and offsets, they can make stored commands execute “earlier” or “later” on the timeline and
+      misalign acknowledgments with actual actions.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0003/09/
+  - external_id: DE-0003.10
+    title: GPS Ephemeris
+    description: 'Defense Evasion (ST0006): A satellite with a GPS receiver can use ephemeris data from
+      GPS satellites to estimate its own position in space. A hostile actor could spoof the GPS signals
+      to cause erroneous calculations of the satellite’s position.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0003/10/
+  - external_id: DE-0003.11
+    title: Watchdog Timer (WDT) for Evasion
+    description: 'Defense Evasion (ST0006): By modifying watchdog parameters or who “pets” them, an adversary
+      shapes what evidence survives. Extending or disabling timeouts allows long-running processes to operate
+      without forced resets that would expose abnormal CPU or power usage; conversely, shortening windows
+      or relocating the petting source to a low-level ISR can induce frequent resets that wipe volatile
+      traces, break correlation in logs, and explain anomalies as “spurious reboots.” In both directions,
+      the watchdog becomes a timing tool for hiding activity rather than a guardrail against it.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0003/11/
+  - external_id: DE-0003.12
+    title: Poison AI/ML Training for Evasion
+    description: 'Defense Evasion (ST0006): When security monitoring relies on AI/ML (e.g., anomaly detection
+      on telemetry, RF fingerprints, or command semantics), the training data itself is a target. Data-poisoning
+      introduces crafted examples or labels so the learned model embeds false associations, treating attacker
+      behaviors as normal, or flagging benign patterns instead.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0003/12/
+  - external_id: DE-0003.13
+    title: Trusted Process Reporting Suppression
+    description: 'Defense Evasion (ST0006): Adversaries may leverage process injection methods to execute
+      malicious functionality within trusted onboard software processes in order to suppress, delay, filter,
+      or selectively conceal telemetry and operational reporting associated with unauthorized activity.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0003/13/
+  - external_id: DE-0004
+    title: Masquerading
+    description: 'Defense Evasion (ST0006): The adversary presents themselves as an authorized origin so
+      activity appears legitimate across RF, protocol, and organizational boundaries. Techniques include
+      crafting telecommand frames with correct headers, counters, and dictionaries; imitating station “fingerprints”
+      such as Doppler, polarization, timing, and framing; replaying or emulating crosslink identities; and
+      using insider-derived credentials or roles to operate mission tooling.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0004/
+  - external_id: DE-0005
+    title: Subvert Protections via Safe-Mode
+    description: 'Defense Evasion (ST0006): The adversary exploits the spacecraft’s recovery posture to
+      bypass controls that are stricter in nominal operations. During safe-mode, vehicles often accept contingency
+      dictionaries, relax rate/size and timetag checks, activate alternate receivers or antennas, and emit
+      reduced or summary telemetry.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0005/
+  - external_id: DE-0006
+    title: Modify Whitelist
+    description: 'Defense Evasion (ST0006): Threat actors may target whitelists on the spacecrafts as a
+      means to execute and/or hide malicious processes/programs. Whitelisting is a common technique used
+      on traditional IT systems but has also been used on spacecrafts.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0006/
+  - external_id: DE-0007
+    title: Evasion via Rootkit
+    description: 'Defense Evasion (ST0006): A rootkit hides malicious activity by interposing on reporting
+      paths after the system has booted. In flight contexts this includes patching flight software APIs,
+      kernel syscalls, message queues, and telemetry publishers so task lists, counters, health channels,
+      and event severities are falsified before downlink.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0007/
+  - external_id: DE-0008
+    title: Evasion via Bootkit
+    description: 'Defense Evasion (ST0006): A bootkit hides activity by running first and shaping what higher
+      layers will later observe. Positioned in boot ROM handoff or early loaders, it can select or patch
+      images in memory, alter device trees and driver tables, seed forged counters and timestamps, and preconfigure
+      telemetry/crypto modes so subsequent components launch into a reality curated by the attacker.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0008/
+  - external_id: DE-0009
+    title: Camouflage, Concealment, and Decoys (CCD)
+    description: 'Defense Evasion (ST0006): The adversary exploits the physical and operational environment,
+      or manipulates the sensing and processing on which observers depend, to reduce detectability, mislead,
+      or provoke a response. Tactics include signature management (minimizing RF/optical/thermal/RCS), controlled
+      emissions timing, deliberate power-down/dormancy, geometry choices that hide within clutter or eclipse,
+      and the deployment of decoys that generate convincing tracks.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0009/
+  - external_id: DE-0009.01
+    title: Debris Field
+    description: 'Defense Evasion (ST0006): The attacker co-orbits within or near clusters of small objects,
+      matching apparent characteristics (brightness, RCS, tumbling, intermittent emissions) so the vehicle
+      blends with background debris. Dormant periods with minimized attitude control and emissions further
+      the illusion.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0009/01/
+  - external_id: DE-0009.02
+    title: Space Weather
+    description: 'Defense Evasion (ST0006): The adversary aligns operations with heightened solar/geomagnetic
+      activity so effects resemble natural disturbances. During storms, receivers struggle with scintillation
+      and increased noise; SEUs and resets rise; navigation and timing degrade; and operators expect anomalies.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0009/02/
+  - external_id: DE-0009.03
+    title: Trigger Premature Intercept
+    description: 'Defense Evasion (ST0006): Decoys and deceptive signatures are used to provoke defenders
+      into committing limited resources early, inspection vehicles, interceptors, laser dwell time, maneuver
+      fuel, or analyst attention. The attacker deploys objects or emissions that mimic credible threats
+      (trajectories, RCS/brightness, modulation) so tracking and discrimination systems prioritize the decoy.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0009/03/
+  - external_id: DE-0009.04
+    title: Targeted Deception of Onboard SSA/SDA Sensors
+    description: 'Defense Evasion (ST0006): The attacker aims at the spacecraft’s own proximity-awareness
+      stack, cameras, star-tracker side products, lidar/radar, RF transponders, and the onboard fusion that
+      estimates nearby objects. Methods include optical dazzling or reflective camouflage that confuses
+      centroiding and detection, RCS management to fall below radar gate thresholds, intermittent or misleading
+      transponder replies, and presentation of spoofed fiducials or optical patterns tuned to the vehicle’s
+      detection algorithms.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0009/04/
+  - external_id: DE-0009.05
+    title: Corruption or Overload of Ground-Based SDA Systems
+    description: 'Defense Evasion (ST0006): The adversary targets terrestrial space-domain awareness pipelines,
+      sensor networks, tracking centers, catalogs, and their data flows, to blind or confuse broad-area
+      monitoring. Paths include compromising or spoofing observational feeds (radar/optical returns, TLE
+      updates, ephemeris exchanges), injecting falsified or time-shifted tracks, tampering with fusion/association
+      parameters, and saturating ingestion and alerting with noisy or adversarial inputs.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0009/05/
+  - external_id: DE-0010
+    title: Overflow Audit Log
+    description: 'Defense Evasion (ST0006): The adversary hides activity by exhausting finite on-board logging
+      and telemetry buffers so incriminating events are overwritten before they can be downlinked. Spacecraft
+      typically use ring buffers with severity filters, per-subsystem quotas, and scheduled dump windows;
+      by generating bursts of benign but high-frequency events (file listings, status queries, low-severity
+      housekeeping, repeated mode toggles) or by provoking chatter from chatty subsystems, the attacker
+      accelerates rollover.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0010/
+  - external_id: DE-0011
+    title: Credentialed Evasion
+    description: 'Defense Evasion (ST0006): Threat actors may leverage valid credentials to conduct unauthorized
+      actions against a spacecraft or related system in a way that conceals their presence and evades detection.
+      By using trusted authentication mechanisms attackers can blend in with legitimate operations and avoid
+      triggering access control alarms or anomaly detection systems.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0011/
+  - external_id: DE-0012
+    title: Component Collusion
+    description: 'Defense Evasion (ST0006): This technique involves two or more compromised components operating
+      in coordination to conceal malicious activity. Threat actors compromise multiple software modules
+      during the supply chain process and design them to behave cooperatively.'
+    reference_url: https://sparta.aerospace.org/technique/DE-0012/
+  # ST0007 Lateral Movement
+  - external_id: LM-0001
+    title: Hosted Payload
+    description: 'Lateral Movement (ST0007): The adversary pivots through the host–payload boundary to reach
+      additional subsystems. Hosted payloads exchange power, time, housekeeping, and data with the bus via
+      defined gateways (e.g., SpaceWire, 1553, Ethernet) and often support file services, table loads, and
+      command dictionaries distinct from the host’s.'
+    reference_url: https://sparta.aerospace.org/technique/LM-0001/
+  - external_id: LM-0002
+    title: Exploit Lack of Bus Segregation
+    description: 'Lateral Movement (ST0007): On flat architectures, where remote terminals, subsystems,
+      and payloads share a common bus with minimal partitioning, any node that can transmit may influence
+      many others. An attacker leverages this by forging message IDs or terminal addresses, replaying actuator/sensor
+      frames, seizing or imitating bus-controller roles, or abusing gateway bridges that forward traffic
+      between links (e.g., 1553↔SpaceWire/CAN).'
+    reference_url: https://sparta.aerospace.org/technique/LM-0002/
+  - external_id: LM-0003
+    title: Constellation Hopping via Crosslink
+    description: 'Lateral Movement (ST0007): In networks where vehicles exchange data over inter-satellite
+      links, a compromise on one spacecraft becomes a springboard to others. The attacker crafts crosslink
+      traffic, routing updates, service advertisements, time/ephemeris distribution, file or tasking messages,
+      that appears to originate from a trusted neighbor and targets gateway functions that bridge crosslink
+      traffic into command/data paths.'
+    reference_url: https://sparta.aerospace.org/technique/LM-0003/
+  - external_id: LM-0004
+    title: Visiting Vehicle Interface(s)
+    description: 'Lateral Movement (ST0007): Docking, berthing, or short-duration attach events create high-trust,
+      high-bandwidth connections between vehicles. During these operations, automatic sequences verify latches,
+      exchange status, synchronize time, and enable umbilicals that carry data and power; maintenance tools
+      may also push firmware or tables across the interface.'
+    reference_url: https://sparta.aerospace.org/technique/LM-0004/
+  - external_id: LM-0005
+    title: Virtualization Escape
+    description: 'Lateral Movement (ST0007): The adversary pivots across partitions by abusing the mechanisms
+      a separation kernel or hypervisor exposes for inter-partition communication and device sharing. Paths
+      include message ports/queues, shared-memory windows, virtual NICs and bridges, hypercalls, and common
+      driver backends (e.g., storage or DMA engines without strict IOMMU bounds).'
+    reference_url: https://sparta.aerospace.org/technique/LM-0005/
+  - external_id: LM-0006
+    title: Launch Vehicle Interface
+    description: 'Lateral Movement (ST0007): During integration and ascent, payloads and the launch vehicle
+      exchange power, discrete lines, and data via umbilicals, separation avionics, and shared EGSE networks.
+      Protections can be reduced or heterogeneous because timelines are tight and responsibilities cross
+      organizations.'
+    reference_url: https://sparta.aerospace.org/technique/LM-0006/
+  - external_id: LM-0006.01
+    title: Rideshare Payload
+    description: 'Lateral Movement (ST0007): In shared launches, multiple independent payloads cohabit common
+      infrastructure until separation. If isolation is incomplete (e.g., shared data buses, mispartitioned
+      deployer controllers, common logging/telemetry collectors, or cross-connected laptops and recorders),
+      a compromise in one payload’s domain can be leveraged to observe or influence another’s traffic before
+      release.'
+    reference_url: https://sparta.aerospace.org/technique/LM-0006/01/
+  - external_id: LM-0007
+    title: Credentialed Traversal
+    description: 'Lateral Movement (ST0007): Movement is achieved by reusing legitimate credentials and
+      keys to cross boundaries that rely on trust rather than strict isolation. Using operator or service
+      accounts, maintenance logins, station certificates, or spacecraft-recognized crypto, the adversary
+      invokes gateways that bridge domains, C&DH to payload, crosslink routers to onboard networks, or constellation
+      management planes to individual vehicles.'
+    reference_url: https://sparta.aerospace.org/technique/LM-0007/
+  # ST0008 Exfiltration
+  - external_id: EXF-0001
+    title: Replay
+    description: 'Exfiltration (ST0008): The adversary re-sends previously valid commands or procedures
+      to cause the spacecraft to transmit data again, then captures the resulting downlink. Typical targets
+      are recorder playbacks, payload product dumps, housekeeping snapshots, or file directory listings.'
+    reference_url: https://sparta.aerospace.org/technique/EXF-0001/
+  - external_id: EXF-0002
+    title: Side-Channel Exfiltration
+    description: 'Exfiltration (ST0008): Information is extracted not by reading files or decrypting frames
+      but by observing physical or protocol byproducts of computation, power draw, electromagnetic emissions,
+      timing, thermal signatures, or traffic patterns. Repeated measurements create distinctive fingerprints
+      correlated with internal states (key use, table loads, parser branches, buffer occupancy).'
+    reference_url: https://sparta.aerospace.org/technique/EXF-0002/
+  - external_id: EXF-0002.01
+    title: Power Analysis Attacks
+    description: 'Exfiltration (ST0008): The attacker infers secrets by measuring instantaneous power consumption
+      of target devices, often crypto engines or controllers, and correlating traces with hypothesized internal
+      operations. Simple power analysis (SPA) extracts structure (operation sequences, key-dependent branches);
+      differential/correlation power analysis (DPA/CPA) uses many traces and statistics to recover key bits
+      from tiny data-dependent variations.'
+    reference_url: https://sparta.aerospace.org/technique/EXF-0002/01/
+  - external_id: EXF-0002.02
+    title: Electromagnetic Leakage Attacks
+    description: 'Exfiltration (ST0008): Switching activity in chips, buses, and clocks radiates EM energy
+      that can be captured and analyzed to reveal internal computation. Near-field probes (in test) or proximity
+      receivers (on-orbit assets) can observe harmonics and modulation tied to cipher rounds, key schedules,
+      or protocol framing, sometimes with finer granularity than power analysis.'
+    reference_url: https://sparta.aerospace.org/technique/EXF-0002/02/
+  - external_id: EXF-0002.03
+    title: Traffic Analysis Attacks
+    description: 'Exfiltration (ST0008): In a terrestrial environment, threat actors use traffic analysis
+      attacks to analyze traffic flow to gather topological information. This traffic flow can divulge information
+      about critical nodes, such as the aggregator node in a sensor network.'
+    reference_url: https://sparta.aerospace.org/technique/EXF-0002/03/
+  - external_id: EXF-0002.04
+    title: Timing Attacks
+    description: 'Exfiltration (ST0008): Execution time varies with inputs and branches; precise measurement
+      turns that variance into information. The attacker times acknowledgments, response latencies, or framing
+      gaps to learn which code paths ran (e.g., MAC verified vs. failed, table entry present vs. absent)
+      and to infer bits of secrets in timing-sensitive routines such as cryptographic checks.'
+    reference_url: https://sparta.aerospace.org/technique/EXF-0002/04/
+  - external_id: EXF-0002.05
+    title: Thermal Imaging attacks
+    description: 'Exfiltration (ST0008): Threat actors can leverage thermal imaging attacks (e.g., infrared
+      images) to measure heat that is emitted as a means to exfiltrate information from spacecraft processors.
+      Thermal attacks rely on temperature profiling using sensors to extract critical information from the
+      chip(s).'
+    reference_url: https://sparta.aerospace.org/technique/EXF-0002/05/
+  - external_id: EXF-0003
+    title: Signal Interception
+    description: 'Exfiltration (ST0008): The adversary captures mission traffic in transit, on ground networks
+      or over the space link, so that payload products, housekeeping, and command/ack exchanges can be reconstructed
+      offline. Vantage points include tapped ground LANs/WANs between MOC and stations, baseband interfaces
+      (IF/IQ), RF/optical receptions within the antenna field of view, and crosslink monitors.'
+    reference_url: https://sparta.aerospace.org/technique/EXF-0003/
+  - external_id: EXF-0003.01
+    title: Uplink Exfiltration
+    description: 'Exfiltration (ST0008): Here the target is command traffic from ground to space. By receiving
+      or tapping the uplink path, the adversary collects telecommand frames, ranging/acquisition exchanges,
+      and any file or table uploads.'
+    reference_url: https://sparta.aerospace.org/technique/EXF-0003/01/
+  - external_id: EXF-0003.02
+    title: Downlink Exfiltration
+    description: 'Exfiltration (ST0008): The attacker records spacecraft-to-ground traffic, real-time telemetry,
+      recorder playbacks, payload products, and mirrored command sessions, to obtain mission data and health/state
+      information. With sufficient signal quality and protocol knowledge, frames and packets are demodulated
+      and extracted for offline use; where protection exists only on uplink or is inconsistently applied,
+      downlink content may still be in clear.'
+    reference_url: https://sparta.aerospace.org/technique/EXF-0003/02/
+  - external_id: EXF-0004
+    title: Out-of-Band Communications Link
+    description: 'Exfiltration (ST0008): Some missions field secondary links, separate frequencies and hardware,
+      for limited, purpose-built functions (e.g., rekeying, emergency commanding, beacons, custodial crosslinks).
+      Adversaries co-opt these channels as covert data paths: embedding content in maintenance messages,
+      beacon fields, or low-rate housekeeping; initiating vendor/service modes that carry file fragments;
+      or switching to contingency profiles that bypass normal routing and monitoring.'
+    reference_url: https://sparta.aerospace.org/technique/EXF-0004/
+  - external_id: EXF-0005
+    title: Proximity Operations
+    description: 'Exfiltration (ST0008): A nearby vehicle serves as the collection platform for unintended
+      emissions and other proximate signals, effectively a mobile TEMPEST/EMSEC sensor. From close range,
+      the adversary measures near-field RF, conducted/structure-borne emissions, optical/IR signatures,
+      or leaked crosslink traffic correlated with on-board activity, then decodes or models those signals
+      to recover information (keys, tables, procedure execution, payload content).'
+    reference_url: https://sparta.aerospace.org/technique/EXF-0005/
+  - external_id: EXF-0006
+    title: Modify Communications Configuration
+    description: 'Exfiltration (ST0008): The adversary alters radio/optical link configuration so the spacecraft
+      emits mission data over paths the program does not monitor or control. Levers include retuning carriers,
+      adding sidebands or subcarriers, changing modulation/coding profiles, remapping virtual channels/APIDs,
+      editing beacon content, or redirecting routing tables in regenerative payloads.'
+    reference_url: https://sparta.aerospace.org/technique/EXF-0006/
+  - external_id: EXF-0006.01
+    title: Software Defined Radio
+    description: 'Exfiltration (ST0008): Programmable SDRs let an attacker introduce new waveforms or piggyback
+      payloads into existing ones. By modifying DSP chains (filters, mixers, FEC, framing), the actor can:
+      add a low-rate subcarrier under the main modulation, alter preamble/pilot sequences to encode bits,
+      vary puncturing/interleaver patterns as a covert channel, or schedule brief “maintenance” bursts that
+      actually carry exfiltrated data.'
+    reference_url: https://sparta.aerospace.org/technique/EXF-0006/01/
+  - external_id: EXF-0006.02
+    title: Transponder
+    description: 'Exfiltration (ST0008): On bent-pipe or regenerative transponders, configuration controls
+      what is translated, amplified, and routed. An adversary can remap input–output paths, shift translation
+      frequencies, adjust polarization or gain to favor non-mission receivers, or enable auxiliary ports
+      so selected virtual channels or recorder playbacks are forwarded outside the planned ground segment.'
+    reference_url: https://sparta.aerospace.org/technique/EXF-0006/02/
+  - external_id: EXF-0007
+    title: Compromised Ground System
+    description: 'Exfiltration (ST0008): The adversary resides in mission ground infrastructure and uses
+      its trusted position to siphon data at scale. With access to operator workstations, mission control
+      servers, baseband/modem chains, telemetry processing pipelines, or archive databases, the attacker
+      can mirror real-time streams, scrape recorder playbacks, export payload products, and harvest procedure
+      logs and command histories.'
+    reference_url: https://sparta.aerospace.org/technique/EXF-0007/
+  - external_id: EXF-0008
+    title: Compromised Developer Site
+    description: 'Exfiltration (ST0008): By breaching development or integration environments (at the mission
+      owner, contractor, or partner), the adversary gains access to source code, test vectors, telemetry
+      captures, build artifacts, documentation, and configuration data, material that is often more complete
+      than flight archives.'
+    reference_url: https://sparta.aerospace.org/technique/EXF-0008/
+  - external_id: EXF-0009
+    title: Compromised Partner Site
+    description: 'Exfiltration (ST0008): The adversary leverages third-party infrastructure connected to
+      the mission, commercial ground stations, relay networks, operations service providers, data processing
+      partners, to capture or relay mission data outside official channels.'
+    reference_url: https://sparta.aerospace.org/technique/EXF-0009/
+  - external_id: EXF-0010
+    title: Payload Communication Channel
+    description: 'Exfiltration (ST0008): Many payloads maintain communications separate from the primary
+      TT&C, direct downlinks to user terminals, customer networks, or experimenter VPNs. An adversary who
+      implants code in the payload (or controls its gateway) can route host-bus data into these channels,
+      embed content within payload products (e.g., steganographic fields in imagery/telemetry), or schedule
+      covert file transfers alongside legitimate deliveries.'
+    reference_url: https://sparta.aerospace.org/technique/EXF-0010/
+  # ST0009 Impact
+  - external_id: IMP-0007
+    title: Native Functionality Abuse
+    description: 'Impact (ST0009): Native Functionality Abuse is the deliberate use or triggering of functionality
+      that already exists within a spacecraft architecture. An adversary may invoke the function directly
+      or create conditions that cause it to activate.'
+    reference_url: https://sparta.aerospace.org/technique/IMP-0007/
+  - external_id: IMP-0008
+    title: State or Mode Manipulation
+    description: 'Impact (ST0009): State or Mode Manipulation is the deliberate alteration of a spacecraft’s
+      operational state, mode, or mission phase. An adversary may force an unauthorized transition, prevent
+      an expected transition, or hold the system in a selected state.'
+    reference_url: https://sparta.aerospace.org/technique/IMP-0008/
+  - external_id: IMP-0009
+    title: Configuration Manipulation
+    description: 'Impact (ST0009): Configuration Manipulation is the deliberate alteration of authoritative,
+      non-executable settings or structured artifacts that govern spacecraft behavior. These settings may
+      define thresholds, limits, gains, access rules, routing behavior, schedules, or operating profiles.'
+    reference_url: https://sparta.aerospace.org/technique/IMP-0009/
+  - external_id: IMP-0010
+    title: Data Manipulation
+    description: 'Impact (ST0009): Data Manipulation is the deliberate alteration of information used or
+      handled by a spacecraft. The affected information may come from onboard sensors, external sources,
+      internal processing, or stored records.'
+    reference_url: https://sparta.aerospace.org/technique/IMP-0010/
+  - external_id: IMP-0011
+    title: Command and Data Flow Manipulation
+    description: 'Impact (ST0009): Command and Data Flow Manipulation is the d deliberate alteration of
+      the source, destination, path, delivery, availability, timing, sequence, or duplication of commands
+      or data as they move within, to, or from a spacecraft.'
+    reference_url: https://sparta.aerospace.org/technique/IMP-0011/
+  - external_id: IMP-0012
+    title: Software, Firmware, or Programmable Logic Manipulation
+    description: 'Impact (ST0009): Software, Firmware, or Programmable Logic Manipulation is the deliberate
+      alteration of the implementation that controls spacecraft behavior. An adversary may modify executable
+      code, replace firmware, or load altered programmable logic.'
+    reference_url: https://sparta.aerospace.org/technique/IMP-0012/
+  - external_id: IMP-0013
+    title: Resource Exhaustion or Contention
+    description: 'Impact (ST0009): Resource Exhaustion or Contention is the deliberate depletion or monopolization
+      of a finite spacecraft resource. Exhaustion reduces the available capacity.'
+    reference_url: https://sparta.aerospace.org/technique/IMP-0013/
+  - external_id: IMP-0014
+    title: Timing or Synchronization Manipulation
+    description: 'Impact (ST0009): Timing or Synchronization Manipulation is the deliberate alteration of
+      a spacecraft’s time reference or synchronization state. An adversary may shift the onboard clock or
+      corrupt a trusted timing source.'
+    reference_url: https://sparta.aerospace.org/technique/IMP-0014/
