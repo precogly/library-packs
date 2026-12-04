@@ -1,0 +1,657 @@
+mappings:
+- component: command-telemetry-system
+  threats:
+  - threat: c2-malicious-commanding-from-compromised-c2
+    applies_to: component
+    severity: critical
+  - threat: c2-stolen-operator-credentials
+    applies_to: component
+    severity: high
+  - threat: c2-telemetry-display-deception
+    applies_to: component
+    severity: high
+  - threat: c2-ransomware-halts-commanding
+    applies_to: component
+    severity: high
+  - threat: c2-command-database-exfiltration
+    applies_to: component
+    severity: high
+- component: mission-planning-system
+  threats:
+  - threat: mps-malicious-stored-command-sequence
+    applies_to: component
+    severity: critical
+  - threat: mps-pass-schedule-manipulation
+    applies_to: component
+  - threat: mps-operations-plan-disclosure
+    applies_to: component
+  - threat: mps-resource-model-tampering
+    applies_to: component
+    severity: high
+  - threat: pdp-tasking-portal-abuse
+    applies_to: component
+    severity: high
+- component: flight-dynamics-system
+  threats:
+  - threat: fds-forged-conjunction-data
+    applies_to: component
+    severity: high
+  - threat: fds-maneuver-plan-tampering
+    applies_to: component
+    severity: critical
+  - threat: fds-tracking-data-poisoning
+    applies_to: component
+    severity: high
+  - threat: fds-orbit-and-maneuver-disclosure
+    applies_to: component
+- component: telemetry-archive
+  threats:
+  - threat: tma-archive-tampering-hides-anomalies
+    applies_to: component
+    severity: high
+  - threat: tma-bulk-telemetry-exfiltration
+    applies_to: component
+  - threat: tma-archive-destruction
+    applies_to: component
+    severity: high
+  - threat: tma-poisoned-anomaly-baselines
+    applies_to: component
+- component: ground-station-antenna
+  threats:
+  - threat: link-uplink-jamming
+    applies_to: flow
+    flow_types: &id001
+    - signal
+    severity: high
+  - threat: link-downlink-jamming
+    applies_to: flow
+    flow_types: *id001
+  - threat: link-command-replay
+    applies_to: flow
+    flow_types:
+    - signal
+    severity: high
+  - threat: link-rogue-ground-station-commanding
+    applies_to: flow
+    flow_types:
+    - signal
+    severity: critical
+  - threat: link-downlink-eavesdropping
+    applies_to: flow
+    flow_types: *id001
+    severity: high
+  - threat: link-unencrypted-ttc
+    applies_to: flow
+    flow_types:
+    - signal
+    severity: critical
+  - threat: gsa-acu-pointing-manipulation
+    applies_to: both
+    flow_types:
+    - control
+    severity: high
+  - threat: gsa-acu-firmware-implant
+    applies_to: component
+    severity: high
+  - threat: gsa-remote-site-rf-tap
+    applies_to: component
+  - threat: gsa-antenna-drive-damage
+    applies_to: both
+    flow_types:
+    - control
+    severity: high
+- component: ground-station-baseband
+  threats:
+  - threat: gsb-sle-frame-injection
+    applies_to: both
+    flow_types:
+    - data
+    severity: critical
+  - threat: gsb-sle-return-interception
+    applies_to: both
+    flow_types:
+    - data
+    severity: high
+  - threat: gsb-modem-configuration-tampering
+    applies_to: component
+  - threat: gsb-fep-telemetry-filtering
+    applies_to: component
+    severity: high
+- component: ground-station-monitor-control
+  threats:
+  - threat: gmc-remote-station-takeover
+    applies_to: component
+    severity: critical
+  - threat: gmc-pass-configuration-tampering
+    applies_to: component
+    severity: high
+  - threat: gmc-station-reconnaissance
+    applies_to: component
+  - threat: gmc-station-shutdown
+    applies_to: component
+    severity: high
+- component: ground-crypto-unit
+  threats:
+  - threat: gcu-bypass-plaintext-mode
+    applies_to: component
+    severity: critical
+  - threat: gcu-key-extraction
+    applies_to: component
+    severity: critical
+  - threat: gcu-command-signing-oracle
+    applies_to: component
+    severity: critical
+  - threat: gcu-crypto-desynchronization-lockout
+    applies_to: component
+    severity: high
+  - threat: kmf-key-distribution-interception
+    applies_to: flow
+    flow_types:
+    - data
+    severity: critical
+- component: space-key-management
+  threats:
+  - threat: kmf-mission-key-theft
+    applies_to: component
+    severity: critical
+  - threat: kmf-malicious-key-replacement
+    applies_to: component
+    severity: critical
+  - threat: kmf-key-distribution-interception
+    applies_to: both
+    flow_types:
+    - data
+    severity: critical
+  - threat: kmf-key-inventory-loss
+    applies_to: component
+    severity: high
+- component: payload-data-processing
+  threats:
+  - threat: pdp-tasking-portal-abuse
+    applies_to: component
+    severity: high
+  - threat: pdp-product-tampering
+    applies_to: component
+    severity: high
+  - threat: pdp-product-exfiltration
+    applies_to: component
+    severity: high
+  - threat: pdp-processing-chain-outage
+    applies_to: component
+- component: ground-station-service
+  threats:
+  - threat: gss-provider-compromise
+    applies_to: component
+    severity: critical
+  - threat: gss-tenant-account-takeover
+    applies_to: component
+    severity: high
+  - threat: gss-cross-tenant-data-exposure
+    applies_to: component
+  - threat: gss-provider-service-denial
+    applies_to: component
+    severity: high
+- component: satcom-gateway
+  threats:
+  - threat: link-uplink-jamming
+    applies_to: flow
+    flow_types: &id002
+    - signal
+    severity: high
+  - threat: link-downlink-jamming
+    applies_to: flow
+    flow_types: *id002
+  - threat: link-downlink-eavesdropping
+    applies_to: flow
+    flow_types: *id002
+    severity: high
+  - threat: gw-nms-malicious-terminal-firmware-push
+    applies_to: component
+    severity: critical
+  - threat: gw-hub-traffic-interception
+    applies_to: component
+    severity: high
+  - threat: gw-return-channel-flooding
+    applies_to: component
+  - threat: gw-terminal-location-disclosure
+    applies_to: component
+    severity: high
+- component: user-terminal
+  threats:
+  - threat: link-uplink-jamming
+    applies_to: flow
+    flow_types: &id003
+    - signal
+    severity: high
+  - threat: link-downlink-jamming
+    applies_to: flow
+    flow_types: *id003
+  - threat: link-downlink-eavesdropping
+    applies_to: flow
+    flow_types: *id003
+    severity: high
+  - threat: gw-nms-malicious-terminal-firmware-push
+    applies_to: component
+    severity: critical
+  - threat: gw-terminal-location-disclosure
+    applies_to: component
+    severity: high
+  - threat: ut-terminal-cloning
+    applies_to: component
+    severity: high
+  - threat: ut-exposed-management-interface
+    applies_to: component
+    severity: high
+  - threat: ut-terminal-reverse-engineering
+    applies_to: component
+- component: relay-satellite
+  threats:
+  - threat: link-uplink-jamming
+    applies_to: flow
+    flow_types: &id004
+    - signal
+    severity: high
+  - threat: link-downlink-jamming
+    applies_to: flow
+    flow_types: *id004
+  - threat: link-command-replay
+    applies_to: flow
+    flow_types:
+    - signal
+    severity: high
+  - threat: link-rogue-ground-station-commanding
+    applies_to: flow
+    flow_types:
+    - signal
+    severity: critical
+  - threat: link-downlink-eavesdropping
+    applies_to: flow
+    flow_types: *id004
+    severity: high
+  - threat: rly-compromised-relay-command-injection
+    applies_to: component
+    severity: critical
+  - threat: rly-relay-data-interception
+    applies_to: component
+    severity: high
+  - threat: rly-relay-service-denial
+    applies_to: component
+    severity: high
+  - threat: rly-relay-as-pivot-between-users
+    applies_to: component
+    severity: high
+- component: onboard-computer
+  threats:
+  - threat: obc-boot-memory-bootkit
+    applies_to: component
+    severity: critical
+  - threat: obc-hardware-firmware-corruption
+    applies_to: component
+    severity: high
+  - threat: obc-induced-single-event-upset
+    applies_to: component
+  - threat: obc-side-channel-key-leakage
+    applies_to: component
+    severity: high
+  - threat: obc-watchdog-fault-protection-disable
+    applies_to: component
+    severity: high
+  - threat: rpo-docking-servicing-trust-abuse
+    applies_to: component
+    severity: critical
+- component: flight-software
+  threats:
+  - threat: fsw-code-flaw-exploitation
+    applies_to: component
+    severity: critical
+  - threat: fsw-process-injection-rootkit
+    applies_to: component
+    severity: high
+  - threat: fsw-safe-mode-exploitation
+    applies_to: component
+    severity: critical
+  - threat: fsw-time-tagged-logic-bomb
+    applies_to: component
+    severity: high
+  - threat: fsw-memory-load-dump-abuse
+    applies_to: component
+    severity: high
+- component: ttc-transponder
+  threats:
+  - threat: link-uplink-jamming
+    applies_to: flow
+    flow_types: &id005
+    - signal
+    severity: high
+  - threat: link-downlink-jamming
+    applies_to: flow
+    flow_types: *id005
+  - threat: link-command-replay
+    applies_to: flow
+    flow_types:
+    - signal
+    severity: high
+  - threat: link-rogue-ground-station-commanding
+    applies_to: flow
+    flow_types:
+    - signal
+    severity: critical
+  - threat: link-downlink-eavesdropping
+    applies_to: flow
+    flow_types: *id005
+    severity: high
+  - threat: link-unencrypted-ttc
+    applies_to: flow
+    flow_types:
+    - signal
+    severity: critical
+  - threat: ttc-transponder-reconfiguration-exfiltration
+    applies_to: component
+    severity: high
+  - threat: ttc-receiver-lockout-status-masking
+    applies_to: component
+    severity: high
+  - threat: ttc-backup-receiver-access
+    applies_to: component
+    severity: critical
+  - threat: eps-hpm-emp-damage
+    applies_to: component
+    severity: high
+- component: software-defined-radio
+  threats:
+  - threat: link-uplink-jamming
+    applies_to: flow
+    flow_types: &id006
+    - signal
+    severity: high
+  - threat: link-downlink-jamming
+    applies_to: flow
+    flow_types: *id006
+  - threat: link-command-replay
+    applies_to: flow
+    flow_types:
+    - signal
+    severity: high
+  - threat: link-rogue-ground-station-commanding
+    applies_to: flow
+    flow_types:
+    - signal
+    severity: critical
+  - threat: link-downlink-eavesdropping
+    applies_to: flow
+    flow_types: *id006
+    severity: high
+  - threat: link-unencrypted-ttc
+    applies_to: flow
+    flow_types:
+    - signal
+    severity: critical
+  - threat: sdr-malicious-waveform-firmware
+    applies_to: component
+    severity: critical
+  - threat: sdr-covert-exfiltration-waveform
+    applies_to: component
+    severity: high
+  - threat: sdr-misconfiguration-link-denial
+    applies_to: component
+    severity: high
+  - threat: sdr-crypto-mode-bypass
+    applies_to: component
+    severity: critical
+- component: spacecraft-data-bus
+  threats:
+  - threat: bus-message-spoofing-replay
+    applies_to: flow
+    flow_types:
+    - message
+    severity: high
+  - threat: bus-flooding-babbling-node
+    applies_to: both
+    flow_types:
+    - message
+    severity: high
+  - threat: bus-traffic-eavesdropping
+    applies_to: flow
+    flow_types:
+    - message
+  - threat: bus-routing-table-tampering
+    applies_to: both
+    flow_types:
+    - message
+    severity: high
+  - threat: bus-lack-of-segregation
+    applies_to: component
+    severity: critical
+- component: adcs
+  threats:
+  - threat: adcs-sensor-data-spoofing
+    applies_to: component
+    severity: high
+  - threat: adcs-control-parameter-tampering
+    applies_to: component
+    severity: critical
+  - threat: adcs-laser-dazzling-blinding
+    applies_to: component
+    severity: high
+  - threat: adcs-navigation-telemetry-disclosure
+    applies_to: component
+  - threat: prop-momentum-propellant-depletion
+    applies_to: component
+    severity: high
+  - threat: rpo-grappling
+    applies_to: component
+    severity: critical
+- component: gnss-receiver
+  threats:
+  - threat: adcs-navigation-telemetry-disclosure
+    applies_to: component
+  - threat: gnss-signal-spoofing
+    applies_to: component
+    severity: high
+  - threat: gnss-signal-jamming
+    applies_to: component
+  - threat: gnss-time-spoofing-clock-manipulation
+    applies_to: component
+    severity: high
+  - threat: gnss-receiver-configuration-tampering
+    applies_to: component
+- component: electrical-power-subsystem
+  threats:
+  - threat: eps-malicious-load-switching
+    applies_to: component
+    severity: critical
+  - threat: eps-battery-charge-manipulation
+    applies_to: component
+    severity: high
+  - threat: eps-hpm-emp-damage
+    applies_to: component
+    severity: high
+  - threat: eps-power-telemetry-falsification
+    applies_to: component
+    severity: high
+  - threat: prop-heater-thermal-tampering
+    applies_to: component
+    severity: high
+- component: propulsion-subsystem
+  threats:
+  - threat: adcs-navigation-telemetry-disclosure
+    applies_to: component
+  - threat: prop-unauthorized-thruster-firing
+    applies_to: component
+    severity: critical
+  - threat: prop-momentum-propellant-depletion
+    applies_to: component
+    severity: high
+  - threat: prop-heater-thermal-tampering
+    applies_to: component
+    severity: high
+  - threat: prop-sensor-status-spoofing
+    applies_to: component
+    severity: high
+- component: mission-payload
+  threats:
+  - threat: adcs-laser-dazzling-blinding
+    applies_to: component
+    severity: high
+  - threat: pl-payload-data-manipulation
+    applies_to: component
+    severity: high
+  - threat: pl-onboard-ml-poisoning
+    applies_to: component
+  - threat: pl-unauthorized-payload-tasking
+    applies_to: component
+    severity: high
+  - threat: pl-bent-pipe-transponder-hijack
+    applies_to: component
+    severity: high
+- component: hosted-payload
+  threats:
+  - threat: hp-pivot-to-host-spacecraft
+    applies_to: component
+    severity: critical
+  - threat: hp-host-compromise-of-payload
+    applies_to: component
+    severity: high
+  - threat: hp-partition-virtualization-escape
+    applies_to: component
+    severity: critical
+  - threat: hp-resource-exhaustion
+    applies_to: component
+    severity: high
+  - threat: hp-payload-channel-exfiltration
+    applies_to: component
+    severity: high
+- component: onboard-storage
+  threats:
+  - threat: ssr-onboard-ransomware-wiper
+    applies_to: component
+    severity: critical
+  - threat: ssr-event-log-overflow
+    applies_to: component
+  - threat: ssr-stored-image-tampering
+    applies_to: component
+    severity: high
+  - threat: ssr-playback-replay-exfiltration
+    applies_to: component
+    severity: high
+- component: inter-satellite-link-terminal
+  threats:
+  - threat: link-uplink-jamming
+    applies_to: flow
+    flow_types: &id007
+    - signal
+    severity: high
+  - threat: link-downlink-jamming
+    applies_to: flow
+    flow_types: *id007
+  - threat: link-command-replay
+    applies_to: flow
+    flow_types:
+    - signal
+    severity: high
+  - threat: link-downlink-eavesdropping
+    applies_to: flow
+    flow_types: *id007
+    severity: high
+  - threat: isl-compromised-neighbor-hopping
+    applies_to: component
+    severity: critical
+  - threat: isl-crosslink-redirection
+    applies_to: component
+    severity: high
+  - threat: isl-time-distribution-poisoning
+    applies_to: component
+    severity: high
+  - threat: isl-crosslink-flooding
+    applies_to: component
+    severity: high
+  - threat: rpo-rogue-spacecraft-trusted-peer
+    applies_to: component
+    severity: high
+- component: fsw-build-pipeline
+  threats:
+  - threat: fbp-toolchain-dependency-compromise
+    applies_to: component
+    severity: critical
+  - threat: fbp-signing-key-misuse
+    applies_to: component
+    severity: critical
+  - threat: fbp-malicious-insider-backdoor
+    applies_to: component
+    severity: high
+  - threat: fbp-dev-site-breach-and-recon
+    applies_to: component
+    severity: high
+  - threat: fbp-build-pipeline-denial-of-service
+    applies_to: component
+- component: spacecraft-simulator
+  threats:
+  - threat: sim-model-theft
+    applies_to: component
+    severity: high
+  - threat: sim-tampered-validation-results
+    applies_to: component
+    severity: high
+  - threat: sim-testbed-pathway-to-flight
+    applies_to: component
+    severity: high
+  - threat: sim-testbed-loss-anomaly-response
+    applies_to: component
+- component: egse
+  threats:
+  - threat: egse-ait-compromise
+    applies_to: component
+    severity: critical
+  - threat: egse-unauthorized-software-loads
+    applies_to: component
+    severity: critical
+  - threat: egse-infected-removable-media
+    applies_to: component
+    severity: high
+  - threat: egse-hardware-supply-chain-insertion
+    applies_to: component
+    severity: high
+- component: launch-vehicle-interface
+  threats:
+  - threat: lvi-lv-rideshare-interface-abuse
+    applies_to: component
+    severity: high
+  - threat: lvi-premature-transmit-false-separation
+    applies_to: component
+    severity: critical
+  - threat: lvi-flight-termination-recon
+    applies_to: component
+    severity: high
+  - threat: lvi-launch-phase-information-gathering
+    applies_to: component
+- component: spacecraft-operator
+  threats:
+  - threat: op-social-engineering
+    applies_to: component
+    severity: high
+  - threat: op-credential-theft-c2-access
+    applies_to: component
+    severity: critical
+  - threat: op-insider-misuse-commanding
+    applies_to: component
+    severity: critical
+  - threat: op-deceived-by-falsified-telemetry
+    applies_to: component
+    severity: high
+- component: proximity-vehicle
+  threats:
+  - threat: rpo-close-range-emanation-collection
+    applies_to: component
+    severity: high
+  - threat: rpo-docking-servicing-trust-abuse
+    applies_to: component
+    severity: critical
+  - threat: rpo-grappling
+    applies_to: component
+    severity: critical
+  - threat: rpo-co-orbital-asat
+    applies_to: component
+    severity: critical
+  - threat: rpo-rogue-spacecraft-trusted-peer
+    applies_to: component
+    severity: high

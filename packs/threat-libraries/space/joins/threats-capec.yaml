@@ -1,0 +1,74 @@
+taxonomy: capec
+mappings:
+- threat: link-command-replay
+  entries:
+  - CAPEC-60
+- threat: link-rogue-ground-station-commanding
+  entries:
+  - CAPEC-115
+- threat: link-downlink-eavesdropping
+  entries:
+  - CAPEC-651
+- threat: c2-stolen-operator-credentials
+  entries:
+  - CAPEC-560
+- threat: tma-archive-tampering-hides-anomalies
+  entries:
+  - CAPEC-268
+- threat: gsb-sle-frame-injection
+  entries:
+  - CAPEC-94
+- threat: gsb-sle-return-interception
+  entries:
+  - CAPEC-651
+- threat: kmf-key-distribution-interception
+  entries:
+  - CAPEC-94
+- threat: gw-hub-traffic-interception
+  entries:
+  - CAPEC-651
+- threat: gw-return-channel-flooding
+  entries:
+  - CAPEC-125
+- threat: ut-exposed-management-interface
+  entries:
+  - CAPEC-70
+- threat: fsw-process-injection-rootkit
+  entries:
+  - CAPEC-552
+- threat: bus-flooding-babbling-node
+  entries:
+  - CAPEC-125
+- threat: bus-traffic-eavesdropping
+  entries:
+  - CAPEC-651
+- threat: ssr-event-log-overflow
+  entries:
+  - CAPEC-268
+- threat: isl-crosslink-flooding
+  entries:
+  - CAPEC-125
+- threat: fbp-signing-key-misuse
+  entries:
+  - CAPEC-473
+- threat: fbp-malicious-insider-backdoor
+  entries:
+  - CAPEC-443
+- threat: fbp-dev-site-breach-and-recon
+  entries:
+  - CAPEC-169
+- threat: lvi-launch-phase-information-gathering
+  entries:
+  - CAPEC-169
+- threat: op-social-engineering
+  entries:
+  - CAPEC-98
+- threat: op-credential-theft-c2-access
+  entries:
+  - CAPEC-593
+- threat: op-insider-misuse-commanding
+  entries:
+  - CAPEC-122
+- threat: rpo-close-range-emanation-collection
+  entries:
+  - CAPEC-651

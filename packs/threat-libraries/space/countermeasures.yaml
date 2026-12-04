@@ -1,0 +1,963 @@
+countermeasures:
+- id: sdls-command-authentication
+  name: Authenticated Telecommands (CCSDS SDLS)
+  description: Protect every telecommand frame with a message authentication code using the CCSDS Space
+    Data Link Security (SDLS) protocol or an equivalent onboard crypto unit, with keys unique to the spacecraft.
+    The spacecraft rejects and counts any frame that fails verification, so only holders of the mission
+    keys can command it.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+- id: sdls-anti-replay
+  name: Anti-Replay Sequence Numbers
+  description: Carry a monotonically increasing anti-replay sequence number in each authenticated frame
+    (SDLS security header) and accept only values inside a narrow window above the last accepted one.
+    Persist the counter across resets and alarm on repeated or out-of-window frames, so captured commands
+    cannot be re-sent later.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: low
+- id: link-encryption
+  name: Telecommand and Telemetry Encryption
+  description: Encrypt telecommand and telemetry frames with authenticated encryption (for example AES-GCM
+    as profiled by CCSDS 352.0-B) using SDLS or a dedicated crypto unit. This keeps command content, telemetry
+    and spacecraft state confidential to anyone intercepting the RF link.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+- id: payload-downlink-encryption
+  name: Payload Data Downlink Encryption
+  description: Encrypt mission and payload data on the downlink, and end to end where it crosses third-party
+    ground networks. Use keys separate from the TT&C keys, so intercepting the downlink or compromising
+    a ground provider does not expose mission products.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+- id: transec-spread-spectrum
+  name: TRANSEC (Spread Spectrum and Frequency Hopping)
+  description: Apply transmission security such as direct-sequence spread spectrum, frequency hopping
+    or burst transmission with keyed spreading codes. This lowers the probability of intercept and detection
+    and raises the power an adversary needs to jam or spoof the link.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: high
+- id: antenna-nulling-adaptive-filtering
+  name: Antenna Nulling and Adaptive Interference Filtering
+  description: Use adaptive or phased-array antennas and receiver filtering to steer nulls toward interference
+    sources and suppress out-of-profile signals. Uplinks and user links then keep working through jamming
+    coming from a different direction.
+  control_functions:
+  - preventive
+  - compensating
+  control_nature: technical
+  cost: high
+- id: rf-interference-monitoring
+  name: RF Spectrum Monitoring and Interference Geolocation
+  description: Continuously monitor uplink and downlink spectrum at ground stations and gateways, alert
+    on carriers, power levels or modulation that do not match the plan, and geolocate interference sources.
+    Detected jamming and rogue uplinks are reported and acted on, not mistaken for equipment faults.
+  control_functions:
+  - detective
+  control_nature: technical
+  cost: medium
+  default_status: platform
+- id: alternate-communication-paths
+  name: Alternate Communication Paths
+  description: Keep alternate ground stations, frequencies, relay services and command paths that are
+    qualified, secured to the same level as the primary path and exercised regularly. Operators can then
+    fail over when the primary link is jammed, denied or compromised.
+  control_functions:
+  - recovery
+  - compensating
+  control_nature: technical
+  cost: high
+- id: traffic-flow-masking
+  name: Traffic Flow Analysis Defense
+  description: Mask link activity patterns with constant-rate or padded transmissions, encrypted headers
+    where the protocol allows, and scheduled dummy traffic. An observer then cannot infer commanding activity,
+    modes or mission events from traffic volume and timing.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+- id: secure-command-modes
+  name: Restricted Command Acceptance Modes
+  description: Accept only authenticated commands in normal operations, and restrict the command set and
+    acceptance conditions during contingency, safe or launch modes. Any clear-mode or bypass path is limited
+    to a minimal recovery set, protected by its own credentials and reported in telemetry.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+- id: transmitter-configuration-limits
+  name: Transmitter Configuration Limits
+  description: Enforce limits in hardware or protected firmware on transmitter frequency, power, modulation
+    and destination settings. Require authenticated, two-step commands to change them, and report configuration
+    in housekeeping telemetry, so a compromised process cannot redirect data to unplanned frequencies
+    or turn the radio into an interference source.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: medium
+- id: command-authorization-rbac
+  name: Role-Based Command Authorization
+  description: Assign every command and procedure a privilege level in the C2 system and allow operators
+    to send only the commands their role and shift authorize. Enforce this in the C2 server, not just
+    the client, and record who released each command.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: low
+- id: critical-command-two-person-rule
+  name: Two-Person Rule for Critical Commands
+  description: 'Require independent approval by a second authorized person before hazardous or irreversible
+    commands are sent: propulsion, deorbit, key changes, software loads, safing overrides, transmitter
+    changes. Enforce the rule in the C2 workflow, so one compromised account or insider cannot issue them.'
+  control_functions:
+  - preventive
+  - deterrent
+  control_nature: administrative
+  cost: low
+- id: critical-command-interlocks
+  name: Onboard Critical Command Interlocks
+  description: Protect critical functions onboard with arm-then-fire sequences, prerequisite state checks,
+    timeouts and hardware inhibits. A single command, a malformed command or a replayed command cannot
+    fire thrusters, deploy mechanisms, erase memory or change keys.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+- id: command-load-validation
+  name: Command Load and Sequence Validation
+  description: Check every command load, stored sequence, table and maneuver plan against flight rules
+    and constraints before uplink, and run it on the simulator or a digital twin. Hash and sign the approved
+    load, and confirm onboard that what was received is what was approved.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: medium
+- id: command-audit-logging
+  name: Tamper-Evident Command and Operator Logging
+  description: Record every command sent, approval, procedure run, login and configuration change in the
+    C2 and ground systems to an append-only log with synchronized time. Reconcile it against onboard command
+    counters after each pass, so unauthorized commanding is detected and cannot be denied.
+  control_functions:
+  - detective
+  - deterrent
+  control_nature: technical
+  cost: low
+- id: operator-strong-authentication
+  name: Strong Operator Authentication
+  description: Require phishing-resistant multi-factor authentication for C2, mission planning, flight
+    dynamics, key management and station control consoles. Use individual named accounts and protect the
+    credential stores, so stolen passwords alone cannot reach spacecraft commanding.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: low
+- id: mission-information-protection
+  name: Protect Sensitive Mission Information
+  description: Classify and restrict the command and telemetry database, ICDs, procedures, key material,
+    software source and design data on a need-to-know basis. Track where copies live, including contractors,
+    and keep identifying details off public channels.
+  control_functions:
+  - preventive
+  control_nature: administrative
+  cost: low
+- id: ops-network-segmentation
+  name: Mission Operations Network Segmentation
+  description: Put the C2, flight dynamics, key management and station control systems in dedicated mission
+    networks, separated from enterprise IT and the internet. Use firewalls, one-way gateways or data diodes
+    for telemetry and product export, so a corporate compromise does not reach the command path.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+  default_status: platform
+- id: secure-remote-operations-access
+  name: Controlled Remote Operations Access
+  description: Route remote operator and vendor access to mission systems through a hardened, monitored
+    access gateway with MFA, per-session approval, session recording and automatic termination. Do not
+    allow standing direct remote access to command or station systems.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: medium
+- id: sle-service-authentication
+  name: Authenticated and Encrypted SLE Links
+  description: Configure CCSDS Space Link Extension service instances to require credentials at BIND,
+    using the ISP1 authentication procedure, and run them over TLS or an encrypted tunnel. Limit each
+    instance to authorized peers and scheduled pass windows, so frames cannot be injected or read on the
+    ground WAN.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: low
+- id: critical-telemetry-monitoring
+  name: Monitor Critical Telemetry Points
+  description: Define and continuously monitor security-relevant telemetry and alert on unexpected changes
+    or gaps. This includes command and rejected-command counters, authentication failures, receiver lock
+    and signal strength, crypto mode, clock, software versions, memory loads and mode transitions.
+  control_functions:
+  - detective
+  control_nature: technical
+  cost: low
+- id: onboard-intrusion-detection
+  name: Onboard Intrusion Detection and Prevention
+  description: Run onboard monitoring that learns normal command, bus, process and resource behavior and
+    flags or blocks deviations. Examples are unexpected command sources, abnormal message rates, new processes
+    or out-of-envelope parameter changes. Results go to the ground in telemetry for analysis.
+  control_functions:
+  - detective
+  - preventive
+  control_nature: technical
+  cost: high
+- id: mission-security-monitoring
+  name: Integrated Mission Security Monitoring
+  description: Correlate ground security logs, RF monitoring, SLE and station events with spacecraft telemetry
+    anomalies in one monitoring function, with playbooks for space-specific incidents. A cyber attack
+    that crosses ground and space shows up as one incident, not unrelated faults.
+  control_functions:
+  - detective
+  - corrective
+  control_nature: technical
+  cost: high
+  default_status: platform
+- id: space-threat-intelligence
+  name: Space Threat Intelligence Program
+  description: Collect and act on space-sector threat intelligence (for example Space ISAC, CISA and vendor
+    advisories, SPARTA updates) about actors, techniques, vulnerable products and counterspace activity.
+    Feed it into detection rules, patch priorities and risk assessments.
+  control_functions:
+  - detective
+  - preventive
+  control_nature: administrative
+  cost: low
+  default_status: platform
+- id: protected-onboard-logging
+  name: Protected Onboard Event Logging
+  description: Keep security-relevant onboard events in a protected log that cannot be cleared by normal
+    commands, gives priority to security events when full, and reports overflow. Downlink it at every
+    contact, so an attacker cannot erase evidence by flooding the log or wiping memory.
+  control_functions:
+  - detective
+  control_nature: technical
+  cost: low
+- id: secure-boot-chain
+  name: Secure Boot Chain
+  description: Boot the onboard computer from immutable boot ROM that verifies the signature of each stage
+    (bootloader, OS or kernel, flight software, FPGA configuration) before running it. Fall back to a
+    known-good image if verification fails, and report the result in telemetry.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+- id: signed-software-uploads
+  name: Signed Software, Patch and Table Uploads
+  description: Sign flight software images, patches, tables, scripts and memory loads with a mission signing
+    key held in an HSM. Verify the signature, version and target onboard before anything is written or
+    activated, and reject rollback to older vulnerable versions.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+- id: fsw-input-validation
+  name: Defensive Command and Packet Parsing
+  description: Validate the length, range, type, checksum and state preconditions of every command, packet
+    and table field in flight software command handlers. Use a memory-safe or coding-standard-compliant
+    implementation, so malformed or hostile input cannot corrupt memory or trigger unintended functions.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+- id: fsw-security-testing
+  name: Flight Software Security Testing
+  description: Run static analysis, fuzzing of command and telemetry interfaces, protocol conformance
+    tests and adversarial penetration tests of flight and ground software on the simulator or flatsat
+    before launch and for every update. Track and fix findings before flight.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: medium
+- id: fsw-partitioning
+  name: Flight Software Partitioning and Least Privilege
+  description: Run applications in separate memory and time partitions (MMU or MPU, a separation kernel
+    or an ARINC 653 style hypervisor) with least-privilege access to devices, tables and the software
+    bus. A compromised or faulty application then cannot write another's memory or issue its commands.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: high
+- id: process-allowlisting
+  name: Onboard Application Allowlisting
+  description: Allow only a signed, configuration-controlled list of applications, scripts and tables
+    to load and run onboard. Changes to the list require authenticated, two-person-approved commands,
+    and the active list is reported in telemetry.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: medium
+- id: cyber-safe-mode
+  name: Cyber-Safe Mode
+  description: Provide a safe mode that is entered on detected cyber anomalies as well as faults. It keeps
+    command authentication and key protection active, exposes only a minimal recovery command set, and
+    has a secured recovery path. Safe mode then does not become the easiest time to take control.
+  control_functions:
+  - corrective
+  - recovery
+  control_nature: technical
+  cost: medium
+- id: robust-fault-management
+  name: Security-Aware Fault Management
+  description: Design FDIR so its thresholds, tables and enable flags are protected configuration, changes
+    are authenticated and reported, and responses distinguish likely attacks from random faults. Attackers
+    then cannot disable fault protection or abuse it to force harmful reconfigurations.
+  control_functions:
+  - preventive
+  - corrective
+  control_nature: technical
+  cost: medium
+- id: edac-memory-scrubbing
+  name: EDAC Memory and Configuration Scrubbing
+  description: Use error detection and correction memory, periodic scrubbing of RAM and FPGA configuration
+    memory, and triple modular redundancy for critical logic. Count and downlink corrected errors, so
+    induced or natural single-event upsets are corrected and abnormal upset rates show up.
+  control_functions:
+  - preventive
+  - detective
+  - corrective
+  control_nature: technical
+  cost: medium
+- id: independent-hardware-watchdog
+  name: Independent Hardware Watchdog
+  description: Use a hardware watchdog with its own clock and reset path that flight software cannot disable
+    or reconfigure in flight. A hung, hijacked or looping processor is always reset to a known-good image.
+  control_functions:
+  - corrective
+  control_nature: technical
+  cost: low
+- id: golden-image-recovery
+  name: Golden Image and Configuration Recovery
+  description: Keep a verified golden copy of boot, flight software and critical tables in write-protected
+    memory, plus redundant image slots. Provide a hardware-assisted path to restore them, so corrupted,
+    ransomed or wiped software can be recovered without trusting the compromised image.
+  control_functions:
+  - recovery
+  control_nature: technical
+  cost: medium
+- id: hidden-command-review
+  name: Hidden and Test Command Removal
+  description: Inventory every command, memory poke and peek, test mode and debug path in flight software
+    and firmware. Remove or disable undocumented and test-only functions before flight, and protect any
+    retained diagnostic commands with authentication and two-person approval.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: low
+- id: disable-debug-interfaces
+  name: Disable Debug and Test Interfaces
+  description: Disable, fuse or physically remove JTAG, debug UARTs, test connectors and in-system programming
+    paths on flight hardware before final closeout. Verify their state in the pre-ship configuration audit.
+  control_functions:
+  - preventive
+  control_nature: physical
+  cost: low
+- id: fpga-bitstream-authentication
+  name: FPGA Bitstream Authentication and Encryption
+  description: Authenticate and encrypt FPGA and SoC configuration bitstreams with device-bound keys,
+    verify readback CRCs, and lock configuration ports. Then only approved logic can be loaded and the
+    logic design cannot be read out.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+- id: sdr-reconfiguration-control
+  name: Authorized SDR Reconfiguration
+  description: Accept SDR waveform, firmware and FPGA updates only as signed images from the mission signing
+    authority, through an authenticated, two-person-approved procedure, with a protected fallback waveform
+    that always stays available.
+  control_functions:
+  - preventive
+  - recovery
+  control_nature: technical
+  cost: medium
+- id: side-channel-hardening
+  name: Side-Channel Resistant Cryptography
+  description: Implement onboard and ground cryptography with constant-time algorithms, power masking
+    or randomization and timing jitter, and test it for side channels. Keys then cannot be recovered from
+    power, timing or electromagnetic emanations.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: high
+- id: tempest-emsec
+  name: TEMPEST / EMSEC Design
+  description: 'Apply emission security to spacecraft avionics, crypto units and ground crypto equipment:
+    red/black separation, filtering, shielding and cable routing. Unintended emanations then do not carry
+    plaintext or key material that a nearby receiver or proximity spacecraft could collect.'
+  control_functions:
+  - preventive
+  control_nature: physical
+  cost: high
+- id: electromagnetic-hardening
+  name: Electromagnetic Shielding and Hardening
+  description: Harden spacecraft and critical ground equipment against high-power microwave, EMP and intense
+    RF with shielding, surge protection, filtering and spare capacity in power and data interfaces.
+  control_functions:
+  - preventive
+  control_nature: physical
+  cost: high
+- id: bus-message-authentication
+  name: Onboard Bus Message Authentication
+  description: Authenticate critical commands and data on the onboard bus (for example with MACs on 1553,
+    SpaceWire or CAN messages, or encrypted software bus messages) and bind messages to the sending node.
+    A compromised subsystem or payload cannot then impersonate the C&DH or another subsystem.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: high
+- id: bus-segmentation
+  name: Onboard Bus Segmentation and Filtering
+  description: Separate critical spacecraft functions (C&DH, ADCS, EPS, propulsion) from payloads and
+    non-critical nodes with separate buses, bus guardians or filtering bridges. Allow only expected message
+    types, addresses and rates across each boundary.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: high
+- id: hosted-payload-isolation
+  name: Hosted Payload Isolation
+  description: Connect a hosted payload to the host only through a controlled interface unit. It passes
+    an allowlisted command set, separates host and payload data and keys, and enforces power, data-rate
+    and thermal budgets. The payload operator then cannot reach host bus functions, and a host compromise
+    does not expose payload data.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+- id: resilient-pnt
+  name: Resilient Position, Navigation and Timing
+  description: Use multi-constellation, multi-frequency GNSS with signal authentication such as Galileo
+    OSNMA where available. Cross-check GNSS against onboard orbit propagation, ground orbit determination
+    and inertial sensors, and reject or flag solutions and time steps that are not plausible.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: medium
+- id: secure-time-management
+  name: Authenticated Time Management
+  description: Accept time-correlation and clock-set commands only when authenticated, bound time jumps
+    to plausible steps, keep monotonic counters for security functions, and cross-check onboard time against
+    ground and GNSS sources. Time-tagged commands and anti-replay windows then cannot be subverted by
+    shifting the clock.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: low
+- id: sensor-cross-validation
+  name: Sensor Cross-Validation and Plausibility Checks
+  description: Fuse redundant and dissimilar sensors (star trackers, sun sensors, magnetometers, gyros)
+    and reject readings that disagree or violate physical limits. A single blinded, dazzled or spoofed
+    sensor then cannot drive attitude or safing decisions.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: medium
+- id: propulsion-hardware-inhibits
+  name: Independent Propulsion Inhibits and Limits
+  description: Keep independent hardware inhibits on thruster valves and heaters, and require arm, enable
+    and fire steps with timeouts. Enforce onboard limits on burn duration, total impulse and maneuver
+    frequency, so software or command compromise alone cannot cause a large unplanned maneuver or exhaust
+    propellant.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+- id: eps-protection
+  name: Protected Power Configuration
+  description: Protect essential bus loads, battery charge limits and load-shed logic in hardware or write-protected
+    configuration. Require authenticated, confirmed commands to switch critical power channels, so the
+    attitude, command receiver and thermal survival loads cannot be switched off by command or software.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+- id: payload-protective-modes
+  name: Payload Protective Shuttering and Filtering
+  description: Equip sensitive optical and RF payloads with shutters, optical filters, limiters and autonomous
+    protective modes that respond to intense illumination or RF. Lasers or high-power signals then cause
+    a temporary outage rather than permanent damage.
+  control_functions:
+  - preventive
+  - corrective
+  control_nature: physical
+  cost: medium
+- id: onboard-data-protection
+  name: Onboard Data Encryption and Integrity
+  description: Encrypt and integrity-protect payload data, stored commands and logs in onboard mass memory,
+    with keys that are not exposed to payload or non-critical software. Verify integrity before downlink
+    or execution.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: medium
+- id: ml-data-integrity
+  name: Onboard ML Model and Data Integrity
+  description: Sign and version onboard machine learning models and training data, validate them on the
+    ground against held-out data, and bound their outputs with deterministic safety checks. Poisoned models
+    or data then cannot drive autonomous decisions unchecked.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: medium
+- id: kmf-hsm-key-protection
+  name: HSM-Protected Mission Key Management
+  description: Generate and store master, traffic and signing keys in FIPS 140 validated HSMs within the
+    key management facility. Use split knowledge or secret sharing for master keys, a full key inventory
+    per spacecraft, and audited, role-separated key operations.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: high
+  default_status: platform
+- id: key-rotation-otar
+  name: Key Rotation and Authenticated OTAR
+  description: Use separate keys per spacecraft and per function, give them limited cryptoperiods, and
+    rotate them regularly through authenticated over-the-air rekeying. Use SDLS extended procedures or
+    the equivalent onboard key management, so a compromised key has limited value and lifetime.
+  control_functions:
+  - preventive
+  - corrective
+  control_nature: technical
+  cost: medium
+- id: key-compromise-recovery
+  name: Key Compromise Recovery Plan
+  description: Pre-load spare key sets and keep a protected emergency rekey and key revocation procedure
+    that has been exercised. Monitor onboard key state in telemetry, so a stolen or replaced key can be
+    withdrawn and control recovered without the compromised key.
+  control_functions:
+  - recovery
+  - detective
+  control_nature: administrative
+  cost: medium
+- id: controlled-key-loading
+  name: Controlled Key Loading
+  description: Load flight keys at ATLO and into ground crypto units only with tamper-evident fill devices,
+    under two-person control and accounting. Zeroize test keys before flight, and never use operational
+    keys in development or test environments.
+  control_functions:
+  - preventive
+  control_nature: administrative
+  cost: low
+- id: ground-station-physical-security
+  name: Ground Station Physical Security
+  description: Protect antenna sites, equipment shelters, crypto equipment and cabling with perimeter
+    controls, access control, CCTV, intrusion alarms and visitor escort, including at remote or unattended
+    stations.
+  control_functions:
+  - preventive
+  - detective
+  - deterrent
+  control_nature: physical
+  cost: medium
+  default_status: platform
+- id: antenna-command-safety-limits
+  name: Antenna Pointing and Radiation Safety Limits
+  description: 'Validate antenna control unit pointing, tracking and transmit commands against pass predictions
+    and site limits: elevation masks, keep-out zones, sun avoidance, RF exposure zones and drive rate
+    limits. Use independent hardware limit switches and transmit inhibits.'
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: low
+- id: station-configuration-baseline
+  name: Ground Station Configuration Baseline and Integrity Monitoring
+  description: Keep a configuration-managed baseline for station equipment, firmware, M&C scripts and
+    pass configurations. Verify it before each pass and alert on drift, so tampered frequencies, crypto
+    modes or routing are caught before they take effect.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: low
+- id: vendor-access-control
+  name: Vendor and Partner Access Control
+  description: Grant equipment vendors, partners and collaborators only time-limited, least-privilege
+    access to named systems through the controlled access gateway, under contract security terms. Review
+    it regularly and revoke it when no longer needed.
+  control_functions:
+  - preventive
+  control_nature: administrative
+  cost: low
+- id: ground-provider-assurance
+  name: Ground Service Provider Security Assurance
+  description: Assess commercial ground station, relay and cloud ground service providers before use and
+    periodically. Write security requirements into contracts covering tenant isolation, key handling,
+    logging, incident notification and personnel, and verify them.
+  control_functions:
+  - preventive
+  control_nature: administrative
+  cost: medium
+- id: operator-end-to-end-crypto
+  name: Operator-Held End-to-End Link Security
+  description: Terminate command authentication and mission data encryption in operator-controlled equipment
+    or software, not in the third-party station or relay. Provider systems then only carry protected frames
+    and never hold the mission keys.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+- id: relay-link-protection
+  name: Relay Link Protection
+  description: Authenticate and encrypt commands and data end to end across relay satellites and relay
+    services, and validate forwarded commands onboard the user spacecraft. A compromised or spoofed relay
+    can then deny service but cannot command or read the mission.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+- id: crypto-unit-hardening
+  name: Ground Crypto Unit Hardening and Accounting
+  description: Operate ground crypto units in protected enclosures with tamper detection and zeroization,
+    locked-down management interfaces, change control on crypto configuration, and periodic accounting.
+    Monitor bypass or plaintext modes and alarm on them.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: medium
+- id: terminal-firmware-signing
+  name: Signed User Terminal Firmware and Updates
+  description: Sign terminal firmware and configuration and verify it in the terminal's secure boot. Stage
+    over-the-air updates, with rollback protection and a recovery image, so a compromised management system
+    cannot push wipers or malicious firmware to the fleet.
+  control_functions:
+  - preventive
+  - recovery
+  control_nature: technical
+  cost: medium
+- id: terminal-authentication
+  name: User Terminal Authentication
+  description: Give each user terminal a unique hardware-bound credential and require mutual authentication
+    with the hub before it joins the network or accepts management commands. Revoke cloned or reported
+    terminals.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+- id: gateway-management-isolation
+  name: Gateway and NMS Management Isolation
+  description: Isolate the hub network management system and terminal management plane from user traffic
+    and the internet. Require MFA and approvals for fleet-wide actions such as mass firmware or configuration
+    pushes, and monitor management VPN and API access.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: medium
+- id: user-traffic-encryption
+  name: User Traffic Encryption
+  description: Encrypt user traffic across the satellite link and the gateway with modern authenticated
+    encryption. Encourage customers to apply their own end-to-end encryption, so intercepted satellite
+    signals do not reveal user communications.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+- id: crosslink-authentication
+  name: Authenticated Crosslinks and Routing
+  description: Mutually authenticate inter-satellite links with per-link keys, accept routing, timing
+    and command traffic only from authenticated neighbours, and authenticate routing table updates. Monitor
+    for unusual paths, so one compromised satellite cannot command or reroute the constellation.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: high
+- id: proliferated-resilient-architecture
+  name: Proliferated and Diversified Architecture
+  description: Spread mission capability across many satellites, orbits, ground sites and dissimilar implementations,
+    with spares and reconstitution plans. Loss of any single node, vendor product or ground site degrades
+    the mission rather than ending it.
+  control_functions:
+  - compensating
+  - recovery
+  control_nature: technical
+  cost: high
+- id: space-domain-awareness
+  name: Space Domain Awareness Monitoring
+  description: Track nearby objects, approaching spacecraft and RF emitters around the asset using commercial
+    and government SSA and onboard sensing where available. Alert operators to rendezvous, proximity or
+    co-orbital threats early enough to respond.
+  control_functions:
+  - detective
+  control_nature: technical
+  cost: medium
+  default_status: platform
+- id: defensive-maneuver-planning
+  name: Defensive Maneuver Capability
+  description: Keep propellant margin and pre-planned avoidance maneuvers, and give operators authority
+    to move the spacecraft away from threatening approaches, debris or co-orbital objects.
+  control_functions:
+  - corrective
+  - compensating
+  control_nature: technical
+  cost: high
+- id: osam-dual-authorization
+  name: Dual Authorization for Servicing Operations
+  description: Require both the servicer and client operators to authorize approach, capture, docking,
+    refuelling and release steps. Mutually authenticate the vehicles over the proximity link and docking
+    interface before any command or data passes between them.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+- id: conjunction-data-validation
+  name: Conjunction and Ephemeris Data Validation
+  description: Obtain conjunction data messages and ephemerides only over authenticated channels from
+    known providers, and cross-check them against independent orbit determination and a second source
+    before planning avoidance maneuvers.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: low
+- id: maneuver-plan-verification
+  name: Independent Maneuver Plan Verification
+  description: Have an independent flight dynamics check verify every maneuver plan and attitude profile
+    against independent orbit determination and mission constraints before uplink. Compare actual onboard
+    execution with the plan in telemetry.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: low
+- id: dev-environment-security
+  name: Flight Software Development Environment Security
+  description: Isolate flight software development, build and signing environments from general IT. Use
+    controlled accounts with MFA, hardened build hosts, restricted internet access and monitoring.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: medium
+  default_status: platform
+- id: fsw-sbom-vulnerability-management
+  name: Flight Software SBOM and Vulnerability Management
+  description: Maintain a software bill of materials for flight, ground and terminal software including
+    RTOS, libraries and firmware. Monitor it against vulnerability feeds, pin and verify dependencies
+    against confusion, and plan updates for vulnerable components.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: low
+- id: source-control-integrity
+  name: Protected Source Control and Code Review
+  description: Protect flight software repositories with protected branches, signed commits, mandatory
+    independent review of changes to command handling, crypto and boot code, and audit of repository permissions.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: low
+- id: build-provenance
+  name: Reproducible Builds and Build Provenance
+  description: Build flight images in hermetic, reproducible pipelines that record signed provenance of
+    sources, tools and dependencies. Sign the output with keys held in an HSM outside the CI system, and
+    compare independent rebuilds before release.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: medium
+- id: supplier-security-review
+  name: Space Supplier Security Review
+  description: Assess avionics, radio, software and integration suppliers for security practices and foreign
+    ownership or control. Flow down security requirements, prefer original component manufacturers and
+    authorized distributors, and review supplier changes.
+  control_functions:
+  - preventive
+  control_nature: administrative
+  cost: medium
+- id: anti-counterfeit-parts
+  name: Anti-Counterfeit Parts Control
+  description: Buy electronic parts from original manufacturers or authorized distributors, apply counterfeit-avoidance
+    and detection inspection (for example SAE AS5553 and AS6171), and keep traceability for flight parts
+    and FPGAs.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: administrative
+  cost: medium
+- id: hardware-tamper-evidence
+  name: Hardware Tamper Evidence and Inspection
+  description: Apply tamper-evident seals and controlled custody to flight hardware and crypto units during
+    build, shipping and integration. Inspect and record seal status at each handover, so physical tampering
+    before launch is detected.
+  control_functions:
+  - detective
+  - deterrent
+  control_nature: physical
+  cost: low
+- id: egse-isolation
+  name: EGSE and Test Network Isolation
+  description: Run EGSE, test consoles and flatsats on dedicated networks with no internet or enterprise
+    connectivity, controlled removable media, application allowlisting and named accounts. Treat a connection
+    to flight hardware as privileged access.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: medium
+- id: egse-configuration-control
+  name: EGSE Software and Test Script Configuration Control
+  description: Version, review and hash EGSE software, test scripts, command databases and loaded images.
+    Verify them before each test session, and keep test logs, so unauthorized loads or command sequences
+    during integration and test are prevented and detectable.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: low
+- id: pre-launch-configuration-audit
+  name: Pre-Launch Flight Configuration Audit
+  description: Before final closeout and again at the launch site, verify flight software and FPGA image
+    hashes, key states, enabled commands, debug interfaces and inhibit states against the approved flight
+    baseline. Record the result.
+  control_functions:
+  - detective
+  - preventive
+  control_nature: administrative
+  cost: low
+- id: test-environment-protection
+  name: Simulator and Test Asset Protection
+  description: Protect simulators, digital twins, flatsats and their data as sensitive mission assets
+    with access control, logging and separation from flight credentials. Use test keys and test identities
+    only, so compromising a testbed gives no flight access and minimal design insight.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: low
+- id: threat-modeling-criticality-analysis
+  name: Mission Threat Modeling and Criticality Analysis
+  description: 'Threat-model the whole mission: ground, link, space, user, development and launch, using
+    SPARTA techniques. Rank critical functions and components by mission impact, and update both at major
+    design changes and before launch.'
+  control_functions:
+  - preventive
+  control_nature: administrative
+  cost: low
+- id: lv-interface-restrictions
+  name: Launch Vehicle Interface Restrictions
+  description: Limit the launch vehicle umbilical and separation interfaces to the minimum signals needed.
+    Disable or inhibit commanding and software loading paths through them after encapsulation, and keep
+    spacecraft data interfaces with the launch vehicle and co-passengers isolated.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: low
+- id: launch-mode-inhibits
+  name: Separation-Gated Launch Mode Inhibits
+  description: Hold transmitters, deployments and propulsion inhibited through launch with independent
+    separation switches and timers, and require the spacecraft's own authenticated commissioning sequence
+    to release them. No launch vehicle signal or co-passenger can trigger them early.
+  control_functions:
+  - preventive
+  control_nature: technical
+  cost: low
+- id: rideshare-integration-requirements
+  name: Rideshare Integration Security Requirements
+  description: 'Agree security and interface requirements with the launch provider and integrator for
+    rideshare missions: no shared data connections with co-passengers, independent inhibits and controlled
+    access to the spacecraft during integration. Review co-passenger interfaces.'
+  control_functions:
+  - preventive
+  control_nature: administrative
+  cost: low
+- id: atlo-access-control
+  name: ATLO Facility Access Control and Escort
+  description: Control and log access to cleanrooms, integration areas and the launch site processing
+    facility. Escort third parties, keep a record of who touched flight hardware and when, and apply two-person
+    control to critical integration steps.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: physical
+  cost: medium
+- id: mission-personnel-training
+  name: Mission Personnel Security Training
+  description: Train operators, engineers and integrators on space-specific social engineering, handling
+    of mission-sensitive data and key material, recognizing cyber anomalies in telemetry, and incident
+    reporting.
+  control_functions:
+  - preventive
+  - deterrent
+  control_nature: administrative
+  cost: low
+  default_status: platform
+- id: insider-threat-program
+  name: Insider Threat Program
+  description: Vet personnel with privileged mission access, monitor privileged activity, and enforce
+    separation of duties and prompt access removal. Combine with two-person rules for critical actions.
+  control_functions:
+  - deterrent
+  - detective
+  control_nature: administrative
+  cost: medium
+  default_status: platform
+- id: mission-security-authorization
+  name: Mission Security Assessment and Authorization
+  description: Assess and formally authorize the mission's security controls across ground, link, space
+    and development before operations, with continuous monitoring and reauthorization on significant changes,
+    under an organizational space security policy.
+  control_functions:
+  - preventive
+  control_nature: administrative
+  cost: medium
+- id: ground-config-integrity
+  name: Mission Ground Software and Database Integrity
+  description: Hold the command and telemetry database, procedures, limit tables, planning constraint
+    models, flight dynamics configuration and ground software under configuration management. Hash or
+    sign approved baselines, verify them at load and before each operations shift, and alert on unapproved
+    changes, so tampered definitions cannot silently drive commanding or hide telemetry.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: medium
+- id: ground-data-backup-recovery
+  name: Immutable Ground Backups and Tested Recovery
+  description: Keep offline or immutable backups of C2 databases, telemetry archives, planning and flight
+    dynamics data, station configurations and the encrypted key inventory. Store them outside the mission
+    operations domain and rehearse restoration, including a standby operations center, so ransomware or
+    a wiper cannot end commanding or erase mission history.
+  control_functions:
+  - recovery
+  control_nature: technical
+  cost: medium
+- id: mission-product-integrity
+  name: Signed Mission Data Products
+  description: Hash raw payload frames at reception and sign processed products with their processing
+    provenance before cataloging and delivery. Customers and downstream systems verify signatures, so
+    products altered in processing, storage or distribution are detected before anyone acts on them.
+  control_functions:
+  - preventive
+  - detective
+  control_nature: technical
+  cost: medium

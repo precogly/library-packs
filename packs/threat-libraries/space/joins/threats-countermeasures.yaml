@@ -1,0 +1,759 @@
+mappings:
+- threat: link-uplink-jamming
+  countermeasures:
+  - transec-spread-spectrum
+  - antenna-nulling-adaptive-filtering
+  - rf-interference-monitoring
+  - alternate-communication-paths
+- threat: link-downlink-jamming
+  countermeasures:
+  - antenna-nulling-adaptive-filtering
+  - rf-interference-monitoring
+  - alternate-communication-paths
+  - transec-spread-spectrum
+- threat: link-command-replay
+  countermeasures:
+  - sdls-anti-replay
+  - sdls-command-authentication
+  - critical-telemetry-monitoring
+- threat: link-rogue-ground-station-commanding
+  countermeasures:
+  - sdls-command-authentication
+  - secure-command-modes
+  - rf-interference-monitoring
+  - critical-telemetry-monitoring
+- threat: link-downlink-eavesdropping
+  countermeasures:
+  - link-encryption
+  - payload-downlink-encryption
+  - user-traffic-encryption
+  - traffic-flow-masking
+- threat: link-unencrypted-ttc
+  countermeasures:
+  - link-encryption
+  - sdls-command-authentication
+  - secure-command-modes
+- threat: c2-malicious-commanding-from-compromised-c2
+  countermeasures:
+  - critical-command-two-person-rule
+  - command-authorization-rbac
+  - ops-network-segmentation
+  - mission-security-monitoring
+- threat: c2-stolen-operator-credentials
+  countermeasures:
+  - operator-strong-authentication
+  - secure-remote-operations-access
+  - command-audit-logging
+  - insider-threat-program
+- threat: c2-telemetry-display-deception
+  countermeasures:
+  - ground-config-integrity
+  - critical-telemetry-monitoring
+  - mission-security-monitoring
+- threat: c2-ransomware-halts-commanding
+  countermeasures:
+  - ops-network-segmentation
+  - ground-data-backup-recovery
+  - alternate-communication-paths
+- threat: c2-command-database-exfiltration
+  countermeasures:
+  - mission-information-protection
+  - ops-network-segmentation
+  - mission-security-monitoring
+- threat: mps-malicious-stored-command-sequence
+  countermeasures:
+  - command-load-validation
+  - critical-command-two-person-rule
+  - ground-config-integrity
+  - command-audit-logging
+- threat: mps-pass-schedule-manipulation
+  countermeasures:
+  - ground-config-integrity
+  - alternate-communication-paths
+  - command-audit-logging
+- threat: mps-operations-plan-disclosure
+  countermeasures:
+  - mission-information-protection
+  - ops-network-segmentation
+- threat: mps-resource-model-tampering
+  countermeasures:
+  - ground-config-integrity
+  - command-load-validation
+  - maneuver-plan-verification
+- threat: fds-forged-conjunction-data
+  countermeasures:
+  - conjunction-data-validation
+  - maneuver-plan-verification
+  - space-threat-intelligence
+- threat: fds-maneuver-plan-tampering
+  countermeasures:
+  - maneuver-plan-verification
+  - critical-command-two-person-rule
+  - command-load-validation
+  - ground-config-integrity
+- threat: fds-tracking-data-poisoning
+  countermeasures:
+  - maneuver-plan-verification
+  - conjunction-data-validation
+  - ground-config-integrity
+- threat: fds-orbit-and-maneuver-disclosure
+  countermeasures:
+  - mission-information-protection
+  - ops-network-segmentation
+- threat: tma-archive-tampering-hides-anomalies
+  countermeasures:
+  - command-audit-logging
+  - ground-data-backup-recovery
+  - mission-security-monitoring
+- threat: tma-bulk-telemetry-exfiltration
+  countermeasures:
+  - mission-information-protection
+  - ops-network-segmentation
+  - mission-security-monitoring
+- threat: tma-archive-destruction
+  countermeasures:
+  - ground-data-backup-recovery
+  - ops-network-segmentation
+  - operator-strong-authentication
+- threat: tma-poisoned-anomaly-baselines
+  countermeasures:
+  - ml-data-integrity
+  - ground-data-backup-recovery
+  - command-audit-logging
+- threat: gsa-acu-pointing-manipulation
+  countermeasures:
+  - antenna-command-safety-limits
+  - station-configuration-baseline
+  - ops-network-segmentation
+- threat: gsa-acu-firmware-implant
+  countermeasures:
+  - vendor-access-control
+  - station-configuration-baseline
+  - secure-remote-operations-access
+  - supplier-security-review
+- threat: gsa-remote-site-rf-tap
+  countermeasures:
+  - ground-station-physical-security
+  - payload-downlink-encryption
+  - link-encryption
+  - station-configuration-baseline
+- threat: gsa-antenna-drive-damage
+  countermeasures:
+  - antenna-command-safety-limits
+  - ops-network-segmentation
+  - alternate-communication-paths
+- threat: gsb-sle-frame-injection
+  countermeasures:
+  - sle-service-authentication
+  - sdls-command-authentication
+  - ops-network-segmentation
+- threat: gsb-sle-return-interception
+  countermeasures:
+  - sle-service-authentication
+  - link-encryption
+  - payload-downlink-encryption
+- threat: gsb-modem-configuration-tampering
+  countermeasures:
+  - station-configuration-baseline
+  - ops-network-segmentation
+  - alternate-communication-paths
+- threat: gsb-fep-telemetry-filtering
+  countermeasures:
+  - station-configuration-baseline
+  - mission-security-monitoring
+  - link-encryption
+- threat: gmc-remote-station-takeover
+  countermeasures:
+  - secure-remote-operations-access
+  - ops-network-segmentation
+  - vendor-access-control
+  - operator-strong-authentication
+- threat: gmc-pass-configuration-tampering
+  countermeasures:
+  - station-configuration-baseline
+  - crypto-unit-hardening
+  - command-audit-logging
+- threat: gmc-station-reconnaissance
+  countermeasures:
+  - mission-information-protection
+  - ops-network-segmentation
+  - secure-remote-operations-access
+- threat: gmc-station-shutdown
+  countermeasures:
+  - alternate-communication-paths
+  - ground-data-backup-recovery
+  - ops-network-segmentation
+- threat: gcu-bypass-plaintext-mode
+  countermeasures:
+  - crypto-unit-hardening
+  - secure-command-modes
+  - critical-telemetry-monitoring
+  - station-configuration-baseline
+- threat: gcu-key-extraction
+  countermeasures:
+  - crypto-unit-hardening
+  - kmf-hsm-key-protection
+  - controlled-key-loading
+  - key-compromise-recovery
+- threat: gcu-command-signing-oracle
+  countermeasures:
+  - ops-network-segmentation
+  - crypto-unit-hardening
+  - critical-command-two-person-rule
+  - command-audit-logging
+- threat: gcu-crypto-desynchronization-lockout
+  countermeasures:
+  - key-compromise-recovery
+  - crypto-unit-hardening
+  - controlled-key-loading
+  - critical-telemetry-monitoring
+- threat: kmf-mission-key-theft
+  countermeasures:
+  - kmf-hsm-key-protection
+  - ops-network-segmentation
+  - key-compromise-recovery
+  - insider-threat-program
+- threat: kmf-malicious-key-replacement
+  countermeasures:
+  - critical-command-two-person-rule
+  - kmf-hsm-key-protection
+  - key-compromise-recovery
+  - key-rotation-otar
+- threat: kmf-key-distribution-interception
+  countermeasures:
+  - kmf-hsm-key-protection
+  - controlled-key-loading
+  - ops-network-segmentation
+- threat: kmf-key-inventory-loss
+  countermeasures:
+  - ground-data-backup-recovery
+  - key-compromise-recovery
+  - kmf-hsm-key-protection
+- threat: pdp-tasking-portal-abuse
+  countermeasures:
+  - command-load-validation
+  - ops-network-segmentation
+  - payload-protective-modes
+  - operator-strong-authentication
+- threat: pdp-product-tampering
+  countermeasures:
+  - mission-product-integrity
+  - ground-config-integrity
+  - ops-network-segmentation
+- threat: pdp-product-exfiltration
+  countermeasures:
+  - mission-information-protection
+  - payload-downlink-encryption
+  - ops-network-segmentation
+- threat: pdp-processing-chain-outage
+  countermeasures:
+  - ground-data-backup-recovery
+  - ops-network-segmentation
+  - alternate-communication-paths
+- threat: gss-provider-compromise
+  countermeasures:
+  - operator-end-to-end-crypto
+  - ground-provider-assurance
+  - sdls-command-authentication
+  - vendor-access-control
+- threat: gss-tenant-account-takeover
+  countermeasures:
+  - operator-strong-authentication
+  - operator-end-to-end-crypto
+  - mission-security-monitoring
+- threat: gss-cross-tenant-data-exposure
+  countermeasures:
+  - operator-end-to-end-crypto
+  - payload-downlink-encryption
+  - ground-provider-assurance
+- threat: gss-provider-service-denial
+  countermeasures:
+  - alternate-communication-paths
+  - ground-provider-assurance
+  - operator-strong-authentication
+- threat: gw-nms-malicious-terminal-firmware-push
+  countermeasures:
+  - gateway-management-isolation
+  - terminal-firmware-signing
+  - secure-remote-operations-access
+  - critical-command-two-person-rule
+- threat: gw-hub-traffic-interception
+  countermeasures:
+  - user-traffic-encryption
+  - gateway-management-isolation
+  - insider-threat-program
+- threat: gw-return-channel-flooding
+  countermeasures:
+  - terminal-authentication
+  - alternate-communication-paths
+  - gateway-management-isolation
+- threat: gw-terminal-location-disclosure
+  countermeasures:
+  - gateway-management-isolation
+  - mission-information-protection
+  - user-traffic-encryption
+- threat: ut-terminal-cloning
+  countermeasures:
+  - terminal-authentication
+  - user-traffic-encryption
+- threat: ut-exposed-management-interface
+  countermeasures:
+  - terminal-firmware-signing
+  - gateway-management-isolation
+  - terminal-authentication
+- threat: ut-terminal-reverse-engineering
+  countermeasures:
+  - terminal-firmware-signing
+  - terminal-authentication
+  - side-channel-hardening
+- threat: rly-compromised-relay-command-injection
+  countermeasures:
+  - relay-link-protection
+  - operator-end-to-end-crypto
+  - sdls-command-authentication
+- threat: rly-relay-data-interception
+  countermeasures:
+  - relay-link-protection
+  - payload-downlink-encryption
+  - operator-end-to-end-crypto
+  - ground-provider-assurance
+- threat: rly-relay-service-denial
+  countermeasures:
+  - alternate-communication-paths
+  - ground-provider-assurance
+  - relay-link-protection
+- threat: rly-relay-as-pivot-between-users
+  countermeasures:
+  - relay-link-protection
+  - crosslink-authentication
+  - ground-provider-assurance
+- threat: obc-boot-memory-bootkit
+  countermeasures:
+  - secure-boot-chain
+  - golden-image-recovery
+  - signed-software-uploads
+  - disable-debug-interfaces
+- threat: obc-hardware-firmware-corruption
+  countermeasures:
+  - fpga-bitstream-authentication
+  - critical-command-interlocks
+  - hidden-command-review
+  - golden-image-recovery
+- threat: obc-induced-single-event-upset
+  countermeasures:
+  - edac-memory-scrubbing
+  - independent-hardware-watchdog
+  - robust-fault-management
+  - mission-security-monitoring
+- threat: obc-side-channel-key-leakage
+  countermeasures:
+  - side-channel-hardening
+  - tempest-emsec
+  - fsw-partitioning
+  - key-rotation-otar
+- threat: obc-watchdog-fault-protection-disable
+  countermeasures:
+  - independent-hardware-watchdog
+  - robust-fault-management
+  - critical-command-interlocks
+  - critical-telemetry-monitoring
+- threat: fsw-code-flaw-exploitation
+  countermeasures:
+  - fsw-input-validation
+  - fsw-security-testing
+  - fsw-sbom-vulnerability-management
+  - fsw-partitioning
+- threat: fsw-process-injection-rootkit
+  countermeasures:
+  - process-allowlisting
+  - fsw-partitioning
+  - onboard-intrusion-detection
+  - secure-boot-chain
+- threat: fsw-safe-mode-exploitation
+  countermeasures:
+  - cyber-safe-mode
+  - secure-command-modes
+  - sdls-anti-replay
+  - robust-fault-management
+- threat: fsw-time-tagged-logic-bomb
+  countermeasures:
+  - command-load-validation
+  - critical-command-interlocks
+  - onboard-intrusion-detection
+  - command-audit-logging
+- threat: fsw-memory-load-dump-abuse
+  countermeasures:
+  - critical-command-interlocks
+  - signed-software-uploads
+  - command-authorization-rbac
+  - onboard-data-protection
+- threat: ttc-transponder-reconfiguration-exfiltration
+  countermeasures:
+  - transmitter-configuration-limits
+  - rf-interference-monitoring
+  - critical-telemetry-monitoring
+  - critical-command-interlocks
+- threat: ttc-receiver-lockout-status-masking
+  countermeasures:
+  - independent-hardware-watchdog
+  - critical-command-interlocks
+  - critical-telemetry-monitoring
+  - secure-command-modes
+- threat: ttc-backup-receiver-access
+  countermeasures:
+  - secure-command-modes
+  - sdls-command-authentication
+  - cyber-safe-mode
+- threat: sdr-malicious-waveform-firmware
+  countermeasures:
+  - sdr-reconfiguration-control
+  - fpga-bitstream-authentication
+  - signed-software-uploads
+  - golden-image-recovery
+- threat: sdr-covert-exfiltration-waveform
+  countermeasures:
+  - transmitter-configuration-limits
+  - sdr-reconfiguration-control
+  - rf-interference-monitoring
+- threat: sdr-misconfiguration-link-denial
+  countermeasures:
+  - transmitter-configuration-limits
+  - golden-image-recovery
+  - independent-hardware-watchdog
+  - sdr-reconfiguration-control
+- threat: sdr-crypto-mode-bypass
+  countermeasures:
+  - secure-command-modes
+  - sdr-reconfiguration-control
+  - critical-command-interlocks
+  - critical-telemetry-monitoring
+- threat: bus-message-spoofing-replay
+  countermeasures:
+  - bus-message-authentication
+  - bus-segmentation
+  - onboard-intrusion-detection
+- threat: bus-flooding-babbling-node
+  countermeasures:
+  - bus-segmentation
+  - robust-fault-management
+  - onboard-intrusion-detection
+- threat: bus-traffic-eavesdropping
+  countermeasures:
+  - bus-segmentation
+  - hosted-payload-isolation
+  - onboard-data-protection
+- threat: bus-routing-table-tampering
+  countermeasures:
+  - signed-software-uploads
+  - command-load-validation
+  - critical-telemetry-monitoring
+  - golden-image-recovery
+- threat: bus-lack-of-segregation
+  countermeasures:
+  - bus-segmentation
+  - hosted-payload-isolation
+  - bus-message-authentication
+  - threat-modeling-criticality-analysis
+- threat: adcs-sensor-data-spoofing
+  countermeasures:
+  - sensor-cross-validation
+  - bus-message-authentication
+  - robust-fault-management
+- threat: adcs-control-parameter-tampering
+  countermeasures:
+  - command-load-validation
+  - critical-command-interlocks
+  - robust-fault-management
+  - signed-software-uploads
+- threat: adcs-laser-dazzling-blinding
+  countermeasures:
+  - payload-protective-modes
+  - sensor-cross-validation
+  - space-domain-awareness
+- threat: adcs-navigation-telemetry-disclosure
+  countermeasures:
+  - link-encryption
+  - mission-information-protection
+  - traffic-flow-masking
+- threat: gnss-signal-spoofing
+  countermeasures:
+  - resilient-pnt
+  - sensor-cross-validation
+- threat: gnss-signal-jamming
+  countermeasures:
+  - resilient-pnt
+  - rf-interference-monitoring
+  - secure-time-management
+- threat: gnss-time-spoofing-clock-manipulation
+  countermeasures:
+  - secure-time-management
+  - resilient-pnt
+  - critical-telemetry-monitoring
+- threat: gnss-receiver-configuration-tampering
+  countermeasures:
+  - bus-segmentation
+  - signed-software-uploads
+  - critical-command-interlocks
+  - supplier-security-review
+- threat: eps-malicious-load-switching
+  countermeasures:
+  - eps-protection
+  - critical-command-interlocks
+  - critical-command-two-person-rule
+  - robust-fault-management
+- threat: eps-battery-charge-manipulation
+  countermeasures:
+  - eps-protection
+  - critical-telemetry-monitoring
+  - command-load-validation
+- threat: eps-hpm-emp-damage
+  countermeasures:
+  - electromagnetic-hardening
+  - space-domain-awareness
+  - proliferated-resilient-architecture
+- threat: eps-power-telemetry-falsification
+  countermeasures:
+  - sensor-cross-validation
+  - critical-telemetry-monitoring
+  - bus-message-authentication
+- threat: prop-unauthorized-thruster-firing
+  countermeasures:
+  - propulsion-hardware-inhibits
+  - critical-command-two-person-rule
+  - maneuver-plan-verification
+  - critical-command-interlocks
+- threat: prop-momentum-propellant-depletion
+  countermeasures:
+  - critical-telemetry-monitoring
+  - propulsion-hardware-inhibits
+  - robust-fault-management
+  - command-load-validation
+- threat: prop-heater-thermal-tampering
+  countermeasures:
+  - eps-protection
+  - critical-telemetry-monitoring
+  - robust-fault-management
+  - critical-command-interlocks
+- threat: prop-sensor-status-spoofing
+  countermeasures:
+  - sensor-cross-validation
+  - critical-telemetry-monitoring
+  - bus-message-authentication
+- threat: pl-payload-data-manipulation
+  countermeasures:
+  - onboard-data-protection
+  - process-allowlisting
+  - fsw-partitioning
+- threat: pl-onboard-ml-poisoning
+  countermeasures:
+  - ml-data-integrity
+  - signed-software-uploads
+  - command-load-validation
+- threat: pl-unauthorized-payload-tasking
+  countermeasures:
+  - command-authorization-rbac
+  - command-load-validation
+  - payload-downlink-encryption
+  - command-audit-logging
+- threat: pl-bent-pipe-transponder-hijack
+  countermeasures:
+  - rf-interference-monitoring
+  - antenna-nulling-adaptive-filtering
+  - user-traffic-encryption
+- threat: hp-pivot-to-host-spacecraft
+  countermeasures:
+  - hosted-payload-isolation
+  - bus-segmentation
+  - bus-message-authentication
+  - vendor-access-control
+- threat: hp-host-compromise-of-payload
+  countermeasures:
+  - operator-end-to-end-crypto
+  - hosted-payload-isolation
+  - onboard-data-protection
+- threat: hp-partition-virtualization-escape
+  countermeasures:
+  - fsw-partitioning
+  - hosted-payload-isolation
+  - process-allowlisting
+  - fsw-security-testing
+- threat: hp-resource-exhaustion
+  countermeasures:
+  - hosted-payload-isolation
+  - eps-protection
+  - bus-segmentation
+- threat: hp-payload-channel-exfiltration
+  countermeasures:
+  - hosted-payload-isolation
+  - bus-segmentation
+  - onboard-data-protection
+- threat: ssr-onboard-ransomware-wiper
+  countermeasures:
+  - golden-image-recovery
+  - fsw-partitioning
+  - process-allowlisting
+  - onboard-data-protection
+- threat: ssr-event-log-overflow
+  countermeasures:
+  - protected-onboard-logging
+  - onboard-intrusion-detection
+  - command-audit-logging
+- threat: ssr-stored-image-tampering
+  countermeasures:
+  - signed-software-uploads
+  - secure-boot-chain
+  - onboard-data-protection
+  - golden-image-recovery
+- threat: ssr-playback-replay-exfiltration
+  countermeasures:
+  - onboard-data-protection
+  - payload-downlink-encryption
+  - sdls-anti-replay
+  - sdls-command-authentication
+- threat: isl-compromised-neighbor-hopping
+  countermeasures:
+  - crosslink-authentication
+  - onboard-intrusion-detection
+  - fsw-input-validation
+  - proliferated-resilient-architecture
+- threat: isl-crosslink-redirection
+  countermeasures:
+  - crosslink-authentication
+  - transmitter-configuration-limits
+  - critical-telemetry-monitoring
+  - link-encryption
+- threat: isl-time-distribution-poisoning
+  countermeasures:
+  - crosslink-authentication
+  - secure-time-management
+  - resilient-pnt
+- threat: isl-crosslink-flooding
+  countermeasures:
+  - crosslink-authentication
+  - onboard-intrusion-detection
+  - robust-fault-management
+  - proliferated-resilient-architecture
+- threat: fbp-toolchain-dependency-compromise
+  countermeasures:
+  - dev-environment-security
+  - fsw-sbom-vulnerability-management
+  - build-provenance
+  - source-control-integrity
+- threat: fbp-signing-key-misuse
+  countermeasures:
+  - build-provenance
+  - signed-software-uploads
+  - source-control-integrity
+- threat: fbp-malicious-insider-backdoor
+  countermeasures:
+  - source-control-integrity
+  - insider-threat-program
+  - dev-environment-security
+- threat: fbp-dev-site-breach-and-recon
+  countermeasures:
+  - dev-environment-security
+  - mission-information-protection
+  - threat-modeling-criticality-analysis
+- threat: fbp-build-pipeline-denial-of-service
+  countermeasures:
+  - dev-environment-security
+  - build-provenance
+  - ground-data-backup-recovery
+- threat: sim-model-theft
+  countermeasures:
+  - test-environment-protection
+  - mission-information-protection
+- threat: sim-tampered-validation-results
+  countermeasures:
+  - test-environment-protection
+  - command-load-validation
+- threat: sim-testbed-pathway-to-flight
+  countermeasures:
+  - test-environment-protection
+  - ops-network-segmentation
+- threat: sim-testbed-loss-anomaly-response
+  countermeasures:
+  - test-environment-protection
+  - ground-data-backup-recovery
+- threat: egse-ait-compromise
+  countermeasures:
+  - egse-isolation
+  - atlo-access-control
+  - mission-security-authorization
+- threat: egse-unauthorized-software-loads
+  countermeasures:
+  - egse-configuration-control
+  - egse-isolation
+  - pre-launch-configuration-audit
+- threat: egse-infected-removable-media
+  countermeasures:
+  - egse-isolation
+  - dev-environment-security
+- threat: egse-hardware-supply-chain-insertion
+  countermeasures:
+  - anti-counterfeit-parts
+  - hardware-tamper-evidence
+  - atlo-access-control
+- threat: lvi-lv-rideshare-interface-abuse
+  countermeasures:
+  - lv-interface-restrictions
+  - rideshare-integration-requirements
+  - atlo-access-control
+- threat: lvi-premature-transmit-false-separation
+  countermeasures:
+  - launch-mode-inhibits
+  - pre-launch-configuration-audit
+  - critical-command-interlocks
+- threat: lvi-flight-termination-recon
+  countermeasures:
+  - mission-information-protection
+  - rideshare-integration-requirements
+  - mission-security-authorization
+- threat: lvi-launch-phase-information-gathering
+  countermeasures:
+  - mission-information-protection
+  - rideshare-integration-requirements
+- threat: op-social-engineering
+  countermeasures:
+  - mission-personnel-training
+  - operator-strong-authentication
+  - insider-threat-program
+- threat: op-credential-theft-c2-access
+  countermeasures:
+  - operator-strong-authentication
+  - secure-remote-operations-access
+  - command-audit-logging
+- threat: op-insider-misuse-commanding
+  countermeasures:
+  - critical-command-two-person-rule
+  - insider-threat-program
+  - command-audit-logging
+- threat: op-deceived-by-falsified-telemetry
+  countermeasures:
+  - critical-telemetry-monitoring
+  - mission-personnel-training
+  - protected-onboard-logging
+- threat: rpo-close-range-emanation-collection
+  countermeasures:
+  - tempest-emsec
+  - space-domain-awareness
+  - side-channel-hardening
+- threat: rpo-docking-servicing-trust-abuse
+  countermeasures:
+  - osam-dual-authorization
+  - space-domain-awareness
+  - hosted-payload-isolation
+- threat: rpo-grappling
+  countermeasures:
+  - defensive-maneuver-planning
+  - space-domain-awareness
+  - disable-debug-interfaces
+- threat: rpo-co-orbital-asat
+  countermeasures:
+  - space-domain-awareness
+  - defensive-maneuver-planning
+  - conjunction-data-validation
+- threat: rpo-rogue-spacecraft-trusted-peer
+  countermeasures:
+  - crosslink-authentication
+  - space-domain-awareness

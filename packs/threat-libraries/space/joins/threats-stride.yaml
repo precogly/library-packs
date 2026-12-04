@@ -1,0 +1,502 @@
+taxonomy: stride
+mappings:
+- threat: link-uplink-jamming
+  entries:
+  - denial-of-service
+- threat: link-downlink-jamming
+  entries:
+  - denial-of-service
+- threat: link-command-replay
+  entries:
+  - spoofing
+  - tampering
+- threat: link-rogue-ground-station-commanding
+  entries:
+  - spoofing
+  - elevation-of-privilege
+- threat: link-downlink-eavesdropping
+  entries:
+  - information-disclosure
+- threat: link-unencrypted-ttc
+  entries:
+  - information-disclosure
+  - spoofing
+  - tampering
+- threat: c2-malicious-commanding-from-compromised-c2
+  entries:
+  - elevation-of-privilege
+  - tampering
+- threat: c2-stolen-operator-credentials
+  entries:
+  - spoofing
+  - repudiation
+- threat: c2-telemetry-display-deception
+  entries:
+  - tampering
+- threat: c2-ransomware-halts-commanding
+  entries:
+  - denial-of-service
+- threat: c2-command-database-exfiltration
+  entries:
+  - information-disclosure
+- threat: mps-malicious-stored-command-sequence
+  entries:
+  - tampering
+- threat: mps-pass-schedule-manipulation
+  entries:
+  - denial-of-service
+  - tampering
+- threat: mps-operations-plan-disclosure
+  entries:
+  - information-disclosure
+- threat: mps-resource-model-tampering
+  entries:
+  - tampering
+- threat: fds-forged-conjunction-data
+  entries:
+  - spoofing
+  - tampering
+- threat: fds-maneuver-plan-tampering
+  entries:
+  - tampering
+- threat: fds-tracking-data-poisoning
+  entries:
+  - denial-of-service
+  - tampering
+- threat: fds-orbit-and-maneuver-disclosure
+  entries:
+  - information-disclosure
+- threat: tma-archive-tampering-hides-anomalies
+  entries:
+  - tampering
+  - repudiation
+- threat: tma-bulk-telemetry-exfiltration
+  entries:
+  - information-disclosure
+- threat: tma-archive-destruction
+  entries:
+  - denial-of-service
+- threat: tma-poisoned-anomaly-baselines
+  entries:
+  - tampering
+- threat: gsa-acu-pointing-manipulation
+  entries:
+  - tampering
+  - denial-of-service
+- threat: gsa-acu-firmware-implant
+  entries:
+  - tampering
+  - elevation-of-privilege
+- threat: gsa-remote-site-rf-tap
+  entries:
+  - information-disclosure
+  - tampering
+- threat: gsa-antenna-drive-damage
+  entries:
+  - denial-of-service
+- threat: gsb-sle-frame-injection
+  entries:
+  - spoofing
+  - tampering
+- threat: gsb-sle-return-interception
+  entries:
+  - information-disclosure
+- threat: gsb-modem-configuration-tampering
+  entries:
+  - denial-of-service
+  - tampering
+- threat: gsb-fep-telemetry-filtering
+  entries:
+  - tampering
+- threat: gmc-remote-station-takeover
+  entries:
+  - elevation-of-privilege
+  - tampering
+- threat: gmc-pass-configuration-tampering
+  entries:
+  - tampering
+- threat: gmc-station-reconnaissance
+  entries:
+  - information-disclosure
+- threat: gmc-station-shutdown
+  entries:
+  - denial-of-service
+- threat: gcu-bypass-plaintext-mode
+  entries:
+  - information-disclosure
+  - tampering
+- threat: gcu-key-extraction
+  entries:
+  - information-disclosure
+- threat: gcu-command-signing-oracle
+  entries:
+  - elevation-of-privilege
+  - spoofing
+- threat: gcu-crypto-desynchronization-lockout
+  entries:
+  - denial-of-service
+- threat: kmf-mission-key-theft
+  entries:
+  - information-disclosure
+- threat: kmf-malicious-key-replacement
+  entries:
+  - tampering
+  - elevation-of-privilege
+- threat: kmf-key-distribution-interception
+  entries:
+  - information-disclosure
+  - tampering
+- threat: kmf-key-inventory-loss
+  entries:
+  - denial-of-service
+- threat: pdp-tasking-portal-abuse
+  entries:
+  - tampering
+  - denial-of-service
+- threat: pdp-product-tampering
+  entries:
+  - tampering
+- threat: pdp-product-exfiltration
+  entries:
+  - information-disclosure
+- threat: pdp-processing-chain-outage
+  entries:
+  - denial-of-service
+- threat: gss-provider-compromise
+  entries:
+  - tampering
+  - elevation-of-privilege
+- threat: gss-tenant-account-takeover
+  entries:
+  - spoofing
+  - elevation-of-privilege
+- threat: gss-cross-tenant-data-exposure
+  entries:
+  - information-disclosure
+- threat: gss-provider-service-denial
+  entries:
+  - denial-of-service
+- threat: gw-nms-malicious-terminal-firmware-push
+  entries:
+  - tampering
+  - denial-of-service
+- threat: gw-hub-traffic-interception
+  entries:
+  - information-disclosure
+- threat: gw-return-channel-flooding
+  entries:
+  - denial-of-service
+- threat: gw-terminal-location-disclosure
+  entries:
+  - information-disclosure
+- threat: ut-terminal-cloning
+  entries:
+  - spoofing
+- threat: ut-exposed-management-interface
+  entries:
+  - tampering
+  - elevation-of-privilege
+- threat: ut-terminal-reverse-engineering
+  entries:
+  - information-disclosure
+  - elevation-of-privilege
+- threat: rly-compromised-relay-command-injection
+  entries:
+  - tampering
+  - spoofing
+- threat: rly-relay-data-interception
+  entries:
+  - information-disclosure
+- threat: rly-relay-service-denial
+  entries:
+  - denial-of-service
+- threat: rly-relay-as-pivot-between-users
+  entries:
+  - elevation-of-privilege
+- threat: obc-boot-memory-bootkit
+  entries:
+  - tampering
+  - elevation-of-privilege
+- threat: obc-hardware-firmware-corruption
+  entries:
+  - tampering
+  - elevation-of-privilege
+- threat: obc-induced-single-event-upset
+  entries:
+  - denial-of-service
+  - tampering
+- threat: obc-side-channel-key-leakage
+  entries:
+  - information-disclosure
+- threat: obc-watchdog-fault-protection-disable
+  entries:
+  - tampering
+  - denial-of-service
+- threat: fsw-code-flaw-exploitation
+  entries:
+  - elevation-of-privilege
+  - tampering
+- threat: fsw-process-injection-rootkit
+  entries:
+  - tampering
+  - repudiation
+- threat: fsw-safe-mode-exploitation
+  entries:
+  - elevation-of-privilege
+  - spoofing
+- threat: fsw-time-tagged-logic-bomb
+  entries:
+  - tampering
+  - denial-of-service
+- threat: fsw-memory-load-dump-abuse
+  entries:
+  - tampering
+  - information-disclosure
+- threat: ttc-transponder-reconfiguration-exfiltration
+  entries:
+  - information-disclosure
+  - tampering
+- threat: ttc-receiver-lockout-status-masking
+  entries:
+  - denial-of-service
+  - repudiation
+- threat: ttc-backup-receiver-access
+  entries:
+  - spoofing
+  - elevation-of-privilege
+- threat: sdr-malicious-waveform-firmware
+  entries:
+  - tampering
+  - elevation-of-privilege
+- threat: sdr-covert-exfiltration-waveform
+  entries:
+  - information-disclosure
+- threat: sdr-misconfiguration-link-denial
+  entries:
+  - denial-of-service
+- threat: sdr-crypto-mode-bypass
+  entries:
+  - information-disclosure
+  - tampering
+- threat: bus-message-spoofing-replay
+  entries:
+  - spoofing
+  - tampering
+- threat: bus-flooding-babbling-node
+  entries:
+  - denial-of-service
+- threat: bus-traffic-eavesdropping
+  entries:
+  - information-disclosure
+- threat: bus-routing-table-tampering
+  entries:
+  - tampering
+- threat: bus-lack-of-segregation
+  entries:
+  - elevation-of-privilege
+- threat: adcs-sensor-data-spoofing
+  entries:
+  - spoofing
+  - tampering
+- threat: adcs-control-parameter-tampering
+  entries:
+  - tampering
+- threat: adcs-laser-dazzling-blinding
+  entries:
+  - denial-of-service
+- threat: adcs-navigation-telemetry-disclosure
+  entries:
+  - information-disclosure
+- threat: gnss-signal-spoofing
+  entries:
+  - spoofing
+- threat: gnss-signal-jamming
+  entries:
+  - denial-of-service
+- threat: gnss-time-spoofing-clock-manipulation
+  entries:
+  - tampering
+  - spoofing
+- threat: gnss-receiver-configuration-tampering
+  entries:
+  - tampering
+- threat: eps-malicious-load-switching
+  entries:
+  - tampering
+  - denial-of-service
+- threat: eps-battery-charge-manipulation
+  entries:
+  - tampering
+  - denial-of-service
+- threat: eps-hpm-emp-damage
+  entries:
+  - denial-of-service
+- threat: eps-power-telemetry-falsification
+  entries:
+  - spoofing
+  - repudiation
+- threat: prop-unauthorized-thruster-firing
+  entries:
+  - tampering
+- threat: prop-momentum-propellant-depletion
+  entries:
+  - denial-of-service
+  - tampering
+- threat: prop-heater-thermal-tampering
+  entries:
+  - denial-of-service
+  - tampering
+- threat: prop-sensor-status-spoofing
+  entries:
+  - spoofing
+  - repudiation
+- threat: pl-payload-data-manipulation
+  entries:
+  - tampering
+- threat: pl-onboard-ml-poisoning
+  entries:
+  - tampering
+- threat: pl-unauthorized-payload-tasking
+  entries:
+  - information-disclosure
+  - elevation-of-privilege
+- threat: pl-bent-pipe-transponder-hijack
+  entries:
+  - spoofing
+  - denial-of-service
+- threat: hp-pivot-to-host-spacecraft
+  entries:
+  - elevation-of-privilege
+- threat: hp-host-compromise-of-payload
+  entries:
+  - information-disclosure
+  - tampering
+- threat: hp-partition-virtualization-escape
+  entries:
+  - elevation-of-privilege
+- threat: hp-resource-exhaustion
+  entries:
+  - denial-of-service
+- threat: hp-payload-channel-exfiltration
+  entries:
+  - information-disclosure
+- threat: ssr-onboard-ransomware-wiper
+  entries:
+  - denial-of-service
+  - tampering
+- threat: ssr-event-log-overflow
+  entries:
+  - repudiation
+- threat: ssr-stored-image-tampering
+  entries:
+  - tampering
+- threat: ssr-playback-replay-exfiltration
+  entries:
+  - information-disclosure
+- threat: isl-compromised-neighbor-hopping
+  entries:
+  - spoofing
+  - elevation-of-privilege
+- threat: isl-crosslink-redirection
+  entries:
+  - tampering
+  - information-disclosure
+- threat: isl-time-distribution-poisoning
+  entries:
+  - spoofing
+  - denial-of-service
+- threat: isl-crosslink-flooding
+  entries:
+  - denial-of-service
+- threat: fbp-toolchain-dependency-compromise
+  entries:
+  - tampering
+- threat: fbp-signing-key-misuse
+  entries:
+  - spoofing
+  - tampering
+- threat: fbp-malicious-insider-backdoor
+  entries:
+  - elevation-of-privilege
+  - tampering
+- threat: fbp-dev-site-breach-and-recon
+  entries:
+  - information-disclosure
+- threat: fbp-build-pipeline-denial-of-service
+  entries:
+  - denial-of-service
+- threat: sim-model-theft
+  entries:
+  - information-disclosure
+- threat: sim-tampered-validation-results
+  entries:
+  - tampering
+- threat: sim-testbed-pathway-to-flight
+  entries:
+  - elevation-of-privilege
+  - tampering
+- threat: sim-testbed-loss-anomaly-response
+  entries:
+  - denial-of-service
+- threat: egse-ait-compromise
+  entries:
+  - tampering
+  - elevation-of-privilege
+- threat: egse-unauthorized-software-loads
+  entries:
+  - tampering
+- threat: egse-infected-removable-media
+  entries:
+  - tampering
+  - information-disclosure
+- threat: egse-hardware-supply-chain-insertion
+  entries:
+  - tampering
+  - denial-of-service
+- threat: lvi-lv-rideshare-interface-abuse
+  entries:
+  - tampering
+  - information-disclosure
+- threat: lvi-premature-transmit-false-separation
+  entries:
+  - tampering
+  - denial-of-service
+- threat: lvi-flight-termination-recon
+  entries:
+  - information-disclosure
+- threat: lvi-launch-phase-information-gathering
+  entries:
+  - information-disclosure
+- threat: op-social-engineering
+  entries:
+  - spoofing
+- threat: op-credential-theft-c2-access
+  entries:
+  - spoofing
+  - elevation-of-privilege
+- threat: op-insider-misuse-commanding
+  entries:
+  - elevation-of-privilege
+  - denial-of-service
+- threat: op-deceived-by-falsified-telemetry
+  entries:
+  - tampering
+  - spoofing
+- threat: rpo-close-range-emanation-collection
+  entries:
+  - information-disclosure
+- threat: rpo-docking-servicing-trust-abuse
+  entries:
+  - elevation-of-privilege
+  - tampering
+- threat: rpo-grappling
+  entries:
+  - tampering
+  - elevation-of-privilege
+- threat: rpo-co-orbital-asat
+  entries:
+  - denial-of-service
+- threat: rpo-rogue-spacecraft-trusted-peer
+  entries:
+  - spoofing
+  - elevation-of-privilege

@@ -1,0 +1,24 @@
+pack:
+  schema_version: 1
+  slug: sparta
+  name: SPARTA Techniques
+  description: Space Attack Research and Tactic Analysis (SPARTA®) v4.0.1 tactics and techniques from
+    The Aerospace Corporation, covering adversary behavior against spacecraft, ground segments, communication
+    links and the space development environment. All 220 current techniques and sub-techniques (87 techniques,
+    133 sub-techniques) across the 9 SPARTA tactics; the deprecated IMP-0001 to IMP-0006 are omitted.
+    Entry descriptions are verbatim leading sentences of the SPARTA text, prefixed with the tactic. The
+    Aerospace Corporation. This work is reproduced and distributed with the permission of The Aerospace
+    Corporation. The Aerospace Corporation hereby grants you a non-exclusive, royalty-free license to
+    use SPARTA for research, development, and commercial purposes. Any copy you make for such purposes
+    is authorized provided that you reproduce Aerospace’s copyright designation and this license in any
+    such copy.
+  version: 1.0.0
+  pack_type: taxonomy
+  author: Precogly
+  tags:
+  - sparta
+  - space
+  - satellite
+  - spacecraft
+  - aerospace
+  - threat-classification
