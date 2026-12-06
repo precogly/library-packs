@@ -1,0 +1,32 @@
+pack:
+  schema_version: 1
+  slug: space
+  name: Space Systems
+  version: 1.0.0
+  pack_type: full
+  description: 'Threat library for space missions across the whole stack: the ground segment (mission
+    control, flight dynamics, ground stations, key management, ground-station-as-a-service), the RF and
+    optical space link, the spacecraft (onboard computer, flight software, radios, data bus, ADCS, GNSS,
+    power, propulsion, payloads, crosslinks), the user segment, and the development, test and launch environment.
+    33 components, 143 threats and 100 countermeasures. Threats map to STRIDE, SPARTA, CWE, CAPEC, MITRE
+    ATT&CK and ATT&CK for ICS; countermeasures map to the SPARTA countermeasures framework. Covers only
+    space-specific items; use the cloud and OT packs for generic IT. SPARTA IDs and excerpts: The Aerospace
+    Corporation. This work is reproduced and distributed with the permission of The Aerospace Corporation.'
+  author: Precogly
+  depends_on:
+  - taxonomies/stride-taxonomy
+  - taxonomies/sparta
+  - taxonomies/cwe
+  - taxonomies/capec
+  - taxonomies/mitre-attack
+  - taxonomies/mitre-attack-ics
+  - standards/sparta-countermeasures
+  tags:
+  - space
+  - satellite
+  - spacecraft
+  - ground-segment
+  - satcom
+  - sparta
+  - aerospace
+  - critical-infrastructure

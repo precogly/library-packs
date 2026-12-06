@@ -1,0 +1,327 @@
+components:
+- id: command-telemetry-system
+  name: C2 / TT&C System
+  category: process
+  kind: service
+  type: Mission Control Software
+  provider: generic
+  icon: icons/command-telemetry-system.svg
+  description: Mission operations center software that builds, authorizes and sends telecommands and that
+    receives, decommutates, limit-checks and displays telemetry, for example OpenC3 COSMOS, NASA ITOS,
+    SCOS-2000 or a commercial C2 product. It holds the command and telemetry database and is the system
+    operators use to control the spacecraft.
+- id: mission-planning-system
+  name: Mission Planning
+  category: process
+  kind: service
+  type: Mission Planning
+  provider: generic
+  icon: icons/mission-planning-system.svg
+  description: Plans payload tasking, ground contacts and spacecraft activities, and turns them into time-tagged
+    command loads, stored command sequences (absolute- and relative-time sequences) and ground station
+    pass schedules. It takes customer tasking requests and flight dynamics products as input.
+- id: flight-dynamics-system
+  name: Flight Dynamics
+  category: process
+  kind: service
+  type: Flight Dynamics
+  provider: generic
+  icon: icons/flight-dynamics-system.svg
+  description: Performs orbit determination from tracking and GNSS data, propagates ephemerides, plans
+    station-keeping and collision-avoidance maneuvers, screens conjunction data messages, and produces
+    antenna pointing predictions for ground stations.
+- id: telemetry-archive
+  name: Telemetry Archive
+  category: datastore
+  kind: data-store
+  type: Telemetry Archive
+  provider: generic
+  icon: icons/telemetry-archive.svg
+  description: Long-term store of raw frames, processed housekeeping telemetry, command history, event
+    logs and mission products. Anomaly investigation, trend analysis, flight software development and
+    incident forensics all rely on it.
+- id: ground-station-antenna
+  name: Ground Antenna / ACU
+  category: process
+  kind: device
+  type: Ground Station Antenna
+  provider: generic
+  icon: icons/ground-station-antenna.svg
+  description: Tracking antenna with its antenna control unit (ACU), servo drives, feeds, low-noise amplifiers,
+    up/down converters and high-power amplifier. It points at the spacecraft from pass predictions and
+    radiates the uplink and receives the downlink.
+- id: ground-station-baseband
+  name: Baseband / FEP (SLE)
+  category: process
+  kind: device
+  type: Baseband Modem / FEP
+  provider: generic
+  icon: icons/ground-station-baseband.svg
+  description: Modulator/demodulator, ranging and front-end processor that turns RF into CCSDS frames
+    and back. It exchanges telecommand and telemetry frames with the mission operations center, usually
+    through CCSDS Space Link Extension (SLE) services over a terrestrial WAN.
+- id: ground-station-monitor-control
+  name: Station M&C
+  category: process
+  kind: service
+  type: Station Automation
+  provider: generic
+  icon: icons/ground-station-monitor-control.svg
+  description: Station monitor and control (M&C) and automation software that configures the antenna,
+    RF chain, baseband and crypto equipment for each pass from the schedule, monitors equipment health
+    and gives local and remote operators control of the site.
+- id: ground-crypto-unit
+  name: Ground Crypto Unit
+  category: process
+  kind: device
+  type: Link Encryptor
+  provider: generic
+  icon: icons/ground-crypto-unit.svg
+  description: Ground COMSEC equipment, or a software SDLS endpoint, that encrypts and authenticates telecommands
+    and decrypts and verifies telemetry. Its traffic and operational keys are loaded from the key management
+    facility or a key fill device.
+- id: space-key-management
+  name: Key Management (KMF)
+  category: process
+  kind: service
+  type: Key Management Facility
+  provider: generic
+  icon: icons/space-key-management.svg
+  description: 'Generates, stores, distributes, rotates and revokes the cryptographic keys used on the
+    space link: master and session keys and per-spacecraft traffic keys. It also performs over-the-air
+    rekeying (OTAR) and keeps the key inventory for each spacecraft and ground crypto unit.'
+- id: payload-data-processing
+  name: Payload Data Processing
+  category: process
+  kind: service
+  type: Payload Ground Processing
+  provider: generic
+  icon: icons/payload-data-processing.svg
+  description: Receives raw payload downlink, processes it to higher-level products (imagery, signals
+    or science data), catalogs and distributes products to customers, and accepts customer tasking requests
+    that feed mission planning.
+- id: ground-station-service
+  name: Ground Station Service
+  category: external_system_actor
+  kind: service
+  type: Commercial Ground Network
+  provider: generic
+  icon: icons/ground-station-service.svg
+  description: Third-party ground network rented per pass or per minute (for example AWS Ground Station,
+    Azure Orbital Ground Station, KSAT, Leaf Space or a university network). It operates the antenna and
+    baseband on the operator's behalf and delivers frames over the internet or a cloud network.
+- id: satcom-gateway
+  name: Satcom Gateway
+  category: process
+  kind: gateway
+  type: Satcom Hub / Gateway
+  provider: generic
+  icon: icons/satcom-gateway.svg
+  description: Gateway earth station and hub that connects user traffic carried by the satellite to terrestrial
+    networks and the internet. It hosts the hub network management system (NMS) that provisions, monitors
+    and updates user terminals.
+- id: user-terminal
+  name: User Terminal
+  category: process
+  kind: device
+  type: Satcom User Terminal / Modem
+  provider: generic
+  icon: icons/user-terminal.svg
+  description: Customer-premises or mobile satellite terminal (VSAT, flat-panel LEO terminal or maritime/aero
+    modem) that sends and receives user traffic through the satellite and is managed remotely by the gateway
+    NMS.
+- id: relay-satellite
+  name: Relay Satellite
+  category: external_system_actor
+  kind: system
+  type: Relay / Data Relay Service
+  provider: generic
+  icon: icons/relay-satellite.svg
+  description: Relay spacecraft or commercial relay service (for example TDRS, EDRS or an optical relay
+    constellation) that forwards commands and data between ground and a user spacecraft that is not in
+    view of a ground station.
+- id: onboard-computer
+  name: Onboard Computer (C&DH)
+  category: process
+  kind: device
+  type: Flight Computer
+  provider: generic
+  icon: icons/onboard-computer.svg
+  description: Command and data handling processor board, often radiation-tolerant LEON, RAD750, Arm or
+    FPGA SoC hardware, with boot ROM, boot and application images in non-volatile memory, FPGA bitstreams
+    and debug interfaces. It runs the flight software and drives the spacecraft data bus.
+- id: flight-software
+  name: Flight Software
+  category: process
+  type: Flight Software
+  provider: generic
+  icon: icons/flight-software.svg
+  description: Onboard software on an RTOS or separation kernel, for example NASA cFS, F Prime or a vendor
+    framework. Its applications handle command ingest and validation, telemetry generation, stored command
+    sequences, tables, time management, fault detection, isolation and recovery (FDIR), mode management
+    and safe mode, and software uploads.
+- id: ttc-transponder
+  name: TT&C Transponder
+  category: process
+  kind: device
+  type: Telemetry, Tracking and Command Radio
+  provider: generic
+  icon: icons/ttc-transponder.svg
+  description: Spacecraft radio for telemetry, tracking and command (typically S-band or UHF) with a command
+    receiver that locks to the uplink, recovers telecommand frames for the onboard computer, transmits
+    telemetry and supports ranging.
+- id: software-defined-radio
+  name: Software-Defined Radio
+  category: process
+  kind: device
+  type: Reconfigurable Radio
+  provider: generic
+  icon: icons/software-defined-radio.svg
+  description: Reconfigurable spacecraft radio whose waveform, frequency, power and protocol stack are
+    defined by firmware or FPGA configuration and can be changed in orbit, used for TT&C, payload downlink
+    or crosslinks.
+- id: spacecraft-data-bus
+  name: Spacecraft Data Bus
+  category: process
+  kind: network
+  type: Onboard Bus / Network
+  provider: generic
+  icon: icons/spacecraft-data-bus.svg
+  description: Internal avionics interconnect such as MIL-STD-1553B, SpaceWire, CAN, RS-422, I2C (common
+    in CubeSats) or onboard Ethernet. It carries commands and telemetry between the onboard computer,
+    subsystems and payloads.
+- id: adcs
+  name: ADCS
+  category: process
+  kind: device
+  type: Guidance, Navigation and Control
+  provider: generic
+  icon: icons/adcs.svg
+  description: Determines attitude from star trackers, sun sensors, magnetometers and gyros, and controls
+    it with reaction wheels, magnetorquers and thrusters. It keeps payload pointing, solar array sun pointing
+    and antenna pointing.
+- id: gnss-receiver
+  name: GNSS Receiver
+  category: process
+  kind: device
+  type: Navigation Receiver
+  provider: generic
+  icon: icons/gnss-receiver.svg
+  description: Spaceborne GPS/Galileo/GLONASS/BeiDou receiver that gives onboard position, velocity and
+    time. Navigation, time synchronization, geofenced operations and onboard orbit determination use it.
+- id: electrical-power-subsystem
+  name: Power Subsystem (EPS)
+  category: process
+  kind: device
+  type: Power Generation and Distribution
+  provider: generic
+  icon: icons/electrical-power-subsystem.svg
+  description: Solar arrays, batteries, power conditioning and power distribution unit with switchable
+    load channels and protection logic. It powers every spacecraft subsystem and manages battery charge
+    through eclipse.
+- id: propulsion-subsystem
+  name: Propulsion
+  category: process
+  kind: device
+  type: Propulsion
+  provider: generic
+  icon: icons/propulsion-subsystem.svg
+  description: Chemical or electric thrusters, valves, tanks and drive electronics used for orbit raising,
+    station-keeping, collision avoidance, momentum management and deorbit. Hardware inhibits and arming
+    sequences protect it.
+- id: mission-payload
+  name: Mission Payload
+  category: process
+  kind: device
+  type: Payload Instrument / Transponder
+  provider: generic
+  icon: icons/mission-payload.svg
+  description: The primary mission equipment, such as an imager, radar, science instrument or communications
+    transponder (bent-pipe or regenerative). It has its own processor, modes and command set, and produces
+    the mission data the spacecraft exists to deliver.
+- id: hosted-payload
+  name: Hosted Payload
+  category: process
+  kind: device
+  type: Third-Party Payload
+  provider: generic
+  icon: icons/hosted-payload.svg
+  description: A payload owned and operated by another organization and carried on the host spacecraft.
+    It shares the host's power, thermal control, data bus and downlink, and is commanded through or alongside
+    the host's operations.
+- id: onboard-storage
+  name: Mass Memory (SSR)
+  category: datastore
+  kind: data-store
+  type: Solid-State Recorder
+  provider: generic
+  icon: icons/onboard-storage.svg
+  description: Solid-state recorder or mass memory that buffers payload data, housekeeping telemetry and
+    event logs between ground contacts, and may store software images and command tables.
+- id: inter-satellite-link-terminal
+  name: Crosslink (ISL) Terminal
+  category: process
+  kind: device
+  type: Crosslink Terminal
+  provider: generic
+  icon: icons/inter-satellite-link-terminal.svg
+  description: RF or optical crosslink terminal that exchanges routed traffic, commands, telemetry and
+    timing with neighbouring spacecraft in a constellation or with a relay satellite.
+- id: fsw-build-pipeline
+  name: FSW Build Pipeline
+  category: process
+  kind: service
+  type: Software Factory
+  provider: generic
+  icon: icons/fsw-build-pipeline.svg
+  description: Source repositories, cross-compilation toolchains, third-party flight libraries, CI servers,
+    signing service and release repository that produce flight software images, patches and command or
+    table loads for upload.
+- id: spacecraft-simulator
+  name: Simulator / Flatsat
+  category: process
+  kind: system
+  type: Testbed / Digital Twin
+  provider: generic
+  icon: icons/spacecraft-simulator.svg
+  description: High-fidelity software simulator or digital twin and hardware-in-the-loop flatsat with
+    engineering-model avionics. It is used to develop and test flight software, validate command procedures,
+    rehearse operations and investigate anomalies.
+- id: egse
+  name: EGSE
+  category: process
+  kind: device
+  type: Integration and Test Equipment
+  provider: generic
+  icon: icons/egse.svg
+  description: Test consoles, power supplies, bus analyzers, umbilical and RF test sets that command and
+    monitor the spacecraft during assembly, integration and test (AIT) and at the launch site. EGSE often
+    has privileged access to debug ports and software loading.
+- id: launch-vehicle-interface
+  name: Launch Vehicle Interface
+  category: process
+  kind: interface
+  type: Launch Integration Interface
+  provider: generic
+  icon: icons/launch-vehicle-interface.svg
+  description: Electrical umbilicals, separation connectors, separation-switch and launch-mode logic,
+    and payload adapter or dispenser shared with rideshare co-passengers, active from encapsulation through
+    separation and early operations.
+- id: spacecraft-operator
+  name: Spacecraft Operator
+  category: external_human_actor
+  type: Mission Operator
+  provider: generic
+  icon: icons/spacecraft-operator.svg
+  description: Flight controller, mission planner or engineer who sends commands, approves loads, monitors
+    telemetry and responds to anomalies, often working shifts from the operations center or remotely.
+- id: proximity-vehicle
+  name: Proximity Vehicle
+  category: external_system_actor
+  kind: system
+  type: RPO / Servicing Spacecraft
+  provider: generic
+  icon: icons/proximity-vehicle.svg
+  description: Another spacecraft operating near the asset, such as a servicing, inspection or refuelling
+    vehicle, a docked visiting vehicle, or an uncooperative co-orbital object. It can sense emissions,
+    communicate at short range or make physical contact.

@@ -1,0 +1,46 @@
+taxonomy: mitre-attack-ics
+mappings:
+- threat: gsa-acu-pointing-manipulation
+  entries:
+  - T0836
+  - T0831
+- threat: gsa-acu-firmware-implant
+  entries:
+  - T1693.001
+  - T0886
+- threat: gsa-antenna-drive-damage
+  entries:
+  - T0831
+  - T0826
+- threat: gsb-modem-configuration-tampering
+  entries:
+  - T0836
+  - T0813
+- threat: gsb-fep-telemetry-filtering
+  entries:
+  - T1691.002
+  - T0832
+- threat: gmc-remote-station-takeover
+  entries:
+  - T0886
+  - T0859
+- threat: gmc-pass-configuration-tampering
+  entries:
+  - T0821
+- threat: gmc-station-reconnaissance
+  entries:
+  - T0861
+- threat: gmc-station-shutdown
+  entries:
+  - T0816
+  - T0813
+- threat: egse-ait-compromise
+  entries:
+  - T0859
+- threat: egse-unauthorized-software-loads
+  entries:
+  - T0843
+  - T0800
+- threat: egse-hardware-supply-chain-insertion
+  entries:
+  - T0862

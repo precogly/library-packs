@@ -1,0 +1,547 @@
+framework: sparta-cm-4
+mappings:
+- countermeasure: sdls-command-authentication
+  requirements:
+  - CM0031
+  sufficiency: full
+- countermeasure: sdls-command-authentication
+  requirements:
+  - CM0002
+  sufficiency: partial
+- countermeasure: sdls-anti-replay
+  requirements:
+  - CM0031
+  - CM0033
+  sufficiency: partial
+- countermeasure: link-encryption
+  requirements:
+  - CM0002
+  sufficiency: full
+- countermeasure: payload-downlink-encryption
+  requirements:
+  - CM0002
+  - CM0050
+  sufficiency: partial
+- countermeasure: transec-spread-spectrum
+  requirements:
+  - CM0029
+  sufficiency: full
+- countermeasure: antenna-nulling-adaptive-filtering
+  requirements:
+  - CM0083
+  sufficiency: full
+- countermeasure: rf-interference-monitoring
+  requirements:
+  - CM0005
+  - CM0078
+  - CM0090
+  sufficiency: partial
+- countermeasure: alternate-communication-paths
+  requirements:
+  - CM0070
+  sufficiency: full
+- countermeasure: traffic-flow-masking
+  requirements:
+  - CM0073
+  sufficiency: full
+- countermeasure: secure-command-modes
+  requirements:
+  - CM0055
+  sufficiency: full
+- countermeasure: secure-command-modes
+  requirements:
+  - CM0006
+  sufficiency: partial
+- countermeasure: transmitter-configuration-limits
+  requirements:
+  - CM0055
+  - CM0042
+  sufficiency: partial
+- countermeasure: command-authorization-rbac
+  requirements:
+  - CM0039
+  sufficiency: full
+- countermeasure: command-authorization-rbac
+  requirements:
+  - CM0031
+  sufficiency: partial
+- countermeasure: critical-command-two-person-rule
+  requirements:
+  - CM0054
+  sufficiency: full
+- countermeasure: critical-command-interlocks
+  requirements:
+  - CM0055
+  - CM0042
+  sufficiency: partial
+- countermeasure: command-load-validation
+  requirements:
+  - CM0066
+  - CM0023
+  - CM0021
+  sufficiency: partial
+- countermeasure: command-audit-logging
+  requirements:
+  - CM0090
+  - CM0034
+  sufficiency: partial
+- countermeasure: operator-strong-authentication
+  requirements:
+  - CM0035
+  sufficiency: full
+- countermeasure: operator-strong-authentication
+  requirements:
+  - CM0031
+  sufficiency: partial
+- countermeasure: mission-information-protection
+  requirements:
+  - CM0001
+  sufficiency: full
+- countermeasure: ops-network-segmentation
+  requirements:
+  - CM0038
+  sufficiency: full
+- countermeasure: ops-network-segmentation
+  requirements:
+  - CM0005
+  sufficiency: partial
+- countermeasure: secure-remote-operations-access
+  requirements:
+  - CM0036
+  sufficiency: full
+- countermeasure: secure-remote-operations-access
+  requirements:
+  - CM0039
+  sufficiency: partial
+- countermeasure: sle-service-authentication
+  requirements:
+  - CM0031
+  - CM0002
+  sufficiency: partial
+- countermeasure: critical-telemetry-monitoring
+  requirements:
+  - CM0034
+  sufficiency: full
+- countermeasure: onboard-intrusion-detection
+  requirements:
+  - CM0032
+  sufficiency: full
+- countermeasure: mission-security-monitoring
+  requirements:
+  - CM0090
+  sufficiency: full
+- countermeasure: mission-security-monitoring
+  requirements:
+  - CM0005
+  sufficiency: partial
+- countermeasure: space-threat-intelligence
+  requirements:
+  - CM0009
+  sufficiency: full
+- countermeasure: protected-onboard-logging
+  requirements:
+  - CM0032
+  - CM0034
+  sufficiency: partial
+- countermeasure: secure-boot-chain
+  requirements:
+  - CM0014
+  sufficiency: full
+- countermeasure: signed-software-uploads
+  requirements:
+  - CM0021
+  sufficiency: full
+- countermeasure: signed-software-uploads
+  requirements:
+  - CM0010
+  sufficiency: partial
+- countermeasure: fsw-input-validation
+  requirements:
+  - CM0017
+  sufficiency: full
+- countermeasure: fsw-input-validation
+  requirements:
+  - CM0016
+  sufficiency: partial
+- countermeasure: fsw-security-testing
+  requirements:
+  - CM0019
+  - CM0018
+  sufficiency: full
+- countermeasure: fsw-security-testing
+  requirements:
+  - CM0008
+  sufficiency: partial
+- countermeasure: fsw-partitioning
+  requirements:
+  - CM0047
+  sufficiency: full
+- countermeasure: fsw-partitioning
+  requirements:
+  - CM0038
+  - CM0039
+  sufficiency: partial
+- countermeasure: process-allowlisting
+  requirements:
+  - CM0069
+  sufficiency: full
+- countermeasure: cyber-safe-mode
+  requirements:
+  - CM0044
+  - CM0006
+  sufficiency: full
+- countermeasure: robust-fault-management
+  requirements:
+  - CM0042
+  sufficiency: full
+- countermeasure: edac-memory-scrubbing
+  requirements:
+  - CM0045
+  sufficiency: full
+- countermeasure: edac-memory-scrubbing
+  requirements:
+  - CM0051
+  sufficiency: partial
+- countermeasure: independent-hardware-watchdog
+  requirements:
+  - CM0042
+  - CM0051
+  sufficiency: partial
+- countermeasure: golden-image-recovery
+  requirements:
+  - CM0056
+  sufficiency: full
+- countermeasure: golden-image-recovery
+  requirements:
+  - CM0014
+  sufficiency: partial
+- countermeasure: hidden-command-review
+  requirements:
+  - CM0043
+  sufficiency: full
+- countermeasure: disable-debug-interfaces
+  requirements:
+  - CM0037
+  sufficiency: full
+- countermeasure: fpga-bitstream-authentication
+  requirements:
+  - CM0027
+  - CM0014
+  sufficiency: partial
+- countermeasure: sdr-reconfiguration-control
+  requirements:
+  - CM0021
+  - CM0014
+  - CM0023
+  sufficiency: partial
+- countermeasure: side-channel-hardening
+  requirements:
+  - CM0058
+  - CM0061
+  - CM0063
+  sufficiency: partial
+- countermeasure: tempest-emsec
+  requirements:
+  - CM0003
+  sufficiency: full
+- countermeasure: electromagnetic-hardening
+  requirements:
+  - CM0085
+  sufficiency: full
+- countermeasure: bus-message-authentication
+  requirements:
+  - CM0031
+  sufficiency: full
+- countermeasure: bus-message-authentication
+  requirements:
+  - CM0050
+  sufficiency: partial
+- countermeasure: bus-segmentation
+  requirements:
+  - CM0038
+  sufficiency: full
+- countermeasure: hosted-payload-isolation
+  requirements:
+  - CM0038
+  sufficiency: full
+- countermeasure: resilient-pnt
+  requirements:
+  - CM0048
+  sufficiency: full
+- countermeasure: secure-time-management
+  requirements:
+  - CM0048
+  - CM0055
+  sufficiency: partial
+- countermeasure: sensor-cross-validation
+  requirements:
+  - CM0042
+  - CM0034
+  sufficiency: partial
+- countermeasure: propulsion-hardware-inhibits
+  requirements:
+  - CM0055
+  - CM0042
+  sufficiency: partial
+- countermeasure: eps-protection
+  requirements:
+  - CM0042
+  - CM0055
+  sufficiency: partial
+- countermeasure: payload-protective-modes
+  requirements:
+  - CM0086
+  sufficiency: full
+- countermeasure: onboard-data-protection
+  requirements:
+  - CM0050
+  - CM0001
+  sufficiency: partial
+- countermeasure: ml-data-integrity
+  requirements:
+  - CM0049
+  sufficiency: full
+- countermeasure: kmf-hsm-key-protection
+  requirements:
+  - CM0030
+  sufficiency: full
+- countermeasure: kmf-hsm-key-protection
+  requirements:
+  - CM0060
+  sufficiency: partial
+- countermeasure: key-rotation-otar
+  requirements:
+  - CM0030
+  sufficiency: partial
+- countermeasure: key-compromise-recovery
+  requirements:
+  - CM0030
+  sufficiency: partial
+- countermeasure: controlled-key-loading
+  requirements:
+  - CM0030
+  - CM0054
+  sufficiency: partial
+- countermeasure: ground-station-physical-security
+  requirements:
+  - CM0053
+  sufficiency: full
+- countermeasure: antenna-command-safety-limits
+  requirements:
+  - CM0005
+  - CM0042
+  sufficiency: partial
+- countermeasure: station-configuration-baseline
+  requirements:
+  - CM0023
+  sufficiency: full
+- countermeasure: vendor-access-control
+  requirements:
+  - CM0039
+  - CM0036
+  sufficiency: partial
+- countermeasure: ground-provider-assurance
+  requirements:
+  - CM0025
+  - CM0089
+  sufficiency: partial
+- countermeasure: operator-end-to-end-crypto
+  requirements:
+  - CM0002
+  - CM0064
+  - CM0033
+  sufficiency: partial
+- countermeasure: relay-link-protection
+  requirements:
+  - CM0002
+  - CM0031
+  sufficiency: partial
+- countermeasure: crypto-unit-hardening
+  requirements:
+  - CM0002
+  - CM0028
+  sufficiency: partial
+- countermeasure: terminal-firmware-signing
+  requirements:
+  - CM0021
+  - CM0010
+  - CM0014
+  sufficiency: partial
+- countermeasure: terminal-authentication
+  requirements:
+  - CM0031
+  sufficiency: full
+- countermeasure: gateway-management-isolation
+  requirements:
+  - CM0038
+  - CM0039
+  sufficiency: partial
+- countermeasure: user-traffic-encryption
+  requirements:
+  - CM0002
+  sufficiency: partial
+- countermeasure: crosslink-authentication
+  requirements:
+  - CM0031
+  - CM0033
+  - CM0038
+  sufficiency: partial
+- countermeasure: proliferated-resilient-architecture
+  requirements:
+  - CM0075
+  - CM0074
+  - CM0076
+  sufficiency: partial
+- countermeasure: space-domain-awareness
+  requirements:
+  - CM0077
+  sufficiency: full
+- countermeasure: defensive-maneuver-planning
+  requirements:
+  - CM0079
+  sufficiency: full
+- countermeasure: osam-dual-authorization
+  requirements:
+  - CM0065
+  sufficiency: full
+- countermeasure: osam-dual-authorization
+  requirements:
+  - CM0031
+  sufficiency: partial
+- countermeasure: conjunction-data-validation
+  requirements:
+  - CM0077
+  sufficiency: partial
+- countermeasure: maneuver-plan-verification
+  requirements:
+  - CM0066
+  sufficiency: partial
+- countermeasure: dev-environment-security
+  requirements:
+  - CM0004
+  sufficiency: full
+- countermeasure: fsw-sbom-vulnerability-management
+  requirements:
+  - CM0012
+  sufficiency: full
+- countermeasure: fsw-sbom-vulnerability-management
+  requirements:
+  - CM0011
+  - CM0013
+  sufficiency: partial
+- countermeasure: source-control-integrity
+  requirements:
+  - CM0015
+  sufficiency: full
+- countermeasure: build-provenance
+  requirements:
+  - CM0021
+  - CM0004
+  - CM0023
+  sufficiency: partial
+- countermeasure: supplier-security-review
+  requirements:
+  - CM0025
+  sufficiency: full
+- countermeasure: supplier-security-review
+  requirements:
+  - CM0026
+  sufficiency: partial
+- countermeasure: anti-counterfeit-parts
+  requirements:
+  - CM0024
+  sufficiency: full
+- countermeasure: anti-counterfeit-parts
+  requirements:
+  - CM0026
+  - CM0027
+  sufficiency: partial
+- countermeasure: hardware-tamper-evidence
+  requirements:
+  - CM0028
+  sufficiency: full
+- countermeasure: hardware-tamper-evidence
+  requirements:
+  - CM0057
+  sufficiency: partial
+- countermeasure: egse-isolation
+  requirements:
+  - CM0038
+  - CM0004
+  - CM0069
+  sufficiency: partial
+- countermeasure: egse-configuration-control
+  requirements:
+  - CM0023
+  sufficiency: full
+- countermeasure: pre-launch-configuration-audit
+  requirements:
+  - CM0023
+  - CM0043
+  sufficiency: partial
+- countermeasure: test-environment-protection
+  requirements:
+  - CM0001
+  - CM0004
+  sufficiency: partial
+- countermeasure: threat-modeling-criticality-analysis
+  requirements:
+  - CM0020
+  - CM0022
+  sufficiency: full
+- countermeasure: lv-interface-restrictions
+  requirements:
+  - CM0038
+  - CM0037
+  sufficiency: partial
+- countermeasure: launch-mode-inhibits
+  requirements:
+  - CM0055
+  - CM0042
+  sufficiency: partial
+- countermeasure: rideshare-integration-requirements
+  requirements:
+  - CM0025
+  - CM0038
+  sufficiency: partial
+- countermeasure: atlo-access-control
+  requirements:
+  - CM0053
+  - CM0054
+  sufficiency: partial
+- countermeasure: mission-personnel-training
+  requirements:
+  - CM0041
+  sufficiency: full
+- countermeasure: insider-threat-program
+  requirements:
+  - CM0052
+  sufficiency: full
+- countermeasure: mission-security-authorization
+  requirements:
+  - CM0089
+  sufficiency: full
+- countermeasure: mission-security-authorization
+  requirements:
+  - CM0088
+  sufficiency: partial
+- countermeasure: ground-config-integrity
+  requirements:
+  - CM0023
+  sufficiency: full
+- countermeasure: ground-config-integrity
+  requirements:
+  - CM0090
+  sufficiency: partial
+- countermeasure: ground-data-backup-recovery
+  requirements:
+  - CM0056
+  sufficiency: full
+- countermeasure: ground-data-backup-recovery
+  requirements:
+  - CM0070
+  sufficiency: partial
+- countermeasure: mission-product-integrity
+  requirements:
+  - CM0021
+  sufficiency: partial

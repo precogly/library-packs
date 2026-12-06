@@ -1,0 +1,648 @@
+taxonomy: sparta
+mappings:
+- threat: link-uplink-jamming
+  entries:
+  - EX-0016.01
+  - EX-0016
+  - RD-0005.04
+- threat: link-downlink-jamming
+  entries:
+  - EX-0016.02
+  - DE-0002.02
+  - RD-0005.04
+- threat: link-command-replay
+  entries:
+  - EX-0001.01
+  - EX-0001
+  - REC-0005.01
+- threat: link-rogue-ground-station-commanding
+  entries:
+  - IA-0008.01
+  - RD-0001.01
+  - RD-0001.02
+  - DE-0004
+- threat: link-downlink-eavesdropping
+  entries:
+  - REC-0005.02
+  - EXF-0003.02
+  - EXF-0003
+- threat: link-unencrypted-ttc
+  entries:
+  - EX-0006
+  - REC-0003.02
+  - REC-0005.01
+- threat: c2-malicious-commanding-from-compromised-c2
+  entries:
+  - IA-0007.02
+  - RD-0002.01
+  - PER-0003
+  - DE-0004
+- threat: c2-stolen-operator-credentials
+  entries:
+  - PER-0005
+  - DE-0011
+  - REC-0003.04
+- threat: c2-telemetry-display-deception
+  entries:
+  - DE-0002.01
+  - IA-0007
+- threat: c2-ransomware-halts-commanding
+  entries:
+  - IA-0007
+  - DE-0002.01
+- threat: c2-command-database-exfiltration
+  entries:
+  - REC-0003.02
+  - EXF-0007
+  - REC-0001.09
+- threat: mps-malicious-stored-command-sequence
+  entries:
+  - EX-0008.01
+  - EX-0008.02
+  - IA-0007
+- threat: mps-pass-schedule-manipulation
+  entries:
+  - DE-0002.01
+  - IMP-0011
+- threat: mps-operations-plan-disclosure
+  entries:
+  - REC-0002.03
+  - REC-0009
+  - EXF-0007
+- threat: mps-resource-model-tampering
+  entries:
+  - IA-0007
+  - IMP-0013
+  - IMP-0009
+- threat: fds-forged-conjunction-data
+  entries:
+  - DE-0009.05
+  - IMP-0010
+- threat: fds-maneuver-plan-tampering
+  entries:
+  - EX-0012.07
+  - IA-0007
+  - IMP-0010
+- threat: fds-tracking-data-poisoning
+  entries:
+  - IMP-0010
+  - DE-0002.01
+- threat: fds-orbit-and-maneuver-disclosure
+  entries:
+  - REC-0001.06
+  - EXF-0007
+  - REC-0009
+- threat: tma-archive-tampering-hides-anomalies
+  entries:
+  - DE-0002.01
+  - PER-0003
+  - IMP-0010
+- threat: tma-bulk-telemetry-exfiltration
+  entries:
+  - EXF-0007
+  - REC-0001.09
+  - REC-0001.01
+- threat: tma-archive-destruction
+  entries:
+  - IA-0007
+  - DE-0002.01
+- threat: tma-poisoned-anomaly-baselines
+  entries:
+  - DE-0003.12
+  - EX-0012.13
+- threat: gsa-acu-pointing-manipulation
+  entries:
+  - IA-0007
+  - IMP-0011
+  - DE-0002.01
+- threat: gsa-acu-firmware-implant
+  entries:
+  - PER-0003
+  - IA-0009.02
+  - IA-0007
+- threat: gsa-remote-site-rf-tap
+  entries:
+  - EXF-0007
+  - IA-0007
+- threat: gsa-antenna-drive-damage
+  entries:
+  - IA-0007
+  - DE-0002.01
+- threat: gsb-sle-frame-injection
+  entries:
+  - IA-0007.02
+  - IMP-0011
+  - DE-0004
+- threat: gsb-sle-return-interception
+  entries:
+  - EXF-0007
+  - REC-0005.02
+- threat: gsb-modem-configuration-tampering
+  entries:
+  - DE-0002.01
+  - IA-0007
+- threat: gsb-fep-telemetry-filtering
+  entries:
+  - DE-0002.01
+  - IMP-0011
+- threat: gmc-remote-station-takeover
+  entries:
+  - IA-0007
+  - RD-0002.01
+  - IA-0009.02
+- threat: gmc-pass-configuration-tampering
+  entries:
+  - IMP-0011
+  - EX-0006
+  - DE-0002.01
+- threat: gmc-station-reconnaissance
+  entries:
+  - REC-0003.01
+  - REC-0002.01
+  - REC-0002.03
+- threat: gmc-station-shutdown
+  entries:
+  - DE-0002.01
+  - IA-0007
+- threat: gcu-bypass-plaintext-mode
+  entries:
+  - EX-0006
+  - DE-0003.07
+- threat: gcu-key-extraction
+  entries:
+  - RD-0003.02
+  - REC-0003.04
+- threat: gcu-command-signing-oracle
+  entries:
+  - IA-0007.02
+  - DE-0004
+  - IMP-0011
+- threat: gcu-crypto-desynchronization-lockout
+  entries:
+  - DE-0003.07
+  - IMP-0011
+  - DE-0002.01
+- threat: kmf-mission-key-theft
+  entries:
+  - RD-0003.02
+  - REC-0003.04
+  - EXF-0007
+- threat: kmf-malicious-key-replacement
+  entries:
+  - PER-0004
+  - IA-0007.02
+  - RD-0003.02
+- threat: kmf-key-distribution-interception
+  entries:
+  - RD-0003.02
+  - PER-0004
+- threat: kmf-key-inventory-loss
+  entries:
+  - IA-0007
+  - IMP-0010
+- threat: pdp-tasking-portal-abuse
+  entries:
+  - IA-0009.03
+  - IMP-0013
+  - EX-0013.02
+- threat: pdp-product-tampering
+  entries:
+  - IMP-0010
+  - IA-0007
+- threat: pdp-product-exfiltration
+  entries:
+  - EXF-0007
+  - EXF-0009
+- threat: pdp-processing-chain-outage
+  entries:
+  - IA-0007
+  - DE-0002.01
+- threat: gss-provider-compromise
+  entries:
+  - RD-0002.02
+  - IA-0009.02
+  - EXF-0009
+- threat: gss-tenant-account-takeover
+  entries:
+  - PER-0005
+  - LM-0007
+  - IA-0007.02
+- threat: gss-cross-tenant-data-exposure
+  entries:
+  - EXF-0009
+  - RD-0001.02
+- threat: gss-provider-service-denial
+  entries:
+  - RD-0002.02
+  - DE-0002.01
+- threat: gw-nms-malicious-terminal-firmware-push
+  entries:
+  - IA-0007
+  - IA-0009.03
+  - EX-0010.02
+- threat: gw-hub-traffic-interception
+  entries:
+  - EXF-0007
+  - IA-0007
+- threat: gw-return-channel-flooding
+  entries:
+  - IMP-0013
+  - IA-0009.03
+- threat: gw-terminal-location-disclosure
+  entries:
+  - EXF-0007
+  - REC-0002.01
+- threat: ut-terminal-cloning
+  entries:
+  - IA-0009.03
+  - DE-0004
+  - REC-0003.04
+- threat: ut-exposed-management-interface
+  entries:
+  - IA-0009.03
+  - IA-0011
+- threat: ut-terminal-reverse-engineering
+  entries:
+  - REC-0003.01
+  - RD-0003.02
+  - REC-0008.02
+- threat: rly-compromised-relay-command-injection
+  entries:
+  - RD-0002.03
+  - IMP-0011
+  - IA-0009.02
+- threat: rly-relay-data-interception
+  entries:
+  - EXF-0009
+  - RD-0002.03
+- threat: rly-relay-service-denial
+  entries:
+  - IMP-0011
+  - RD-0002.03
+- threat: rly-relay-as-pivot-between-users
+  entries:
+  - IA-0003
+  - LM-0003
+  - IA-0008.02
+- threat: obc-boot-memory-bootkit
+  entries:
+  - EX-0004
+  - EX-0010.04
+  - PER-0001
+  - DE-0008
+- threat: obc-hardware-firmware-corruption
+  entries:
+  - EX-0005.02
+  - EX-0005.01
+  - EX-0012.01
+  - IMP-0012
+- threat: obc-induced-single-event-upset
+  entries:
+  - EX-0007
+  - DE-0009.02
+- threat: obc-side-channel-key-leakage
+  entries:
+  - EX-0015
+  - EXF-0002.04
+  - EXF-0002.01
+  - EXF-0002.02
+- threat: obc-watchdog-fault-protection-disable
+  entries:
+  - DE-0001
+  - EX-0012.11
+  - DE-0003.11
+  - EX-0012.10
+- threat: fsw-code-flaw-exploitation
+  entries:
+  - EX-0009.01
+  - EX-0009.03
+  - EX-0009.02
+- threat: fsw-process-injection-rootkit
+  entries:
+  - EX-0010.05
+  - DE-0003.13
+  - EX-0010.03
+  - DE-0007
+- threat: fsw-safe-mode-exploitation
+  entries:
+  - EX-0011
+  - IA-0010
+  - DE-0005
+  - REC-0007
+- threat: fsw-time-tagged-logic-bomb
+  entries:
+  - EX-0008.01
+  - EX-0008.02
+  - EX-0002
+- threat: fsw-memory-load-dump-abuse
+  entries:
+  - EX-0012.03
+  - IA-0007.01
+  - EXF-0003.02
+- threat: ttc-transponder-reconfiguration-exfiltration
+  entries:
+  - EXF-0006.02
+  - EXF-0006
+  - IMP-0009
+- threat: ttc-receiver-lockout-status-masking
+  entries:
+  - DE-0003.03
+  - DE-0003.05
+  - DE-0003.04
+  - DE-0003.01
+- threat: ttc-backup-receiver-access
+  entries:
+  - IA-0004.02
+  - IA-0004
+  - IA-0010
+- threat: sdr-malicious-waveform-firmware
+  entries:
+  - IA-0002
+  - IMP-0012
+  - PER-0002.02
+- threat: sdr-covert-exfiltration-waveform
+  entries:
+  - EXF-0006.01
+  - EXF-0004
+  - EXF-0006
+- threat: sdr-misconfiguration-link-denial
+  entries:
+  - IMP-0009
+  - IMP-0008
+  - IA-0002
+- threat: sdr-crypto-mode-bypass
+  entries:
+  - EX-0006
+  - DE-0003.07
+  - EX-0003
+- threat: bus-message-spoofing-replay
+  entries:
+  - EX-0014.02
+  - EX-0001.02
+  - DE-0004
+- threat: bus-flooding-babbling-node
+  entries:
+  - EX-0013.01
+  - EX-0013.02
+  - IMP-0013
+- threat: bus-traffic-eavesdropping
+  entries:
+  - REC-0001.04
+  - EXF-0010
+  - LM-0002
+- threat: bus-routing-table-tampering
+  entries:
+  - EX-0012.02
+  - EX-0012.04
+  - IMP-0011
+- threat: bus-lack-of-segregation
+  entries:
+  - LM-0002
+  - LM-0001
+- threat: adcs-sensor-data-spoofing
+  entries:
+  - EX-0014.03
+  - EX-0014.02
+- threat: adcs-control-parameter-tampering
+  entries:
+  - EX-0012.08
+  - IMP-0009
+  - IMP-0008
+- threat: adcs-laser-dazzling-blinding
+  entries:
+  - EX-0018.02
+  - EX-0018
+- threat: adcs-navigation-telemetry-disclosure
+  entries:
+  - REC-0001.06
+  - REC-0005.02
+  - EXF-0003.02
+- threat: gnss-signal-spoofing
+  entries:
+  - EX-0014.04
+  - DE-0003.10
+- threat: gnss-signal-jamming
+  entries:
+  - EX-0016.03
+  - EX-0016
+- threat: gnss-time-spoofing-clock-manipulation
+  entries:
+  - EX-0014.01
+  - EX-0012.12
+  - DE-0003.09
+  - IMP-0014
+- threat: gnss-receiver-configuration-tampering
+  entries:
+  - EX-0005.02
+  - IMP-0009
+  - IMP-0012
+- threat: eps-malicious-load-switching
+  entries:
+  - EX-0012.09
+  - IMP-0007
+  - IMP-0008
+- threat: eps-battery-charge-manipulation
+  entries:
+  - EX-0012.09
+  - IMP-0009
+  - IMP-0013
+- threat: eps-hpm-emp-damage
+  entries:
+  - EX-0018.03
+  - EX-0018.01
+- threat: eps-power-telemetry-falsification
+  entries:
+  - EX-0014.03
+  - DE-0003
+  - IMP-0010
+- threat: prop-unauthorized-thruster-firing
+  entries:
+  - EX-0012.07
+  - IMP-0007
+  - EX-0008.01
+- threat: prop-momentum-propellant-depletion
+  entries:
+  - IMP-0013
+  - EX-0012.08
+  - EX-0012.07
+  - EX-0013.01
+- threat: prop-heater-thermal-tampering
+  entries:
+  - IMP-0009
+  - EX-0012.09
+  - EX-0012.07
+- threat: prop-sensor-status-spoofing
+  entries:
+  - EX-0014.03
+  - IMP-0010
+  - DE-0003
+- threat: pl-payload-data-manipulation
+  entries:
+  - EX-0012.06
+  - IMP-0010
+- threat: pl-onboard-ml-poisoning
+  entries:
+  - EX-0012.13
+  - DE-0003.12
+- threat: pl-unauthorized-payload-tasking
+  entries:
+  - IMP-0007
+  - IA-0007.02
+  - IA-0009.03
+- threat: pl-bent-pipe-transponder-hijack
+  entries:
+  - IMP-0011
+  - DE-0004
+  - RD-0001.01
+- threat: hp-pivot-to-host-spacecraft
+  entries:
+  - IA-0006
+  - LM-0001
+  - LM-0002
+- threat: hp-host-compromise-of-payload
+  entries:
+  - IA-0013
+  - IMP-0011
+  - EXF-0007
+- threat: hp-partition-virtualization-escape
+  entries:
+  - LM-0005
+  - IA-0006
+- threat: hp-resource-exhaustion
+  entries:
+  - IMP-0013
+  - EX-0013.01
+  - LM-0001
+- threat: hp-payload-channel-exfiltration
+  entries:
+  - EXF-0010
+  - REC-0001.04
+- threat: ssr-onboard-ransomware-wiper
+  entries:
+  - EX-0010.01
+  - EX-0010.02
+- threat: ssr-event-log-overflow
+  entries:
+  - DE-0010
+  - EX-0013.01
+- threat: ssr-stored-image-tampering
+  entries:
+  - PER-0001
+  - EX-0012.03
+  - IMP-0012
+- threat: ssr-playback-replay-exfiltration
+  entries:
+  - EXF-0001
+  - EXF-0003.02
+- threat: isl-compromised-neighbor-hopping
+  entries:
+  - IA-0003
+  - LM-0003
+  - IA-0008.02
+- threat: isl-crosslink-redirection
+  entries:
+  - EXF-0006
+  - EX-0012.02
+  - IMP-0011
+- threat: isl-time-distribution-poisoning
+  entries:
+  - IMP-0014
+  - EX-0014.01
+  - IA-0003
+- threat: isl-crosslink-flooding
+  entries:
+  - EX-0013.01
+  - IMP-0013
+  - LM-0003
+- threat: fbp-toolchain-dependency-compromise
+  entries:
+  - IA-0001.01
+  - IA-0001.02
+- threat: fbp-signing-key-misuse
+  entries:
+  - IA-0001.02
+  - PER-0004
+- threat: fbp-malicious-insider-backdoor
+  entries:
+  - PER-0002.02
+- threat: fbp-dev-site-breach-and-recon
+  entries:
+  - EXF-0008
+  - REC-0006
+- threat: fbp-build-pipeline-denial-of-service
+  entries:
+  - DE-0002.01
+- threat: sim-model-theft
+  entries:
+  - REC-0001
+- threat: sim-tampered-validation-results
+  entries:
+  - IMP-0009
+  - IMP-0010
+- threat: sim-testbed-pathway-to-flight
+  entries:
+  - IA-0012
+- threat: sim-testbed-loss-anomaly-response
+  entries:
+  - DE-0002.01
+- threat: egse-ait-compromise
+  entries:
+  - IA-0012
+- threat: egse-unauthorized-software-loads
+  entries:
+  - IA-0012
+  - EX-0004
+- threat: egse-infected-removable-media
+  entries:
+  - IA-0011
+- threat: egse-hardware-supply-chain-insertion
+  entries:
+  - IA-0001.03
+  - PER-0002.01
+- threat: lvi-lv-rideshare-interface-abuse
+  entries:
+  - LM-0006
+  - LM-0006.01
+- threat: lvi-premature-transmit-false-separation
+  entries:
+  - IMP-0008
+  - EX-0014.03
+- threat: lvi-flight-termination-recon
+  entries:
+  - REC-0004.01
+- threat: lvi-launch-phase-information-gathering
+  entries:
+  - REC-0004
+- threat: op-social-engineering
+  entries:
+  - IA-0009.01
+- threat: op-credential-theft-c2-access
+  entries:
+  - REC-0003.04
+  - PER-0005
+  - LM-0007
+- threat: op-insider-misuse-commanding
+  entries:
+  - PER-0003
+- threat: op-deceived-by-falsified-telemetry
+  entries:
+  - DE-0002
+  - DE-0003
+- threat: rpo-close-range-emanation-collection
+  entries:
+  - IA-0005.01
+  - EXF-0005
+  - REC-0005.03
+- threat: rpo-docking-servicing-trust-abuse
+  entries:
+  - IA-0005.02
+  - LM-0004
+- threat: rpo-grappling
+  entries:
+  - IA-0005.03
+- threat: rpo-co-orbital-asat
+  entries:
+  - EX-0017.02
+- threat: rpo-rogue-spacecraft-trusted-peer
+  entries:
+  - IA-0008.02

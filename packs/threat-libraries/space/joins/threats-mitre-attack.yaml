@@ -1,0 +1,156 @@
+taxonomy: mitre-attack
+mappings:
+- threat: c2-malicious-commanding-from-compromised-c2
+  entries:
+  - T1059
+  - T1021
+- threat: c2-stolen-operator-credentials
+  entries:
+  - T1078
+  - T1621
+- threat: c2-telemetry-display-deception
+  entries:
+  - T1565
+- threat: c2-ransomware-halts-commanding
+  entries:
+  - T1486
+  - T1489
+  - T1490
+- threat: c2-command-database-exfiltration
+  entries:
+  - T1213.006
+  - T1005
+- threat: mps-malicious-stored-command-sequence
+  entries:
+  - T1565
+- threat: mps-pass-schedule-manipulation
+  entries:
+  - T1565
+- threat: mps-operations-plan-disclosure
+  entries:
+  - T1213
+- threat: mps-resource-model-tampering
+  entries:
+  - T1565
+- threat: fds-forged-conjunction-data
+  entries:
+  - T1565
+- threat: fds-maneuver-plan-tampering
+  entries:
+  - T1565
+- threat: fds-tracking-data-poisoning
+  entries:
+  - T1565
+- threat: fds-orbit-and-maneuver-disclosure
+  entries:
+  - T1005
+- threat: tma-archive-tampering-hides-anomalies
+  entries:
+  - T1070
+  - T1565
+- threat: tma-bulk-telemetry-exfiltration
+  entries:
+  - T1530
+  - T1005
+- threat: tma-archive-destruction
+  entries:
+  - T1486
+  - T1485
+  - T1490
+- threat: tma-poisoned-anomaly-baselines
+  entries:
+  - T1565
+- threat: gsb-sle-frame-injection
+  entries:
+  - T1557
+- threat: gsb-sle-return-interception
+  entries:
+  - T1040
+- threat: kmf-mission-key-theft
+  entries:
+  - T1555
+  - T1552.001
+- threat: kmf-malicious-key-replacement
+  entries:
+  - T1078
+- threat: kmf-key-distribution-interception
+  entries:
+  - T1557
+  - T1040
+- threat: kmf-key-inventory-loss
+  entries:
+  - T1485
+  - T1490
+- threat: pdp-tasking-portal-abuse
+  entries:
+  - T1190
+  - T1078
+- threat: pdp-product-tampering
+  entries:
+  - T1565
+- threat: pdp-product-exfiltration
+  entries:
+  - T1530
+  - T1537
+- threat: pdp-processing-chain-outage
+  entries:
+  - T1486
+  - T1489
+- threat: gss-provider-compromise
+  entries:
+  - T1199
+- threat: gss-tenant-account-takeover
+  entries:
+  - T1078.004
+  - T1059.009
+  - T1098.001
+- threat: gss-cross-tenant-data-exposure
+  entries:
+  - T1530
+- threat: gss-provider-service-denial
+  entries:
+  - T1531
+  - T1489
+- threat: gw-nms-malicious-terminal-firmware-push
+  entries:
+  - T1072
+  - T1485
+- threat: gw-hub-traffic-interception
+  entries:
+  - T1040
+  - T1020.001
+- threat: gw-return-channel-flooding
+  entries:
+  - T1498.001
+- threat: gw-terminal-location-disclosure
+  entries:
+  - T1213
+- threat: fbp-toolchain-dependency-compromise
+  entries:
+  - T1195
+  - T1072
+  - T1677
+- threat: fbp-signing-key-misuse
+  entries:
+  - T1649
+  - T1552.001
+- threat: fbp-malicious-insider-backdoor
+  entries:
+  - T1195
+- threat: fbp-dev-site-breach-and-recon
+  entries:
+  - T1213.003
+  - T1199
+- threat: fbp-build-pipeline-denial-of-service
+  entries:
+  - T1486
+  - T1489
+- threat: op-social-engineering
+  entries:
+  - T1566
+  - T1684
+  - T1684.001
+- threat: op-credential-theft-c2-access
+  entries:
+  - T1078
+  - T1552.001

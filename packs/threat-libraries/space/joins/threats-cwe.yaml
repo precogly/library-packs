@@ -1,0 +1,198 @@
+taxonomy: cwe
+mappings:
+- threat: link-command-replay
+  entries:
+  - CWE-294
+- threat: link-rogue-ground-station-commanding
+  entries:
+  - CWE-306
+  - CWE-290
+- threat: link-downlink-eavesdropping
+  entries:
+  - CWE-319
+- threat: link-unencrypted-ttc
+  entries:
+  - CWE-319
+  - CWE-306
+- threat: c2-stolen-operator-credentials
+  entries:
+  - CWE-522
+- threat: c2-command-database-exfiltration
+  entries:
+  - CWE-200
+- threat: mps-operations-plan-disclosure
+  entries:
+  - CWE-200
+- threat: fds-forged-conjunction-data
+  entries:
+  - CWE-345
+- threat: fds-tracking-data-poisoning
+  entries:
+  - CWE-345
+- threat: fds-orbit-and-maneuver-disclosure
+  entries:
+  - CWE-200
+- threat: tma-bulk-telemetry-exfiltration
+  entries:
+  - CWE-552
+- threat: gsa-acu-pointing-manipulation
+  entries:
+  - CWE-306
+- threat: gsa-acu-firmware-implant
+  entries:
+  - CWE-494
+- threat: gsb-sle-frame-injection
+  entries:
+  - CWE-306
+- threat: gsb-sle-return-interception
+  entries:
+  - CWE-319
+- threat: gsb-modem-configuration-tampering
+  entries:
+  - CWE-306
+- threat: gmc-remote-station-takeover
+  entries:
+  - CWE-288
+- threat: gmc-station-reconnaissance
+  entries:
+  - CWE-200
+- threat: gcu-bypass-plaintext-mode
+  entries:
+  - CWE-319
+  - CWE-757
+- threat: gcu-key-extraction
+  entries:
+  - CWE-312
+  - CWE-922
+- threat: gcu-command-signing-oracle
+  entries:
+  - CWE-441
+- threat: kmf-mission-key-theft
+  entries:
+  - CWE-312
+- threat: kmf-key-distribution-interception
+  entries:
+  - CWE-319
+  - CWE-322
+- threat: pdp-tasking-portal-abuse
+  entries:
+  - CWE-20
+- threat: pdp-product-tampering
+  entries:
+  - CWE-345
+- threat: pdp-product-exfiltration
+  entries:
+  - CWE-552
+- threat: gss-tenant-account-takeover
+  entries:
+  - CWE-522
+- threat: gss-cross-tenant-data-exposure
+  entries:
+  - CWE-653
+- threat: gw-nms-malicious-terminal-firmware-push
+  entries:
+  - CWE-494
+- threat: gw-hub-traffic-interception
+  entries:
+  - CWE-319
+- threat: gw-return-channel-flooding
+  entries:
+  - CWE-770
+- threat: gw-terminal-location-disclosure
+  entries:
+  - CWE-359
+- threat: ut-terminal-cloning
+  entries:
+  - CWE-321
+- threat: ut-exposed-management-interface
+  entries:
+  - CWE-1188
+  - CWE-798
+- threat: ut-terminal-reverse-engineering
+  entries:
+  - CWE-321
+- threat: rly-compromised-relay-command-injection
+  entries:
+  - CWE-345
+- threat: rly-relay-data-interception
+  entries:
+  - CWE-319
+- threat: rly-relay-as-pivot-between-users
+  entries:
+  - CWE-653
+- threat: obc-boot-memory-bootkit
+  entries:
+  - CWE-494
+- threat: fsw-code-flaw-exploitation
+  entries:
+  - CWE-120
+  - CWE-20
+- threat: fsw-safe-mode-exploitation
+  entries:
+  - CWE-288
+- threat: fsw-memory-load-dump-abuse
+  entries:
+  - CWE-316
+- threat: ttc-backup-receiver-access
+  entries:
+  - CWE-288
+- threat: sdr-malicious-waveform-firmware
+  entries:
+  - CWE-494
+  - CWE-347
+- threat: sdr-crypto-mode-bypass
+  entries:
+  - CWE-757
+- threat: bus-message-spoofing-replay
+  entries:
+  - CWE-306
+  - CWE-294
+- threat: bus-flooding-babbling-node
+  entries:
+  - CWE-770
+- threat: bus-traffic-eavesdropping
+  entries:
+  - CWE-319
+- threat: bus-lack-of-segregation
+  entries:
+  - CWE-653
+- threat: adcs-navigation-telemetry-disclosure
+  entries:
+  - CWE-319
+- threat: gnss-receiver-configuration-tampering
+  entries:
+  - CWE-306
+- threat: pl-payload-data-manipulation
+  entries:
+  - CWE-353
+- threat: hp-pivot-to-host-spacecraft
+  entries:
+  - CWE-501
+- threat: hp-partition-virtualization-escape
+  entries:
+  - CWE-653
+- threat: hp-resource-exhaustion
+  entries:
+  - CWE-770
+- threat: ssr-event-log-overflow
+  entries:
+  - CWE-778
+- threat: ssr-stored-image-tampering
+  entries:
+  - CWE-494
+  - CWE-353
+- threat: ssr-playback-replay-exfiltration
+  entries:
+  - CWE-311
+- threat: isl-compromised-neighbor-hopping
+  entries:
+  - CWE-346
+- threat: isl-crosslink-flooding
+  entries:
+  - CWE-770
+- threat: egse-unauthorized-software-loads
+  entries:
+  - CWE-306
+- threat: op-credential-theft-c2-access
+  entries:
+  - CWE-522

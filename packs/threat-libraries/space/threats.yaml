@@ -1,0 +1,939 @@
+threats:
+- id: link-uplink-jamming
+  name: Uplink Jamming
+  description: An adversary transmits RF energy at the spacecraft's command receiver frequency from a
+    ground, airborne or space platform, raising the noise floor until the receiver loses lock. Telecommands
+    then cannot reach the spacecraft during passes, contingency recovery is blocked, and timing can be
+    chosen to coincide with planned maneuvers or anomalies.
+- id: link-downlink-jamming
+  name: Downlink Jamming
+  description: An adversary transmits interference toward a ground station or user terminal on the downlink
+    frequency. Telemetry, payload data or user services are lost or degraded, operators lose situational
+    awareness, and the loss can hide other activity on the spacecraft. Downlink jamming needs far less
+    power than uplink jamming because ground receivers are local to the attacker.
+- id: link-command-replay
+  name: Telecommand Replay
+  description: An adversary records valid telecommand frames from the uplink and re-transmits them later.
+    Even authenticated commands are accepted again if the link has no anti-replay protection or the sequence
+    counter can be reset, for example after a processor reset or in safe mode. Replayed commands can repeat
+    maneuvers, mode changes or memory loads at a time the attacker chooses.
+- id: link-rogue-ground-station-commanding
+  name: Rogue Ground Station Commanding
+  description: An adversary builds or rents ground station equipment, tunes it to the mission's published
+    or observed uplink parameters, and transmits forged telecommands. If the spacecraft accepts unauthenticated
+    commands, or accepts them in some mode, the attacker gains full control. This has been demonstrated
+    against real satellites that rely only on frequency and protocol obscurity.
+- id: link-downlink-eavesdropping
+  name: Downlink and Crosslink Eavesdropping
+  description: An adversary inside the downlink footprint receives and demodulates telemetry, payload
+    data or user traffic with commercial or software-defined radio equipment. Unencrypted links expose
+    spacecraft state, command history, imagery or customer communications. Downlink footprints are wide,
+    so interception is cheap and undetectable.
+- id: link-unencrypted-ttc
+  name: Unprotected TT&C Link
+  description: The telemetry, tracking and command link runs in clear mode, with no authentication or
+    encryption. Common causes are mission design, a launch or early-orbit configuration that was never
+    changed, or encryption that can be disabled by command. Anyone who learns the frequency and frame
+    format can read telemetry, map the command dictionary and send commands.
+- id: c2-malicious-commanding-from-compromised-c2
+  name: Malicious Commanding from a Compromised C2 System
+  description: An attacker who controls the C2 server or an operator workstation uses the mission's own
+    command interface, procedure scripts and command database to release telecommands. Because the commands
+    leave through the normal ground chain with correct framing, counters and authentication, the spacecraft
+    accepts them as legitimate. The attacker can change modes, fire thrusters, disable payloads or upload
+    memory loads during a routine pass.
+- id: c2-stolen-operator-credentials
+  name: Stolen Operator Credentials Used for Commanding
+  description: An attacker obtains a flight controller's C2 login or remote access session, for example
+    through credential theft, MFA fatigue or a reused vendor account, and logs in as that operator. Commands
+    sent this way carry a valid identity, so audit records point at the real operator and the activity
+    blends into shift work. Shared or role accounts make the intrusion even harder to attribute.
+- id: c2-telemetry-display-deception
+  name: Falsified Telemetry Processing and Displays
+  description: Malware in the C2 system alters decommutation, calibration curves, limit tables or display
+    pages so operators see nominal spacecraft state while the true telemetry shows command counters rising,
+    modes changing or subsystems failing. Operators then fail to react to an attack in progress, or take
+    harmful recovery actions against a fault that does not exist.
+- id: c2-ransomware-halts-commanding
+  name: Ransomware on C2 Halts Commanding During Passes
+  description: Ransomware or a wiper spreads from enterprise IT into the mission operations network and
+    encrypts C2 servers, command databases and procedure libraries. Operators cannot build commands or
+    read telemetry, so scheduled passes are lost, anomalies go unhandled and a spacecraft needing ground
+    intervention, for example for momentum dumps or conjunction avoidance, can drift into safe mode or
+    worse.
+- id: c2-command-database-exfiltration
+  name: Command and Telemetry Database Theft
+  description: An attacker copies the command and telemetry database, operations procedures and flight
+    rules from the C2 system or its development mirror. These files describe every command mnemonic, opcode,
+    argument, hazardous-command flag and telemetry point, which is exactly the knowledge needed to craft
+    convincing forged commands or to plan an attack that evades fault protection.
+- id: mps-malicious-stored-command-sequence
+  name: Malicious Stored Command Sequence
+  description: An attacker with access to the planning system inserts or edits commands inside an absolute-
+    or relative-time sequence before it is uplinked. The tampered sequence passes through normal approval
+    as part of a large routine load and executes onboard later, often outside ground contact, where it
+    can disable a transmitter, command a burn or switch off heaters with no operator able to intervene.
+- id: mps-pass-schedule-manipulation
+  name: Ground Contact Schedule Manipulation
+  description: An attacker alters the pass schedule the planning system sends to ground stations, deleting
+    contacts, moving them to the wrong station or shortening uplink windows. The spacecraft goes uncontacted
+    for longer than planned, recorder data is overwritten before downlink, and urgent commanding is delayed.
+    Unexpected gaps also give an attacker time to act unobserved through another path.
+- id: mps-operations-plan-disclosure
+  name: Disclosure of Operations Plans and Schedules
+  description: Planning products such as contact schedules, payload target lists, maneuver timelines and
+    safe-hold periods are taken from the planning system or its shared exports. They reveal when the spacecraft
+    is out of contact, which stations it uses and what it will observe, letting an adversary time jamming
+    or intrusions for unmonitored windows or deny collection over sensitive areas.
+- id: mps-resource-model-tampering
+  name: Tampered Spacecraft Resource and Constraint Models
+  description: An attacker edits the power, thermal, data-volume or keep-out constraint models that the
+    planning system uses to check activity plans. Plans that drain the battery through eclipse, overheat
+    an instrument or point a sensor at the sun then pass automated checks and are uplinked as valid, causing
+    damage or safe-mode entry that looks like a planning error.
+- id: fds-forged-conjunction-data
+  name: Forged Conjunction Data Messages
+  description: An attacker spoofs or alters the conjunction data messages and external ephemerides that
+    flight dynamics ingests from space surveillance providers or other operators. Fake close approaches
+    trigger needless avoidance burns that waste propellant and move the spacecraft off station, while
+    suppressed or altered warnings leave it exposed to a real collision.
+- id: fds-maneuver-plan-tampering
+  name: Maneuver Plan Tampering
+  description: An attacker in the flight dynamics environment changes a planned burn's delta-v, direction,
+    start time or attitude profile after analysis but before it is converted to commands. The spacecraft
+    executes a valid, approved-looking maneuver that raises collision risk, moves it out of its slot,
+    wastes propellant or lowers perigee toward reentry.
+- id: fds-tracking-data-poisoning
+  name: Poisoned Tracking Data and Orbit Products
+  description: An attacker falsifies the ranging, Doppler, angle or downlinked GNSS data used for orbit
+    determination, or corrupts the resulting ephemeris files. The orbit solution drifts, so antenna pointing
+    predictions miss passes and contacts are lost, and later maneuvers and conjunction screening are computed
+    from the wrong orbit.
+- id: fds-orbit-and-maneuver-disclosure
+  name: Precise Orbit and Maneuver Plan Disclosure
+  description: Precise ephemerides, covariance, planned maneuvers and attitude timelines are exfiltrated
+    from the flight dynamics system. For a sensitive or high-value asset this gives an adversary exact
+    position and future behaviour, supporting directed jamming or dazzling, rendezvous and proximity operations,
+    or attacks timed for when the spacecraft is busy maneuvering.
+- id: tma-archive-tampering-hides-anomalies
+  name: Archive Tampering to Hide Malicious Activity
+  description: After an intrusion, an attacker edits or deletes archived telemetry, command history and
+    event logs covering the period of the attack. Investigators then find no trace of unexpected commands,
+    counter jumps or mode changes, so the incident is misclassified as a hardware fault, the attacker's
+    access is not removed and the same path can be used again.
+- id: tma-bulk-telemetry-exfiltration
+  name: Bulk Exfiltration of Mission History
+  description: An attacker with access to the archive, often a cloud bucket or a science-data mirror,
+    downloads years of raw frames, housekeeping telemetry and command history. This record shows how the
+    spacecraft reacts to commands, where fault protection thresholds sit and how safe mode behaves, giving
+    an offline test bed for planning an attack.
+- id: tma-archive-destruction
+  name: Archive Encryption or Destruction
+  description: Ransomware, a wiper or deletion with stolen administrator credentials destroys the archive
+    and its online replicas. The mission loses irreplaceable science data, trend baselines used to spot
+    degradation, and the command history needed for anomaly and incident investigation. If unique downlinked
+    data was never backed up, it cannot be recovered from the spacecraft.
+- id: tma-poisoned-anomaly-baselines
+  name: Poisoned Telemetry Baselines for Anomaly Detection
+  description: An attacker gradually inserts crafted values into archived telemetry that feeds trend analysis,
+    limit derivation or machine-learning anomaly detectors. The models learn that the attacker's future
+    activity, such as unusual command counts or power draw, is normal, so the intrusion later runs without
+    raising alarms on the ground.
+- id: gsa-acu-pointing-manipulation
+  name: Antenna Control Unit Mispointing
+  description: An attacker on the station control network sends pointing offsets, altered pass predictions
+    or tracking mode changes to the antenna control unit. The antenna misses the spacecraft and the pass
+    is lost, or the high-power amplifier radiates toward another satellite, aircraft or people near the
+    site, creating interference and safety incidents that are attributed to the operator.
+- id: gsa-acu-firmware-implant
+  name: Malicious ACU or RF Equipment Firmware
+  description: An attacker uses a vendor maintenance connection or a compromised update package to load
+    modified firmware into the antenna control unit, converters or amplifier controllers. The implant
+    survives reinstallation of station software and can stay dormant until a chosen pass, then mispoint,
+    mute the uplink or alter frequencies, and it is rarely checked because operators treat this equipment
+    as hardware.
+- id: gsa-remote-site-rf-tap
+  name: Physical Intrusion and RF Tap at a Remote Antenna Site
+  description: Many antennas sit at unattended remote sites. An intruder who enters the shelter or antenna
+    pedestal can tap the IF or L-band distribution after downconversion, capturing every downlink the
+    antenna serves, or can plant equipment on the station network. At shared sites a single tap may capture
+    traffic from several missions.
+- id: gsa-antenna-drive-damage
+  name: Antenna Drive and Feed Damage via Control Commands
+  description: An attacker commands the antenna drives beyond rate, acceleration or travel limits, drives
+    into mechanical stops, disables stow during high winds, or switches the amplifier on into a mismatched
+    load. The result is physical damage to servos, gearboxes or the RF chain and a station outage of weeks,
+    removing contact capacity for every mission that relies on the site.
+- id: gsb-sle-frame-injection
+  name: SLE Forward Frame Injection
+  description: An attacker who reaches the ground WAN binds to the station's SLE forward service when
+    it lacks ISP1 credentials or peer restrictions, or sits in the middle of an existing session. Injected
+    or altered telecommand frames are then radiated by a legitimate station with correct RF parameters.
+    Unless commands are authenticated end to end, the spacecraft executes them.
+- id: gsb-sle-return-interception
+  name: SLE Return Link Interception
+  description: Return all-frames and return channel frames services often run over the WAN or internet
+    with no encryption and weak bind authentication. An attacker who sniffs this traffic, or binds as
+    a second user of the service, receives every telemetry and payload frame the station demodulates.
+    That exposes spacecraft state, command echoes and mission data without the attacker having any RF
+    equipment.
+- id: gsb-modem-configuration-tampering
+  name: Modem and Ranging Configuration Tampering
+  description: An attacker changes the modem's carrier frequency, modulation, symbol rate, coding, sweep
+    profile or ranging settings through its management interface. The modem cannot acquire the spacecraft,
+    uplink sweeps fail to lock the command receiver and ranging produces wrong values, so passes are lost
+    and tracking data is corrupted while equipment reports appear normal.
+- id: gsb-fep-telemetry-filtering
+  name: Front-End Processor Telemetry Filtering
+  description: Malware on the front-end processor selectively drops, delays or edits return frames before
+    they reach the operations center, for example removing event packets, command-acknowledge counters
+    or CLCW reports that would reveal unauthorized commanding. Operators receive a clean but incomplete
+    picture of the spacecraft and the attack goes unnoticed.
+- id: gmc-remote-station-takeover
+  name: Remote Takeover of Station Monitor and Control
+  description: 'Station M&C is often reachable remotely so a small staff, or the equipment vendor, can
+    run unattended sites. An attacker who abuses that access path or a reused account gains control of
+    the whole chain: antenna, RF, baseband and crypto settings for every pass. From there they can command,
+    eavesdrop or disable the station.'
+- id: gmc-pass-configuration-tampering
+  name: Pass Configuration and Automation Script Tampering
+  description: An attacker edits the pass configuration files or automation scripts that M&C applies before
+    each contact. Small changes, such as a frequency offset, a crypto profile set to bypass, or an added
+    frame destination, can silently lose passes, send commands in clear or copy telemetry to an attacker.
+    They are reapplied automatically on every later pass.
+- id: gmc-station-reconnaissance
+  name: Mission Parameter Harvesting from Station M&C
+  description: M&C holds the equipment inventory, frequency plans, link parameters, spacecraft identifiers
+    and pass schedules for every mission the station supports. An attacker who reads it learns uplink
+    frequencies, frame formats and contact times, which is the main input needed to build a rogue ground
+    station or time jamming. Shared commercial stations expose many missions at once.
+- id: gmc-station-shutdown
+  name: Station Shutdown Through M&C
+  description: An attacker uses M&C to stow antennas, power down amplifiers and modems, put equipment
+    into maintenance mode, or wipe the M&C servers themselves. Every contact scheduled at the station
+    fails, and with the control software gone, staff must restore equipment by hand at remote sites. A
+    coordinated attack across several stations can cut a mission off entirely.
+- id: gcu-bypass-plaintext-mode
+  name: Crypto Unit Bypass or Plaintext Mode
+  description: An attacker or careless operator switches the ground crypto unit to bypass, clear or test
+    mode through its management interface, a failover setting or a pass configuration. Telecommands then
+    go out without authentication or encryption and telemetry is handled in clear. If the spacecraft also
+    accepts clear-mode commands, anyone with an uplink can command it.
+- id: gcu-key-extraction
+  name: Key Extraction from the Ground Crypto Unit
+  description: An attacker extracts traffic or key-encryption keys from the ground crypto unit through
+    an unlocked maintenance port, a stolen or decommissioned unit that was never zeroized, or key files
+    held by a software SDLS endpoint on a general-purpose host. With the keys, a rogue station can authenticate
+    commands and decrypt telemetry indefinitely.
+- id: gcu-command-signing-oracle
+  name: Crypto Unit Abused as a Command Signing Oracle
+  description: The ground crypto unit authenticates whatever frames it receives from the command chain.
+    An attacker who can reach its input, from a compromised C2 host, front-end processor or SDLS software
+    process, submits their own telecommands and receives correctly authenticated, replay-protected frames
+    without ever touching the keys. Strong link cryptography then gives no protection.
+- id: gcu-crypto-desynchronization-lockout
+  name: Crypto Desynchronization and Command Lockout
+  description: An attacker changes the active key, security association or anti-replay counter state in
+    the ground crypto unit, or loads a wrong key set. The spacecraft rejects every command from the ground,
+    and operators may misread the rejections as a link or receiver fault. Recovery can require emergency
+    rekey procedures or a fallback mode that itself weakens protection.
+- id: kmf-mission-key-theft
+  name: Theft of Mission Keys from the KMF
+  description: An attacker who compromises the key management facility, its database backups or an administrator
+    account copies master, traffic or OTAR keys for one or many spacecraft. Keys taken in clear form let
+    the attacker command from any uplink and decrypt telemetry, and the theft may stay undetected until
+    keys are next rotated.
+- id: kmf-malicious-key-replacement
+  name: Malicious Over-the-Air Key Replacement
+  description: An attacker uses the KMF's own over-the-air rekeying function to upload keys they generated,
+    or to retire the operator's keys onboard. Because the rekey commands are properly authenticated with
+    current keys, the spacecraft accepts them. The operator is then locked out and the attacker holds
+    persistent command authority until a recovery key path is used.
+- id: kmf-key-distribution-interception
+  name: Key Distribution Interception
+  description: Keys sent from the KMF to ground crypto units, backup stations or software SDLS endpoints
+    over the network may be wrapped with weak or shared transport keys, or sent in clear in exported files.
+    An attacker on that path intercepts them, or substitutes their own keys, so ground units protect commands
+    with keys the attacker knows.
+- id: kmf-key-inventory-loss
+  name: Loss of KMF Key Inventory and State
+  description: Ransomware, deletion or HSM failure destroys the KMF's key inventory, including which keys
+    are active on each spacecraft and the current counters. Operators can no longer generate session keys,
+    rekey or load replacement ground units, and when cryptoperiods expire the fleet may become uncommandable
+    without emergency key procedures.
+- id: pdp-tasking-portal-abuse
+  name: Malicious Customer Tasking Requests
+  description: An attacker uses a compromised customer account or a flaw in the internet-facing tasking
+    portal to submit tasking requests that feed straight into mission planning. Crafted requests can point
+    the payload at the sun or a forbidden area, monopolize collection and downlink capacity, or carry
+    malformed fields that exploit the planning software.
+- id: pdp-product-tampering
+  name: Mission Product Tampering
+  description: An attacker in the processing chain alters imagery, geolocation, calibration or science
+    values before products are cataloged and delivered. Customers then act on falsified data, for example
+    a missing or added object in an image, or a corrupted measurement, and the operator's reputation and
+    contracts suffer once it is found.
+- id: pdp-product-exfiltration
+  name: Mission Product and Customer Data Exfiltration
+  description: An attacker exfiltrates raw downlink, finished products, tasking history and customer identities
+    from processing servers or cloud distribution storage. Sensitive imagery, export-controlled science
+    data and records of who requested which targets are all exposed. That harms customers and reveals
+    intelligence priorities.
+- id: pdp-processing-chain-outage
+  name: Payload Processing Chain Outage
+  description: Ransomware or service disruption stops ingest, processing and delivery. Incoming downlink
+    cannot be stored, so onboard recorders are not freed and new collection is lost, and time-critical
+    products such as disaster or maritime monitoring miss their delivery windows. Paying customers lose
+    service until processing is rebuilt.
+- id: gss-provider-compromise
+  name: Compromise of the Ground Station Service Provider
+  description: An attacker compromises the GSaaS provider's scheduling, antenna control or data delivery
+    systems. Every tenant's passes then run through attacker-controlled infrastructure, which can inject
+    commands, record or alter frames, and reach customer networks over the provider's trusted connections.
+    Missions that let the provider hold their link keys are exposed directly.
+- id: gss-tenant-account-takeover
+  name: Takeover of the Operator's GSaaS Tenant Account
+  description: An attacker steals cloud credentials or API keys for the operator's ground service account.
+    Through the provider's API they schedule contacts, edit mission profiles and redirect data delivery
+    endpoints to infrastructure they control, sending commands or receiving downlink under the operator's
+    identity and billing.
+- id: gss-cross-tenant-data-exposure
+  name: Cross-Tenant Exposure on Shared Ground Infrastructure
+  description: Shared antennas, modems and cloud delivery services serve many customers in sequence. A
+    tenant-isolation flaw, misrouted dataflow or stale recording lets another customer receive the operator's
+    frames. An adversary can rent the same service legitimately to probe for this. Downlink left unencrypted
+    because the provider was trusted is then exposed.
+- id: gss-provider-service-denial
+  name: Loss of Contact Through Provider Outage or Account Lockout
+  description: A provider-wide outage, an attack on the provider, or an attacker who deletes or suspends
+    the operator's account removes all contact capacity at once. Missions that rely on one ground service
+    with no fallback lose commanding and downlink for every spacecraft until the provider recovers or
+    alternate stations are contracted.
+- id: gw-nms-malicious-terminal-firmware-push
+  name: Malicious Terminal Firmware Pushed from the Hub NMS
+  description: An attacker enters the gateway management network, for example through a misconfigured
+    VPN appliance, and uses the network management system's legitimate update function to push destructive
+    firmware or commands to user terminals. In the 2022 KA-SAT attack, the AcidRain wiper bricked tens
+    of thousands of modems across Europe in one operation, requiring hardware replacement.
+- id: gw-hub-traffic-interception
+  name: Interception of Aggregated User Traffic at the Gateway
+  description: The gateway is where traffic from every terminal in a beam is demodulated and bridged to
+    terrestrial networks, often with satellite link encryption already removed. An insider or attacker
+    on the hub can mirror this traffic and collect customer communications, terminal identities and session
+    data at scale without any RF interception.
+- id: gw-return-channel-flooding
+  name: Return Channel and Hub Capacity Exhaustion
+  description: Cloned, compromised or rogue terminals flood the return channel with logon attempts, capacity
+    requests or bulk traffic. The hub demodulators and bandwidth allocator are saturated, so legitimate
+    terminals in the beam cannot log on or get capacity. A single gateway outage can have the same effect
+    on every customer it serves.
+- id: gw-terminal-location-disclosure
+  name: Terminal Location and Customer Disclosure via NMS
+  description: The gateway NMS records each terminal's identity, customer, service plan and, for mobile
+    terminals, GNSS position and beam history. An attacker who reads it, or reads location values exposed
+    on the terminal itself, can track ships, aircraft or military units and target them physically or
+    electronically.
+- id: ut-terminal-cloning
+  name: User Terminal Cloning and Impersonation
+  description: An attacker extracts identity credentials from one terminal, or exploits terminals that
+    share a common key, and programs them into another modem. The clone joins the network as the legitimate
+    user, obtaining service, receiving traffic meant for that user or injecting traffic that the hub and
+    customer attribute to them.
+- id: ut-exposed-management-interface
+  name: Exposed Terminal Management Interface
+  description: Terminal web or telnet management interfaces are reachable from the customer LAN or the
+    internet, often with default credentials. An attacker changes pointing, frequency or transmit power,
+    installs modified firmware, or uses the terminal as a foothold toward the gateway management plane
+    that trusts it.
+- id: ut-terminal-reverse-engineering
+  name: Terminal Reverse Engineering and Fault Injection
+  description: User terminals are sold in volume and can be bought and torn down. An attacker dumps the
+    firmware, or uses voltage fault injection to bypass secure boot, as shown against a LEO broadband
+    terminal in 2022. That exposes protocols, hub interfaces and any secrets stored in the terminal, and
+    supports cloning or attacks on the wider network.
+- id: rly-compromised-relay-command-injection
+  name: Command Injection Through a Compromised Relay Service
+  description: An attacker who controls the relay operator's ground segment or the relay spacecraft inserts,
+    alters or reorders commands on the forward link to the user spacecraft. The user spacecraft is often
+    out of view of its own stations during relay contacts, so the operator cannot check the results quickly.
+    Unauthenticated forwarded commands are executed as if they came from the operator.
+- id: rly-relay-data-interception
+  name: Return Data Interception by the Relay Provider
+  description: The relay service demodulates or routes the user spacecraft's telemetry and mission data
+    before delivering it to the operator. A compromised relay ground terminal, or an insider at the provider,
+    captures that traffic. Missions that rely on the provider's link protection, rather than their own
+    end-to-end encryption, are exposed.
+- id: rly-relay-service-denial
+  name: Relay Service Denial at Critical Events
+  description: 'The relay service is preempted, its schedule is manipulated or the relay spacecraft is
+    disabled, removing contact exactly when the user spacecraft depends on it: launch and early orbit,
+    maneuvers, or anomalies outside ground station view. Commands and telemetry are lost during the period
+    when operators most need them.'
+- id: rly-relay-as-pivot-between-users
+  name: Relay Used as a Pivot Between User Spacecraft
+  description: On relays that route or regenerate traffic, a compromised or rogue user spacecraft sends
+    traffic through the relay toward other users or the relay's own control plane. Weak separation between
+    user channels lets an attacker move from one mission to another, or to the relay itself, without touching
+    either operator's ground segment.
+- id: obc-boot-memory-bootkit
+  name: Boot Memory Compromise and Bootkit
+  description: An attacker with write access to the onboard computer's boot or image memory, through a
+    memory load command, a compromised update or access during integration and test, alters the bootloader
+    or the image selection logic. The implant runs before flight software at every reset, survives reboots
+    and safe-mode entry, and can hide itself from memory checks. Recovery may be impossible if the golden
+    image or the boot ROM handoff is also altered.
+- id: obc-hardware-firmware-corruption
+  name: FPGA, Firmware and Hardware Command Abuse
+  description: Many C&DH boards accept low-level commands that write processor registers, reprogram FPGA
+    configuration memory or change boot-mode and fuse settings, bypassing the flight software's command
+    checks. An attacker who can send these commands, or who exploits a known design flaw in the processor
+    or FPGA, changes hardware behaviour beneath the software. Results range from silent logic changes
+    and persistent implants to a board that no longer boots.
+- id: obc-induced-single-event-upset
+  name: Induced or Timed Single Event Upsets
+  description: An attacker exploits or provokes single event upsets in onboard computer memory and logic,
+    either by timing an attack to high-radiation periods such as South Atlantic Anomaly passes and solar
+    storms, or with intense directed electromagnetic energy. Bit flips in code, stack or configuration
+    memory push software into an unexpected state the attacker has prepared for. Because upsets are expected
+    in space, the event is likely to be logged as a natural anomaly.
+- id: obc-side-channel-key-leakage
+  name: Side-Channel Leakage of Onboard Keys
+  description: Cryptographic operations on the onboard computer leak key-dependent information through
+    timing, power draw or electromagnetic emanations. Co-resident software such as a hosted application
+    can measure the execution time or cache behaviour of the SDLS and crypto routines, and a nearby spacecraft
+    or a test-facility insider can capture emanations or power traces. Recovered link keys let the attacker
+    authenticate commands or decrypt traffic without touching the ground segment.
+- id: obc-watchdog-fault-protection-disable
+  name: Watchdog and Fault Protection Disablement
+  description: An attacker sends commands, or uses code already running on the onboard computer, to disable
+    the hardware watchdog, lengthen its timeout or service it from a malicious task, and to switch off
+    C&DH and flight software fault detection monitors. Hung or hijacked software then no longer triggers
+    a reset or a switch to the redundant processor. This removes the main autonomous recovery path and
+    gives other attacks time to finish before operators notice.
+- id: fsw-code-flaw-exploitation
+  name: Exploitation of Flight Software and RTOS Flaws
+  description: An attacker sends a crafted telecommand, table load, file or bus message that triggers
+    a memory-safety or logic flaw in flight software, the RTOS or a reused open-source framework component.
+    Public frameworks and RTOS network stacks have documented vulnerabilities, and onboard code often
+    lacks memory protection, stack canaries or address randomization. Exploitation gives code execution
+    with full flight software privilege, which reaches every subsystem the software commands.
+- id: fsw-process-injection-rootkit
+  name: Onboard Process Injection and Rootkit
+  description: After gaining code execution, an attacker injects code into a trusted flight software task
+    or loads a rootkit into the RTOS kernel. The implant runs inside a legitimate application such as
+    telemetry output or health and safety, and filters event messages, housekeeping values and task lists
+    so operators see nominal telemetry. Malicious activity can then continue across many passes without
+    appearing in the data the ground relies on.
+- id: fsw-safe-mode-exploitation
+  name: Safe-Mode Exploitation
+  description: An attacker deliberately triggers safe mode, for example by provoking a fault, spoofing
+    a sensor or draining power, or waits for a natural safing event. In many designs safe mode enables
+    a backup receiver, accepts a reduced or unauthenticated command set, resets anti-replay counters or
+    suspends application checks. The attacker uses that window to send commands or loads that would be
+    rejected in normal operations.
+- id: fsw-time-tagged-logic-bomb
+  name: Time-Tagged Logic Bomb in Stored Sequences
+  description: An attacker plants malicious commands in an absolute- or relative-time stored command sequence,
+    or in code that waits for a time, orbital position or geometry condition. The payload stays dormant
+    during contacts and executes later, often out of view of a ground station, for example to switch off
+    the transmitter, fire thrusters or erase memory. The delay separates cause from effect and complicates
+    attribution.
+- id: fsw-memory-load-dump-abuse
+  name: Memory Load and Dump Command Abuse
+  description: Flight software usually includes memory peek, poke, load and dump services for maintenance
+    and anomaly response. An attacker who can issue commands, through a compromised ground system or a
+    hijacked on-orbit update path, writes chosen bytes into code, tables or key storage, or dumps memory
+    regions to the downlink. Writes patch behaviour without a full software upload, and dumps can expose
+    keys, configuration and other secrets.
+- id: ttc-transponder-reconfiguration-exfiltration
+  name: Transponder Reconfiguration for Covert Downlink
+  description: An attacker with command access or onboard code execution changes transponder settings
+    such as carrier frequency, subcarrier, modulation, coding, virtual channel mapping or beacon content.
+    The spacecraft then transmits data on a frequency or in a format the operator's ground stations do
+    not monitor, where the attacker's own receiver collects it. Operators may see only an unexplained
+    power or link-budget change, if they notice anything.
+- id: ttc-receiver-lockout-status-masking
+  name: Command Receiver Lockout and Status Masking
+  description: An attacker commands the TT&C receiver off, switches it to an unused antenna or configuration,
+    or alters the lock, signal-strength and command-counter values it reports. Operators are locked out
+    of the spacecraft, or see a nominal receiver while commands arrive from elsewhere. A lockout timed
+    with stored malicious sequences stops the ground from intervening until an onboard command-loss timer,
+    if one exists, restores the receiver.
+- id: ttc-backup-receiver-access
+  name: Command Access via Backup Receiver
+  description: Spacecraft often carry a redundant or contingency command receiver, a second band or an
+    emergency low-rate path that is enabled in safe mode or after loss of signal. These paths sometimes
+    come from a different vendor, use a simpler command format or skip authentication to make recovery
+    easy. An attacker who learns when the backup is active can command the spacecraft through it while
+    the primary link stays protected.
+- id: sdr-malicious-waveform-firmware
+  name: Malicious SDR Waveform or Firmware Load
+  description: An attacker uploads a modified waveform, FPGA bitstream or protocol stack to the software-defined
+    radio, through the normal in-orbit reconfiguration service or a compromised ground or supplier build.
+    Because the radio terminates the link, the malicious image can weaken link authentication, inject
+    frames toward the onboard computer or add hidden receive modes. The implant persists in the radio's
+    non-volatile memory and survives onboard computer resets.
+- id: sdr-covert-exfiltration-waveform
+  name: Covert Exfiltration via SDR Waveform
+  description: An attacker who controls the software-defined radio, or the software that configures it,
+    adds a low-power subcarrier, a short burst on another frequency or modified framing that carries stolen
+    data. The extra emission lies outside the bandwidth and format the operator's ground stations demodulate,
+    so normal telemetry looks unchanged. Payload products, keys or housekeeping data can then leak to
+    the attacker's receivers over many passes.
+- id: sdr-misconfiguration-link-denial
+  name: SDR Misconfiguration and Link Denial
+  description: An attacker commands the software-defined radio to an invalid frequency, modulation or
+    power setting, or loads a corrupt configuration that leaves it unable to acquire the ground signal.
+    The spacecraft goes silent, and if the radio also carries TT&C the operator may have no path left
+    to correct it. Some settings also cause harmful interference to other operators, with regulatory consequences
+    for the mission.
+- id: sdr-crypto-mode-bypass
+  name: SDR Link Crypto Mode Bypass
+  description: When link encryption and authentication run inside the software-defined radio, its configuration
+    selects the crypto profile, key and clear or protected mode. An attacker with command or configuration
+    access switches the radio to clear mode, a weaker profile or a key the ground is not using. Traffic
+    is then exposed or the ground is locked out, and telemetry can be altered to report that protection
+    is still active.
+- id: bus-message-spoofing-replay
+  name: Bus Message Spoofing and Replay
+  description: A compromised subsystem, hosted payload or malicious device on the onboard bus forges or
+    replays messages, such as 1553 commands to a remote terminal, SpaceWire packets or software bus messages.
+    Most avionics buses have no source authentication, so receivers act on any well-formed message. The
+    attacker can command actuators, repeat an earlier valve or power command, or feed false data to the
+    onboard computer without passing telecommand authentication.
+- id: bus-flooding-babbling-node
+  name: Bus Flooding and Babbling Node
+  description: A compromised or faulty node transmits continuously or floods the bus with valid or malformed
+    messages. On shared media such as CAN, I2C or 1553 this blocks or delays traffic from other nodes,
+    and on a software bus it fills message queues. Time-critical attitude, power and command messages
+    miss their deadlines, which can trigger safe mode or loss of attitude control.
+- id: bus-traffic-eavesdropping
+  name: Onboard Bus Eavesdropping
+  description: Any node attached to a broadcast bus, or code running on a bus-attached payload, can passively
+    read every message on that segment. Commands, attitude state, keys sent to a crypto unit and other
+    subsystems' data are often carried in clear. A malicious payload or compromised device uses this to
+    map the command set and collect sensitive data, then sends it out through its own channel or a modified
+    downlink.
+- id: bus-routing-table-tampering
+  name: Bus Routing and Subscription Table Tampering
+  description: An attacker modifies the tables that direct onboard traffic, such as software bus subscription
+    and message routing tables, SpaceWire router port maps or 1553 remote terminal and subaddress assignments.
+    Commands can be redirected to the wrong application, telemetry dropped before it reaches the downlink,
+    or a copy of traffic sent to a compromised node. The change is a table edit, so it may not register
+    as a software modification.
+- id: bus-lack-of-segregation
+  name: Lateral Movement over Unsegregated Bus
+  description: Payloads, non-critical subsystems and critical avionics share one bus segment with no filtering
+    between them. An attacker who compromises any attached node, such as a payload processor or a vendor-supplied
+    unit, can address the power, propulsion and attitude subsystems directly with the same authority as
+    the onboard computer. One weak component therefore becomes a path to control of the whole vehicle.
+- id: adcs-sensor-data-spoofing
+  name: Attitude Sensor Data Spoofing
+  description: An attacker feeds false star tracker, sun sensor, magnetometer or gyro measurements to
+    the attitude estimator, by forging sensor messages on the bus, altering sensor calibration or presenting
+    false optical stimuli to a sensor. The controller then steers to a wrong attitude while believing
+    it is correct. Effects include mispointed payloads and antennas, solar arrays turned away from the
+    sun, and fault responses triggered at the attacker's chosen moment.
+- id: adcs-control-parameter-tampering
+  name: ADCS Parameter and Mode Tampering
+  description: An attacker uses table loads or ADCS commands to change controller gains, sensor alignment
+    and calibration, actuator limits, pointing targets or mode logic. A small gain or sign change can
+    make the controller unstable and tumble the spacecraft, while a target change quietly points the payload
+    elsewhere. Recovering from a tumble can take days, and loss of sun pointing can drain the battery
+    before operators regain control.
+- id: adcs-laser-dazzling-blinding
+  name: Laser Dazzling and Blinding of Optical Sensors
+  description: A ground-based or space-based laser illuminates the spacecraft's star trackers, sun sensors
+    or optical payload. Low power dazzles the sensor temporarily, which can cause loss of the attitude
+    solution or unusable imagery over the target area, while higher power permanently damages detectors.
+    The attack needs line of sight and knowledge of the pass geometry, and the effect can resemble a sensor
+    fault.
+- id: adcs-navigation-telemetry-disclosure
+  name: Disclosure of Attitude, Navigation and Maneuver Data
+  description: Attitude quaternions, pointing targets, GNSS position fixes, maneuver plans and propellant
+    state are carried in housekeeping telemetry, and many small satellites repeat them in clear-text beacons.
+    An observer who collects them learns where the payload looks and when, the exact orbit and how much
+    maneuver capability remains. This reveals tasking and helps an attacker time laser, spoofing or proximity
+    operations.
+- id: gnss-signal-spoofing
+  name: GNSS Signal Spoofing
+  description: An attacker transmits counterfeit GNSS signals that the spacecraft's receiver tracks in
+    place of the real constellation, gradually pulling the position and velocity solution away from truth.
+    Onboard orbit determination, geofenced activities, payload geolocation and antenna pointing then use
+    false data. Low Earth orbit spacecraft pass within range of ground spoofers, and receivers rarely
+    check signal authenticity.
+- id: gnss-signal-jamming
+  name: GNSS Jamming
+  description: An attacker radiates noise across GNSS frequencies from the ground, aircraft or another
+    spacecraft, so the onboard receiver loses track. The spacecraft falls back to propagated orbit and
+    free-running time, which slowly degrades onboard navigation, time-tagged command execution and any
+    service that depends on precise timing. Sustained jamming over areas of interest also denies payload
+    geolocation where it matters most.
+- id: gnss-time-spoofing-clock-manipulation
+  name: GNSS Time Spoofing and Onboard Clock Manipulation
+  description: An attacker spoofs GNSS time, or directly commands the onboard clock, so that spacecraft
+    time is shifted. Time-tagged commands and stored sequences then execute at the wrong moment, timestamps
+    in telemetry and logs become misleading, and time-based anti-replay or key-epoch checks can be defeated.
+    In a constellation, the wrong time can spread to neighbours through crosslink time distribution.
+- id: gnss-receiver-configuration-tampering
+  name: GNSS Receiver Configuration and Firmware Tampering
+  description: Commercial GNSS receivers accept vendor configuration and firmware commands over a serial
+    or bus interface, usually without authentication. An attacker with bus access or flight software control
+    changes elevation masks, disables integrity monitoring, loads false almanac data or reflashes receiver
+    firmware. The receiver then produces subtly wrong navigation or becomes easier to spoof, and the change
+    persists across resets.
+- id: eps-malicious-load-switching
+  name: Malicious Power Load Switching
+  description: An attacker commands the power distribution unit to switch off loads such as the command
+    receiver, heaters or the attitude subsystem, or edits the load-shed table so that a later low-power
+    event cuts critical equipment. Turning off the receiver or onboard computer can leave no path for
+    recovery, and loss of heaters can damage batteries and propulsion lines. These are legitimate commands,
+    so they pass most validity checks.
+- id: eps-battery-charge-manipulation
+  name: Battery Charge Limit Manipulation
+  description: An attacker changes battery charge and discharge limits, end-of-charge voltage or temperature
+    compensation settings, or disables battery protection logic. Repeated overcharge or deep discharge
+    through eclipses degrades the battery over weeks, and in extreme cases causes cell failure or thermal
+    runaway. The slow degradation looks like normal ageing, so the attack shortens mission life with little
+    chance of attribution.
+- id: eps-hpm-emp-damage
+  name: High-Power Microwave and EMP Damage
+  description: A high-power microwave weapon couples energy into the spacecraft through its antennas and
+    receivers (front door) or through seams, cables and harnesses (back door). A nuclear EMP has a similar
+    but far wider effect. Induced currents upset or burn out receiver front ends and power conditioning
+    electronics, causing resets, latch-up or permanent loss of subsystems that may be hard to tell apart
+    from a natural failure.
+- id: eps-power-telemetry-falsification
+  name: Power Telemetry Falsification
+  description: An attacker alters voltage, current, temperature and state-of-charge readings, by spoofing
+    EPS sensor messages on the bus or changing values in flight software. False low-battery readings can
+    trigger load shedding and safe mode on demand, while false nominal readings hide the attacker's own
+    power abuse or a real fault until the battery is exhausted. Operators and onboard fault management
+    both act on the wrong picture.
+- id: prop-unauthorized-thruster-firing
+  name: Unauthorized or Altered Thruster Firing
+  description: An attacker who can command the spacecraft, or who has code running in flight software,
+    arms the propulsion subsystem and fires thrusters, or alters the burn duration, direction or start
+    time of a planned maneuver. Effects include an unplanned orbit change, collision risk with other objects,
+    wasted propellant or deliberate reentry. A single malicious burn can end the mission and leave the
+    operator with debris liability.
+- id: prop-momentum-propellant-depletion
+  name: Momentum Management Abuse and Propellant Depletion
+  description: An attacker biases reaction wheel speeds, disables magnetic desaturation or commands frequent
+    small maneuvers, so the spacecraft keeps firing thrusters to unload momentum or correct its orbit.
+    Propellant is consumed much faster than planned, wheels may be driven to their speed limits, and the
+    remaining station-keeping and deorbit budget shrinks. The effect builds over weeks and can look like
+    a modelling error.
+- id: prop-heater-thermal-tampering
+  name: Propulsion Heater and Thermal Tampering
+  description: An attacker switches off, or changes setpoints for, the tank, line, valve and catalyst
+    bed heaters through power switching or thermal control tables. Hydrazine and similar propellants can
+    freeze in unheated lines and rupture them, and a cold catalyst bed degrades with each firing. Propulsion
+    may be lost before the next collision-avoidance or end-of-life maneuver, without any command ever
+    reaching the thrusters.
+- id: prop-sensor-status-spoofing
+  name: Propulsion Sensor and Status Spoofing
+  description: An attacker falsifies tank pressure, temperature, valve position or thruster status data,
+    by spoofing bus messages from the propulsion drive electronics or altering values in flight software.
+    False readings can trigger autonomous isolation that closes latch valves just before a needed maneuver,
+    or hide a leak or an unauthorized burn from operators. Ground orbit determination may then be the
+    only independent evidence that a thruster fired.
+- id: pl-payload-data-manipulation
+  name: Onboard Payload Data Manipulation
+  description: An attacker with code on the payload processor or the onboard computer alters imagery,
+    science or signal data before it is stored or downlinked. Objects can be removed or added, geolocation
+    and timestamps shifted, or calibration changed, so customers receive believable but false products.
+    Decisions made from the data, such as targeting, disaster response or scientific conclusions, inherit
+    the manipulation.
+- id: pl-onboard-ml-poisoning
+  name: Onboard ML Model and Training Data Poisoning
+  description: Payloads that classify, compress or select data onboard with machine learning rely on model
+    weights and training or reference data uploaded from the ground. An attacker who alters the uploaded
+    model or its retraining data teaches it to miss chosen targets, mislabel them or discard valuable
+    data before downlink. The spacecraft keeps reporting normal confidence values, so the poisoning can
+    stay hidden from operators.
+- id: pl-unauthorized-payload-tasking
+  name: Unauthorized Payload Tasking and Collection
+  description: An attacker with command access, through a compromised ground system, a customer tasking
+    interface or onboard code, tasks the payload to collect over areas of the attacker's choosing or to
+    deliver products to an unauthorized destination. The operator's sensor becomes an intelligence source
+    for the attacker, and legitimate collections are displaced. Tasking that looks normal in form may
+    go unnoticed unless targets are checked against authorized requests.
+- id: pl-bent-pipe-transponder-hijack
+  name: Bent-Pipe Transponder Hijacking
+  description: An attacker with a sufficiently powerful uplink transmits an unauthorized carrier into
+    a bent-pipe communications payload, either overpowering the legitimate signal or using idle transponder
+    bandwidth. The satellite repeats the attacker's signal to every user in its footprint, which has been
+    used for broadcast hijacking and propaganda. Legitimate services are degraded and the operator loses
+    capacity it cannot easily reclaim.
+- id: hp-pivot-to-host-spacecraft
+  name: Hosted Payload Pivot into Host Spacecraft
+  description: A hosted payload is built and operated by a third party and connects to the host's power,
+    data bus and sometimes its command path. An attacker who compromises the payload, through its owner's
+    ground system, its own uplink or its supply chain, sends bus messages or exploits the host interface
+    to reach the onboard computer and critical subsystems. The host operator has little visibility into
+    the payload's software and security.
+- id: hp-host-compromise-of-payload
+  name: Host Spacecraft Compromise of Hosted Payload
+  description: The hosted payload owner depends on the host for power, commanding and downlink. An attacker
+    who controls the host spacecraft or its operations center, or a malicious insider at the host operator,
+    can read the payload's data as it passes through host systems, alter or drop its commands, or switch
+    it off. This matters most when the payload belongs to a government customer or a competitor of the
+    host.
+- id: hp-partition-virtualization-escape
+  name: Virtualization Escape from Hosted Partition
+  description: Some missions run third-party software, such as a hosted payload's processing or a customer
+    application, in a partition on a shared processor under a hypervisor or separation kernel. An attacker
+    who controls the hosted partition exploits inter-partition message ports, shared memory, shared drivers
+    or DMA engines to break isolation. Code then runs in the host's flight software partition with full
+    access to the spacecraft.
+- id: hp-resource-exhaustion
+  name: Hosted Payload Resource Exhaustion
+  description: A compromised or misbehaving hosted payload draws more power than its allocation, floods
+    the shared bus, fills shared mass memory or claims downlink capacity. The host's own subsystems lose
+    power margin, bus bandwidth or storage, which can force load shedding or safe mode. Unless the host
+    enforces these budgets in hardware, the payload can degrade the host mission at will.
+- id: hp-payload-channel-exfiltration
+  name: Data Exfiltration via Hosted Payload Channel
+  description: Many hosted payloads have their own downlink, user link or data path to their owner's network
+    that the host operator does not monitor. Malicious payload software, or an attacker who has compromised
+    it, collects host telemetry, bus traffic or stored data and sends it out through that channel, sometimes
+    hidden inside normal payload products. The host cannot see what leaves through the payload's link.
+- id: ssr-onboard-ransomware-wiper
+  name: Onboard Ransomware and Wiper
+  description: An attacker with code execution encrypts or erases the solid-state recorder's contents,
+    including undelivered payload data and stored software images, tables and sequences. A ransomware
+    variant withholds the key in return for payment, while a wiper also corrupts the file system or images
+    needed to reboot. Operators lose mission data and possibly their recovery images, with no physical
+    access to repair the spacecraft.
+- id: ssr-event-log-overflow
+  name: Onboard Event Log Overflow
+  description: An attacker generates large numbers of harmless events, rejected commands or debug messages
+    so that the onboard event log or its circular buffer in mass memory wraps. Records of the attacker's
+    earlier commands, failed authentication attempts and anomalies are overwritten before the next downlink.
+    Investigators then lack the onboard evidence needed to reconstruct what happened.
+- id: ssr-stored-image-tampering
+  name: Tampering with Stored Software Images and Tables
+  description: Mass memory often holds staged software patches, alternate boot images, parameter tables
+    and stored command sequences that the onboard computer loads later. An attacker who can write files,
+    through file transfer commands, a payload that shares the recorder or flight software code execution,
+    modifies these objects in storage. The change takes effect at the next table load or reboot, long
+    after the write, and can persist through resets.
+- id: ssr-playback-replay-exfiltration
+  name: Recorder Playback Replay and Data Exposure
+  description: An attacker replays or forges recorder playback and file downlink commands so the spacecraft
+    transmits stored payload data, housekeeping or logs again, then captures the downlink with their own
+    receiver. Data stored and played back without its own encryption is exposed, even if the attacker
+    missed it when it was first recorded. Playback can also be triggered over regions the operator's stations
+    do not cover.
+- id: isl-compromised-neighbor-hopping
+  name: Crosslink Access from Compromised Neighbor
+  description: In a constellation with crosslinks, spacecraft accept routed traffic, commands and timing
+    from their neighbours. An attacker who has compromised one satellite, or who operates a rogue spacecraft
+    able to join the link, sends commands or exploit traffic across the crosslink. If crosslink traffic
+    is trusted more than ground commands, the compromise spreads from satellite to satellite without any
+    further ground access.
+- id: isl-crosslink-redirection
+  name: Crosslink Routing and Pointing Redirection
+  description: An attacker alters crosslink routing tables, neighbour lists, or terminal pointing and
+    frequency settings. Traffic can be sent through a satellite or terminal the attacker controls for
+    interception, dropped to partition the constellation, or beamed toward an adversary receiver. Because
+    crosslinks are rarely observed from the ground, operators may not notice that data is taking a different
+    path.
+- id: isl-time-distribution-poisoning
+  name: Crosslink Time Distribution Poisoning
+  description: Constellations often distribute time and ephemeris between satellites over crosslinks so
+    that each node can schedule links and commands. An attacker who injects false time or ephemeris messages,
+    from a compromised neighbour or a spoofed crosslink signal, desynchronizes the satellites. Links fail
+    to acquire, routing breaks, and time-tagged operations run at the wrong moment across several spacecraft
+    at once.
+- id: isl-crosslink-flooding
+  name: Crosslink Traffic Flooding
+  description: A compromised or rogue node in the constellation floods its crosslinks with valid-looking
+    routed packets, retransmission requests or route updates. Buffers, processor time and crosslink capacity
+    on neighbouring satellites are consumed, so legitimate commands, telemetry and user traffic are delayed
+    or dropped. Because traffic is relayed, the congestion spreads beyond the first hop and can partition
+    part of the network.
+- id: fbp-toolchain-dependency-compromise
+  name: Flight Software Toolchain and Dependency Compromise
+  description: A compromised compiler, linker or CI runner, or a third-party flight library pulled in
+    through dependency confusion or typosquatting, subtly alters generated flight software without changing
+    its source. Unpinned dependencies, unverified toolchain binaries and build hosts with general IT or
+    internet access create the opening. The tainted image inherits the pipeline's legitimate signature
+    and ships as a trusted release, giving an attacker code execution on every spacecraft that loads it.
+- id: fbp-signing-key-misuse
+  name: Flight Software Signing Key Misuse
+  description: An attacker steals or misuses the mission's code-signing key, for example from a poorly
+    protected signing service or a compromised release engineer's workstation, and produces a flight software
+    image, patch or table that verifies as authentic to the onboard computer. Because secure boot and
+    upload checks trust the signature alone, the malicious load passes validation and can be scheduled
+    for upload to the spacecraft as if it were an approved release.
+- id: fbp-malicious-insider-backdoor
+  name: Malicious Insider Commit or Software Backdoor
+  description: An authorized flight software developer or contractor inserts a hidden command handler,
+    alternate authentication check or undocumented debug function into the source under cover of a routine
+    change, exploiting weak code review or broad commit privileges. The backdoor passes build and test
+    because it otherwise behaves correctly, and ships inside a legitimately signed release, giving the
+    inserter or anyone who later discovers it persistent privileged access to the flight vehicle.
+- id: fbp-dev-site-breach-and-recon
+  name: Development Site Breach and Reconnaissance
+  description: An adversary first profiles the mission's build and release process, architecture documents,
+    source trees, toolchain versions and CI/CD configuration, then uses that picture to breach the development
+    or contractor site through a shared IT domain or a weak remote-access path. The breach exposes source
+    code, test vectors, build artifacts and design documentation that is often more complete than the
+    flight archive, letting the attacker tailor an exploit to the exact baseline in use.
+- id: fbp-build-pipeline-denial-of-service
+  name: Denial of Service Against the Build and Release Pipeline
+  description: An attacker corrupts or disables the source repository, CI servers, signing service or
+    release repository, for example with a wiper or by revoking build credentials, so the pipeline can
+    no longer produce a verified flight software release. If this happens during an active anomaly that
+    needs a software fix or an emergency patch, operators cannot get a trusted image to upload, extending
+    the time the spacecraft is exposed or degraded.
+- id: sim-model-theft
+  name: Theft of High-Fidelity Spacecraft Models and Simulator Data
+  description: An attacker exfiltrates the simulator's high-fidelity spacecraft models, flight software
+    builds, command databases and recorded telemetry used to validate procedures and investigate anomalies.
+    Weak access control on the simulator or its data store, because it is treated as lower-sensitivity
+    than flight systems, lets the material leave undetected. With it, the attacker can rehearse attacks
+    offline against a faithful digital twin before ever touching the real spacecraft.
+- id: sim-tampered-validation-results
+  name: Tampered Simulator Hides Flaws or Approves Unsafe Loads
+  description: An attacker, or an insider, alters the simulator's physics models, fault-injection logic
+    or pass/fail criteria so it reports nominal results for a command load, software patch or maneuver
+    plan that is actually unsafe. Because command load validation and procedure rehearsal treat the simulator
+    as ground truth, the corrupted result clears a hazardous load for uplink, and the failure or hidden
+    flaw only appears once it executes on the real spacecraft.
+- id: sim-testbed-pathway-to-flight
+  name: Testbed Used as a Pathway Toward Flight Systems
+  description: The simulator or flatsat shares credentials, network connectivity, software images or cabling
+    with flight operations systems or flight hardware because it was built for convenient parallel use
+    during integration. An attacker who compromises the testbed, a lower-priority target with weaker controls,
+    pivots through that shared path into the build pipeline, mission operations, or engineering-model
+    hardware electrically identical to the flight unit.
+- id: sim-testbed-loss-anomaly-response
+  name: Loss of the Simulator Disrupts Anomaly Response
+  description: An attacker denies use of the simulator or flatsat, for example by corrupting its software
+    baseline, deleting validated model configurations, or locking out operators during a mission anomaly.
+    Because operations procedures require dry-running hazardous commands and new fault responses on the
+    digital twin before uplink, losing it forces operators to delay a time-critical recovery action or
+    send an unverified command directly to the spacecraft.
+- id: egse-ait-compromise
+  name: Compromise of EGSE During Assembly, Integration and Test
+  description: AIT concentrates test controllers, EGSE, loaders and data recorders on the same buses and
+    command paths the flight vehicle will use on orbit, often with reduced or inconsistent protections
+    because timelines are tight and several organizations share access. An attacker who compromises a
+    test console or bus analyzer during this window can inject commands, read bus traffic, or plant a
+    payload that persists into integrated test, gaining a foothold before launch.
+- id: egse-unauthorized-software-loads
+  name: Unauthorized Software or Command Loads Through Test Interfaces
+  description: EGSE's umbilical, debug and test interfaces carry privileged access to load software, memory
+    patches and command tables directly onto the spacecraft, bypassing normal flight command authentication
+    because the vehicle is expected to trust its own ground support equipment. An attacker who gains access
+    to a test console, or an unreviewed test script, can push an unauthorized image or sequence through
+    this path, embedding a compromise before closeout.
+- id: egse-infected-removable-media
+  name: Infected Removable Media and Auxiliary Devices at EGSE
+  description: Test laptops, USB drives, loader devices and other auxiliary equipment move between EGSE,
+    contractor systems and general IT to transfer ephemerides, tables, firmware or test data. Malware
+    riding on this removable media, or a compromised auxiliary device, crosses into the test network when
+    connected, since EGSE commonly ingests standard interfaces with little inspection, and from there
+    reaches, or copies data from, flight-representative hardware on the bench.
+- id: egse-hardware-supply-chain-insertion
+  name: Hardware Supply Chain Insertion During Integration
+  description: A counterfeit, substituted or maliciously modified part, module or test fixture enters
+    the spacecraft or its ground support equipment during integration, inserted by a compromised sub-tier
+    supplier or a person with unsupervised access to hardware in transit or on the bench. The part can
+    carry a hardware Trojan, a disabled security fuse, or simply fail in orbit, and standard incoming
+    inspection rarely catches a competently made substitution.
+- id: lvi-lv-rideshare-interface-abuse
+  name: Abuse of the Launch Vehicle or Rideshare Interface
+  description: Electrical umbilicals, separation connectors and shared data buses connect the spacecraft
+    to the launch vehicle and, on a rideshare mission, to co-passenger payloads until separation. If isolation
+    is incomplete, for example shared logging, a common deployer controller or cross-connected recorders,
+    a compromise in the launch vehicle's systems or a co-passenger's ground equipment can observe or inject
+    traffic into the spacecraft's command path before its own operators ever see it.
+- id: lvi-premature-transmit-false-separation
+  name: Premature Transmit or Deployment from False Separation Indication
+  description: Launch mode logic releases transmitter, deployment and propulsion inhibits once separation
+    switches indicate the spacecraft has left the launch vehicle. A fault, a tampered switch, stray electrical
+    noise on the umbilical, or a deliberately induced false reading during integration can trigger that
+    release while the spacecraft is still attached or near other hardware, risking the vehicle, the launch
+    vehicle or co-passengers.
+- id: lvi-flight-termination-recon
+  name: Reconnaissance of Flight Termination Architecture
+  description: 'An adversary researches how the launch vehicle''s flight termination capability, command-destruct
+    or autonomous flight termination, is architected and governed: authority chains, cryptographic protections,
+    arming interlocks, inhibit ladders, telemetry indicators and range safety criteria. This picture lets
+    the adversary identify the weakest link in a safety system whose failure or compromise could prevent
+    destruct when needed or trigger it falsely.'
+- id: lvi-launch-phase-information-gathering
+  name: Launch-Phase Information Gathering
+  description: An adversary compiles launch date and window, launch site and range operator, participating
+    organizations, vehicle configuration and payload manifest from public filings, licensing, shipping
+    notices and open-source tracking. This lets the adversary forecast exactly when the spacecraft transitions
+    through its most time-compressed and change-prone phase, encapsulation through early operations, and
+    time an attack for when protections are weakest.
+- id: op-social-engineering
+  name: Social Engineering of Mission Operators
+  description: An attacker impersonates a vendor, colleague or help desk, or sends a tailored message,
+    to manipulate an operator, mission planner or engineer into revealing credentials, approving a change,
+    or running an attacker-supplied script. Space missions concentrate significant authority in a small
+    operations team, so a single successful attempt against one trusted person can open a path to commanding
+    or mission-sensitive data that technical controls alone do not stop.
+- id: op-credential-theft-c2-access
+  name: Stolen Operator Credentials Enable Command and Control Access
+  description: An attacker captures an operator's valid username, password, authentication token or cryptographic
+    key, for example from a reused password, an unprotected credential store or a session hijack, and
+    uses it to authenticate as that operator on C2, mission planning or station control systems. Because
+    the access looks legitimate, the attacker can persist and move between ground systems under a trusted
+    identity without triggering access alarms.
+- id: op-insider-misuse-commanding
+  name: Insider Misuse of Commanding Authority
+  description: An authorized operator with legitimate access deliberately sends a harmful command, bypasses
+    a procedure, or approves a hazardous load outside the chain of authorization, motivated by coercion,
+    grievance or financial gain. Because the command carries valid credentials and authentication, it
+    passes every control built to stop outsiders, and the harm, a bad maneuver, a disabled payload or
+    denied service, is discovered only afterward through audit or anomaly investigation.
+- id: op-deceived-by-falsified-telemetry
+  name: Operator Deceived by Falsified Telemetry or Downlink
+  description: An attacker disrupts or manipulates the downlink and on-board values an operator relies
+    on, altering command and rejected-command counters, mode flags, or display values so health and command
+    status appear normal. The deceived operator fails to recognize an attack or fault in progress, delays
+    a necessary safing action, or takes a harmful recovery step against a problem that does not actually
+    exist, while the real anomaly continues unaddressed.
+- id: rpo-close-range-emanation-collection
+  name: Close-Range Emanation Collection by a Proximity Vehicle
+  description: A nearby spacecraft, inspection, servicing or uncooperative co-orbital vehicle measures
+    unintentional RF, conducted or structure-borne emissions, or optical and infrared leakage from close
+    range, acting as a mobile emission-security sensor that ground-based eavesdropping cannot replicate.
+    Patterns correlated with cryptographic key use, command decoding or bus activity, invisible beyond
+    typical standoff distances, let the adversary infer internal state or recover key material without
+    touching the target.
+- id: rpo-docking-servicing-trust-abuse
+  name: Abuse of Docking or Servicing Trust
+  description: Docking, berthing or short-duration attach events create a high-trust, high-bandwidth bridge
+    between vehicles, with automatic sequences that verify latches, synchronize time, exchange status
+    and enable umbilicals carrying data and power. A compromised servicing or visiting vehicle, or one
+    pre-positioned with malicious code, abuses that trust to push firmware, tables or commands across
+    the interface once docked, reaching systems that assumed proximity meant friendly intent.
+- id: rpo-grappling
+  name: Unauthorized Grappling and Physical Access
+  description: An uncooperative or hostile vehicle uses a robotic arm, grapple fixture, or magnetic or
+    mechanical coupler to achieve physical contact with the target without a full docking exchange of
+    trust. Once grappled, the adversary can manipulate covers, attach temporary umbilicals, or engage
+    exposed test and checkout connectors never meant to be reachable on orbit, disrupting attitude control
+    or gaining a physical access path ground defenses cannot interrupt.
+- id: rpo-co-orbital-asat
+  name: Co-Orbital Anti-Satellite Attack
+  description: An adversary inserts a spacecraft into a nearby orbit, often well before any hostile action,
+    then performs rendezvous and proximity maneuvers to achieve a collision or near-field detonation geometry
+    against the target. Because the attacking vehicle looks like ordinary co-orbital traffic for most
+    of its life, standard cataloging may not flag intent until final approach, leaving little time to
+    maneuver away before permanent loss of the spacecraft.
+- id: rpo-rogue-spacecraft-trusted-peer
+  name: Rogue Spacecraft Posing as a Trusted Peer
+  description: 'An adversary operates its own satellite or hosted payload and phases it into a plane or
+    drift orbit that gives it a privileged RF geometry near the target constellation. It then acts as
+    a local peer: emitting crosslink-compatible signals, relaying user-channel traffic the target will
+    honor, or advertising services that appear to originate from a legitimate neighbor. A target that
+    authenticates by proximity or signal characteristics alone accepts its traffic as trusted.'
