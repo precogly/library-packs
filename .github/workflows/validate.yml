@@ -14,11 +14,9 @@ permissions:
 env:
   # The precogly/precogly commit whose validator checks the packs. Pinned so a
   # change in the app cannot change this repo's merge gate without a deliberate
-  # edit here. c9f0834 is app main when the repos were split; its shipped-packs
-  # test walks the four category folders this repo has.
-  # TODO: move the pin to the v0.5.0 tag once it exists. That release also brings
-  # the dependency-ordered import in the shipped-packs test.
-  PRECOGLY_REF: c9f083453aa444d607553edede07de3ad24e6b7d
+  # edit here. Pinned by commit rather than tag name, because a tag can be moved.
+  # Raise it with each app release, so packs are checked against what users run.
+  PRECOGLY_REF: bbec1b2a287b822109cb8d89f5948f9a04bc558a # v0.5.0
 
 jobs:
   # Safety and layout checks that need no app: file types, symlinks, SVG
