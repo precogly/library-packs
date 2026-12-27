@@ -3,7 +3,6 @@ pack:
   slug: gcp
   name: GCP Technologies
   description: Google Cloud Platform components for threat modeling diagrams
-  version: 2.0.0
   author: Precogly Team
   pack_type: technology
   tags:

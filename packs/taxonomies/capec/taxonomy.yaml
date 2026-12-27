@@ -1,6 +1,7 @@
 taxonomies:
   - slug: capec
     name: CAPEC Attack Patterns
+    version: "CAPEC v3.9"
     description: "Common Attack Pattern Enumeration and Classification: curated subset of MITRE CAPEC (v3.9). Selection rule: patterns scoring >=5 on a formula of CWE Top 25 (2025) overlap (+3, via the Related_Weaknesses field in the CAPEC XML), MITRE ATT&CK technique mapping (+3, via the Taxonomy_Mappings field in the CAPEC XML), and a cloud-relevant keyword bonus (credential abuse, API exploitation, injection, privilege escalation) -- 74 patterns cleared this threshold. An additional 14 canonical patterns (e.g. SSRF, Password Spraying, Pass The Hash, CSRF, XSS, Credential Stuffing) were manually added after review because they matched the same criteria but scored just under the threshold due to keyword-phrasing gaps. Deprecated/Obsolete-status patterns were excluded."
     source_url: "https://capec.mitre.org/"
     entries:

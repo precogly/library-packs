@@ -2,7 +2,6 @@ pack:
   schema_version: 1
   slug: aami-tir57
   name: AAMI TIR57 Medical Device Security
-  version: 1.0.0
   pack_type: compliance
   author: Precogly
   description: AAMI TIR57 principles for medical device security risk management
@@ -13,6 +12,7 @@ pack:
   - security-risk
 frameworks:
 - slug: aami-tir57-2016
+  kind: guidance
   name: AAMI TIR57
   version: '2016'
   issuer: Association for the Advancement of Medical Instrumentation

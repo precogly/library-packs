@@ -2,7 +2,6 @@ pack:
   schema_version: 1
   slug: hipaa-security
   name: HIPAA Security Rule
-  version: 1.0.0
   pack_type: compliance
   author: Precogly
   description: HIPAA Security Rule technical safeguards for electronic protected health information
@@ -14,6 +13,7 @@ pack:
   - united-states
 frameworks:
 - slug: hipaa-security-2013
+  kind: regulation
   name: HIPAA Security Rule
   version: '2013'
   issuer: U.S. Department of Health and Human Services

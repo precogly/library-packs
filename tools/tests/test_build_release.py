@@ -5,7 +5,8 @@ import json
 import tarfile
 from pathlib import Path
 
-from build_release import build_release, main
+import yaml
+from build_release import build_release, content_digest, main, set_pack_version
 from conftest import write_pack
 
 
@@ -14,14 +15,13 @@ def make_threat_library(packs_dir: Path) -> Path:
         packs_dir,
         "threat-libraries",
         "aws",
-        version="2.1.0",
         extra_pack_lines=(
             "  description: A small test pack.\n"
             "  author: Tester\n"
             "  tags: [aws, cloud]\n"
             "  depends_on:\n"
             "    - taxonomies/stride-taxonomy\n"
-            '    - {pack: cwe, version: "^1.0.0"}\n'
+            "    - cwe\n"
         ),
     )
     (pack_dir / "components.yaml").write_text(
@@ -58,7 +58,7 @@ def test_catalog_fields_and_counts(packs_dir: Path, tmp_path: Path):
         "slug": "aws",
         "name": "Aws",
         "description": "A small test pack.",
-        "version": "2.1.0",
+        "version": "2026.11.0",
         "packType": "full",
         "schemaVersion": 1,
         "author": "Tester",
@@ -67,8 +67,8 @@ def test_catalog_fields_and_counts(packs_dir: Path, tmp_path: Path):
         "threatCount": 2,
         "countermeasureCount": 1,
         "taxonomyCount": 0,
-        "dependsOn": ["taxonomies/stride-taxonomy", {"pack": "cwe", "version": "^1.0.0"}],
-        "archive": "threat-libraries__aws-2.1.0.tar.gz",
+        "dependsOn": ["taxonomies/stride-taxonomy", "cwe"],
+        "archive": "threat-libraries__aws-2026.11.0.tar.gz",
     }
     assert {key: aws_entry[key] for key in expected_subset} == expected_subset
     assert catalog["packs"][0]["taxonomyCount"] == 1
@@ -83,12 +83,12 @@ def test_defaults_match_the_app(packs_dir: Path, tmp_path: Path):
     entry = catalog["packs"][0]
     assert entry["name"] == "bare"
     assert entry["description"] == ""
-    assert entry["version"] == "0.0.0"
+    assert entry["version"] == "1"
     assert entry["packType"] == "technology"
     assert entry["schemaVersion"] == 1
     assert entry["author"] == ""
     assert entry["tags"] == []
-    assert entry["archive"] == "standards__bare-0.0.0.tar.gz"
+    assert entry["archive"] == "standards__bare-1.tar.gz"
 
 
 def test_every_hash_and_size_matches_its_archive(packs_dir: Path, tmp_path: Path):
@@ -111,7 +111,7 @@ def test_an_archive_unpacks_to_the_slug_folder(packs_dir: Path, tmp_path: Path):
     make_threat_library(packs_dir)
     output_dir = tmp_path / "dist"
     build_release("v1", packs_dir, output_dir)
-    with tarfile.open(output_dir / "threat-libraries__aws-2.1.0.tar.gz") as archive:
+    with tarfile.open(output_dir / "threat-libraries__aws-1.tar.gz") as archive:
         members = archive.getmembers()
         member_names = [member.name for member in members]
         assert member_names == sorted(member_names)
@@ -189,3 +189,72 @@ def test_counts_for_standards_taxonomies_and_templates(packs_dir: Path, tmp_path
         "cwe": (0, 0, 3, 0),
         "aws": (0, 0, 0, 2),
     }
+
+
+def archived_pack_yaml(output_dir: Path, entry: dict) -> str:
+    with tarfile.open(output_dir / entry["archive"]) as archive:
+        return archive.extractfile(f"{entry['slug']}/pack.yaml").read().decode("utf-8")
+
+
+def test_versions_follow_content(packs_dir: Path, tmp_path: Path):
+    write_pack(packs_dir, "taxonomies", "cwe")
+    library_dir = make_threat_library(packs_dir)
+    source_pack_yaml = (library_dir / "pack.yaml").read_text()
+    first_dir = tmp_path / "first"
+    first_catalog = build_release("v2026.12.27.1", packs_dir, first_dir)
+    assert {entry["version"] for entry in first_catalog["packs"]} == {"2026.12.27.1"}
+
+    (library_dir / "threats.yaml").write_text("threats:\n  - id: t1\n")
+    second_dir = tmp_path / "second"
+    assert (
+        main(
+            [
+                "--tag",
+                "v2026.12.28.1",
+                "--packs-dir",
+                str(packs_dir),
+                "--output-dir",
+                str(second_dir),
+                "--previous-catalog",
+                str(first_dir / "catalog.json"),
+            ]
+        )
+        == 0
+    )
+    second_catalog = json.loads((second_dir / "catalog.json").read_text())
+    unchanged_entry, changed_entry = second_catalog["packs"]
+    assert unchanged_entry["version"] == "2026.12.27.1"
+    assert unchanged_entry["contentDigest"] == first_catalog["packs"][0]["contentDigest"]
+    assert changed_entry["version"] == "2026.12.28.1"
+    assert changed_entry["contentDigest"] != first_catalog["packs"][1]["contentDigest"]
+    for entry in second_catalog["packs"]:
+        assert entry["archive"].endswith(f"-{entry['version']}.tar.gz")
+        archived_pack = yaml.safe_load(archived_pack_yaml(second_dir, entry))["pack"]
+        assert archived_pack["version"] == entry["version"]
+    assert (library_dir / "pack.yaml").read_text() == source_pack_yaml
+
+
+def test_content_digest_ignores_only_the_pack_version(packs_dir: Path):
+    pack_dir = write_pack(
+        packs_dir,
+        "standards",
+        "cra",
+        extra_pack_lines="frameworks:\n- slug: cra-2024\n  version: '2024'\n",
+    )
+    pack_yaml = pack_dir / "pack.yaml"
+    digest_without_version = content_digest(pack_dir)
+    pack_yaml.write_text(set_pack_version(pack_yaml.read_text(), "2026.12.27.1"))
+    assert content_digest(pack_dir) == digest_without_version
+    pack_yaml.write_text(pack_yaml.read_text().replace("'2024'", "'2025'"))
+    assert content_digest(pack_dir) != digest_without_version
+
+
+def test_setting_the_version_keeps_comments_and_other_versions():
+    source_text = (
+        "# top\npack:\n  slug: a  # why\n  version: 1.0.0\n\n"
+        "frameworks:\n- slug: f\n  version: '2'\n"
+    )
+    assert set_pack_version(source_text, "2026.12.27.1") == (
+        "# top\npack:\n  version: '2026.12.27.1'\n  slug: a  # why\n\n"
+        "frameworks:\n- slug: f\n  version: '2'\n"
+    )

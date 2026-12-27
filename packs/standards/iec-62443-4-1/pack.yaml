@@ -2,7 +2,6 @@ pack:
   schema_version: 1
   slug: iec-62443-4-1
   name: IEC 62443-4-1 Secure Development Lifecycle
-  version: 1.0.0
   pack_type: compliance
   author: Precogly
   description: IEC 62443-4-1 secure product development lifecycle requirements
@@ -13,6 +12,7 @@ pack:
   - secure-development
 frameworks:
 - slug: iec-62443-4-1-2018
+  kind: certification
   name: IEC 62443-4-1
   version: '2018'
   issuer: International Electrotechnical Commission

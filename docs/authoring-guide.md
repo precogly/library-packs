@@ -62,7 +62,6 @@ pack:
   schema_version: 1
   slug: aws
   name: AWS
-  version: 1.1.0
   pack_type: full
   description: |
     AWS pack covering core infrastructure and AI/ML services
@@ -88,12 +87,16 @@ pack:
 | `schema_version` | yes | Pack format version. Must be `1`. See [Pack format versioning](#pack-format-versioning). |
 | `slug` | yes | Unique identifier. Lowercase alphanumeric + hyphens. |
 | `name` | yes | Display name. |
-| `version` | yes | Semantic version (`X.Y.Z`). |
+| `version` | no | Leave it out: the release tool sets it. Only [uploaded packs](#uploaded-packs) set it. |
 | `pack_type` | yes | `technology`, `threat`, `countermeasure`, `compliance`, `template`, `full`, or `taxonomy` |
 | `description` | yes | Multi-line description. |
 | `author` | no | Author name. |
 | `tags` | no | Searchable tags. |
 | `depends_on` | no | List of pack dependencies (see below). |
+
+### Pack versions
+
+Pack files in this repo have no `version`, and `tools/check_pack_files.py` refuses one. A pack's version is the release in which it last changed, such as `2026.12.27.1` (the release tag without `v`). The release tool compares each pack's content with the previous release and writes the version into the archive's `pack.yaml`. See [catalog format](catalog-format.md#pack-versions).
 
 ### Dependencies
 
@@ -105,11 +108,11 @@ depends_on:
   - taxonomies/cwe
 ```
 
-Only the slug counts: the app takes the last path segment (`taxonomies/stride-taxonomy` resolves to slug `stride-taxonomy`) and ignores the folder part. Plain slugs (without `/`) also work. This matters because the app bundles a few demo packs in different folders (`demo-taxonomies/stride-taxonomy`), and a dependency must find them too.
+`depends_on` names packs, never versions. Only the slug counts: the app takes the last path segment (`taxonomies/stride-taxonomy` resolves to slug `stride-taxonomy`) and ignores the folder part. Plain slugs (without `/`) also work. This matters because the app bundles a few demo packs in different folders (`demo-taxonomies/stride-taxonomy`), and a dependency must find them too.
 
 ### Pack format versioning
 
-`schema_version` declares which version of the pack format a pack uses. This is separate from the pack's content `version` (which tracks changes to threats, countermeasures, etc.).
+`schema_version` declares which version of the pack format a pack uses. This is separate from the pack's version, which tracks changes to its content.
 
 - **`schema_version: 1`**: the current and only format version.
 - When the app loads a pack, it checks `schema_version` against its set of supported versions. If the version is unsupported, the pack is rejected with a validation error.
@@ -204,7 +207,7 @@ countermeasures:
     description: |
       Enable S3 Block Public Access settings at account and bucket level.
       Prevents accidental public exposure.
-    control_type: preventive
+    control_functions: [preventive]
     cost: low
 
   - id: apigw-waf
@@ -212,7 +215,7 @@ countermeasures:
     description: |
       Enable AWS WAF to protect against common web exploits.
       Block SQL injection, XSS, and known bad actors.
-    control_type: preventive
+    control_functions: [preventive]
     cost: medium
     default_status: platform
 ```
@@ -224,8 +227,9 @@ countermeasures:
 | `id` | yes | Unique within pack. |
 | `name` | yes | Display name. |
 | `description` | yes | What the control does and how it helps. |
-| `control_type` | yes | `preventive`, `detective`, `corrective`, `deterrent`, `recovery`, `compensating`, or `procedural` |
-| `cost` | yes | `low`, `medium`, or `high` |
+| `control_functions` | no | A list with one value: `preventive` (default), `detective`, `corrective`, `deterrent`, `recovery` or `compensating`. Only the first value is used. |
+| `control_nature` | no | `technical`, `administrative` or `physical`. |
+| `cost` | no | How much the countermeasure costs to put in place: `low`, `medium` (default) or `high`. |
 | `default_status` | no | `gap` (default) or `platform`. Platform countermeasures are treated as infrastructure-level controls managed by the security team. See [Platform Controls](../docs/concepts/platform-controls.md). |
 
 ---
@@ -340,7 +344,9 @@ mappings:
 
 ### Compliance Overlay Files
 
-Map countermeasures to compliance framework requirements. File naming convention: `countermeasures-{framework-slug}.yaml`.
+Map countermeasures to compliance framework requirements. File naming convention: `countermeasures-{framework-slug}.yaml`. Each file names one framework, so a standard with levels needs one file per level, with each requirement in the file for its level.
+
+Link a control to a requirement only when it fully meets it. Every mapping means "satisfies". `sufficiency` is no longer read; some older files still carry it.
 
 ```yaml
 # joins/countermeasures-nist-csf.yaml
@@ -350,12 +356,10 @@ mappings:
   - countermeasure: s3-bucket-policy
     requirements:
       - "PR.AC-4"
-    sufficiency: full
 
   - countermeasure: lambda-least-privilege
     requirements:
       - "PR.AC-1"
-    sufficiency: partial
 ```
 
 | Field | Required | Description |
@@ -363,7 +367,6 @@ mappings:
 | `framework` | yes | Slug of the compliance framework (must match a compliance pack). |
 | `countermeasure` | yes | ID of a countermeasure in this pack. |
 | `requirements` | yes | List of `section_code` values from the framework. |
-| `sufficiency` | yes | `full` (fully satisfies) or `partial` (partially satisfies). |
 
 ### Cross-Framework Requirement Overlay Files
 
@@ -380,13 +383,11 @@ mappings:
   - requirement: "5.3"
     entries:
       - "FDA-PM-1"
-    sufficiency: full
 
   - requirement: "6.1"
     entries:
       - "FDA-PM-2"
       - "FDA-PM-3"
-    sufficiency: partial
 ```
 
 | Field | Required | Description |
@@ -395,7 +396,8 @@ mappings:
 | `source_framework` | yes | Slug of the **source** framework (the one being mapped from). |
 | `requirement` | yes | `section_code` of a requirement in the source framework. |
 | `entries` | yes | List of `section_code` values in the target framework. |
-| `sufficiency` | yes | `full` or `partial`. |
+
+As above, add a mapping only when meeting the source requirement fully meets the target one. `sufficiency` is no longer read.
 
 **Deferred activation:** If either framework is not imported when the pack is loaded, the mappings are stored as pending and activate automatically when both frameworks become available.
 
@@ -409,19 +411,20 @@ Defines external threat classification taxonomies and their entries. Taxonomy pa
 
 ```yaml
 taxonomies:
-  - slug: cwe
-    name: CWE Software Weaknesses
-    description: "Common Weakness Enumeration"
-    source_url: "https://cwe.mitre.org/"
+  - slug: capec
+    name: CAPEC Attack Patterns
+    version: "CAPEC v3.9"
+    description: "Common Attack Pattern Enumeration and Classification"
+    source_url: "https://capec.mitre.org/"
     entries:
-      - external_id: CWE-79
-        title: Improper Neutralization of Input During Web Page Generation (XSS)
-        description: "The application does not properly neutralize user-controllable input."
-        reference_url: "https://cwe.mitre.org/data/definitions/79.html"
-      - external_id: CWE-89
-        title: SQL Injection
-        description: "The application constructs SQL commands using externally-influenced input."
-        reference_url: "https://cwe.mitre.org/data/definitions/89.html"
+      - external_id: CAPEC-1
+        title: Accessing Functionality Not Properly Constrained by ACLs
+        description: "Access to functionality is mitigated by an authorization framework that an attacker gets around."
+        reference_url: "https://capec.mitre.org/data/definitions/1.html"
+      - external_id: CAPEC-6
+        title: Argument Injection
+        description: "An attacker changes the behavior of an application by injecting command syntax."
+        reference_url: "https://capec.mitre.org/data/definitions/6.html"
 ```
 
 ### Field Reference
@@ -430,6 +433,7 @@ taxonomies:
 |---|---|---|
 | `slug` | yes | Unique taxonomy identifier. |
 | `name` | yes | Display name. |
+| `version` | no | The edition the entries were taken from, such as `ATT&CK v19.1`. At most 20 characters. Leave it out when you do not know it. |
 | `description` | no | What the taxonomy is. |
 | `source_url` | no | URL to the taxonomy's official home. |
 | `entries[].external_id` | yes | Unique entry ID within the taxonomy (e.g., `CWE-79`, `T1190`, `spoofing`). |
@@ -635,7 +639,6 @@ pack:
   schema_version: 1
   slug: nist-csf
   name: "NIST CSF 2.0"
-  version: "1.0.0"
   pack_type: compliance
   author: "Precogly"
   description: "NIST Cybersecurity Framework 2.0"
@@ -648,6 +651,7 @@ frameworks:
   - slug: nist-csf-2
     name: "NIST CSF"
     version: "2.0"
+    kind: guidance
     issuer: "NIST"
     description: "NIST Cybersecurity Framework"
     requirements:
@@ -657,6 +661,48 @@ frameworks:
         description: "Access permissions managed with least privilege"
       - section_code: "SC-8"
         description: "Transmission confidentiality and integrity"
+```
+
+---
+
+### Framework fields
+
+`version` here is the edition of the standard itself (`"2.0"`, `4.0.3`). It is not the pack's version.
+
+`kind` is optional and says what sort of document the framework is. Any other value is refused.
+
+| `kind` | Meaning | Examples |
+|---|---|---|
+| `regulation` | A law. | GDPR, CRA, EU MDR |
+| `certification` | A standard you can be certified or attested against. | PCI DSS, SOC 2, ISO 27001, IEC 62443 |
+| `guidance` | Advice from an authority. | NIST CSF, FDA premarket guidance |
+| `verification` | A list of checks to test a system against. | OWASP ASVS, OWASP AISVS |
+| `awareness` | A list of top risks. | OWASP Top 10 |
+| `unspecified` | None of these, or unknown. | |
+
+### Levels
+
+A standard with levels is one pack with one framework per level. Each level holds only the requirements it adds, so no requirement appears twice.
+
+| Pack | Framework slugs | Names |
+|---|---|---|
+| `iec-62443` | `iec-62443-sl1`, `iec-62443-sl2` | IEC 62443 SL-1, IEC 62443 SL-2 |
+| `owasp-asvs` | `asvs-4-l1`, `asvs-4-l2`, `asvs-4-l3` | OWASP ASVS Level 1, Level 2, Level 3 |
+
+---
+
+## Uploaded Packs
+
+An organization can upload its own pack to its own install as a `.tar.gz` in the same format as a released pack. It is not contributed to this repo and not released, so the author sets `pack.version`, a date with a counter such as `2026.12.27.1`. Raise it on every change.
+
+Every path in the archive starts with the pack's slug (`acme-controls/pack.yaml`). The file rules in [catalog format](catalog-format.md#archives) apply.
+
+```
+# Check it. The folder must sit at <some folder>/<category>/<slug>/.
+uv run tools/check_pack_files.py --packs-dir my-packs --uploaded
+
+# Build the archive (COPYFILE_DISABLE stops macOS adding extra files).
+COPYFILE_DISABLE=1 tar -czf acme-controls.tar.gz -C my-packs/standards acme-controls
 ```
 
 ---
@@ -698,14 +744,14 @@ POST /api/packs/validate/
 
 | Check | Severity | What it catches |
 |---|---|---|
-| Required metadata (`slug`, `name`, `version`, `pack_type`) | Error | Missing pack identity fields |
+| Required metadata (`slug`, `name`, `version`, `pack_type`) | Error | Missing pack identity fields. The release tool adds `version`. |
 | Missing `schema_version` | Warning | Pack format version not declared |
 | Unsupported `schema_version` | Error | Pack uses a format version the app cannot read |
 | Valid `pack_type` enum | Warning | Typos in pack type |
 | Framework entries use `slug` not `id` | Warning | Wrong key name (causes silent skip) |
 | Taxonomy entries use `slug` not `id` | Warning | Wrong key name (causes silent skip) |
 | Components/threats/countermeasures have `id` | Error | Missing identifier |
-| Valid `control_type` in countermeasures | Warning | Invalid enum value |
+| Valid `control_functions` in countermeasures | Warning | Invalid enum value |
 | Valid `cost` in countermeasures | Warning | Invalid enum value |
 | Valid `category` in components | Error | Invalid enum value |
 | Valid `kind` in components and template nodes | Error | Value outside the CycloneDX asset type list |
@@ -723,11 +769,13 @@ POST /api/packs/validate/
 Before submitting a pack, verify:
 
 - [ ] `pack.yaml` has `schema_version: 1` as the first field in the `pack:` section
-- [ ] `pack.yaml` has all required fields (`slug`, `name`, `version`, `pack_type`, `description`)
+- [ ] `pack.yaml` has all required fields (`slug`, `name`, `pack_type`, `description`) and no `version`
 - [ ] All `id` / `slug` values are unique within their file
 - [ ] All `id` values are lowercase alphanumeric with hyphens (`^[a-z0-9]+(-[a-z0-9]+)*$`)
-- [ ] All `control_type` values are `preventive`, `detective`, `corrective`, `deterrent`, `recovery`, `compensating`, or `procedural`
+- [ ] Each countermeasure has at most one `control_functions` value, from the list above
 - [ ] All `cost` values are `low`, `medium`, or `high`
+- [ ] Each framework `kind` is from the list above
+- [ ] Every requirement mapping is one the control fully meets
 - [ ] All references in join files point to ids that exist in the pack (or in declared dependencies)
 - [ ] All threat refs in `threats-{taxonomy}.yaml` join files resolve to valid threat IDs
 - [ ] All `framework` slugs in compliance overlays match a published compliance pack
@@ -737,4 +785,3 @@ Before submitting a pack, verify:
 - [ ] Component and node `kind` values, template `zoneType`, `flowType` and `boundaryType` values are from the CycloneDX lists above; no `zoneRestricted` family values remain
 - [ ] Flow edges use `authentication` lists, never the retired boolean `authenticated`; `unspecified` only where the method is unknown
 - [ ] Flow threat links that should reach non-data flows (signal, control, energy and so on) say so with `flow_types`
-- [ ] Version follows semantic versioning (`X.Y.Z`)

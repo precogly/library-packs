@@ -2,7 +2,6 @@ pack:
   schema_version: 1
   slug: owasp-aisvs
   name: OWASP AISVS 1.0
-  version: 1.0.0
   pack_type: compliance
   author: Precogly
   description: |
@@ -27,6 +26,7 @@ pack:
 
 frameworks:
 - slug: owasp-aisvs-1-0
+  kind: verification
   name: OWASP AISVS
   version: '1.0'
   issuer: OWASP Foundation

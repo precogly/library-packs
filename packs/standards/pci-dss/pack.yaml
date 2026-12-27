@@ -2,7 +2,6 @@ pack:
   schema_version: 1
   slug: pci-dss
   name: PCI-DSS v4.0
-  version: 1.0.0
   pack_type: compliance
   author: Precogly
   description: Payment Card Industry Data Security Standard v4.0 compliance framework
@@ -12,6 +11,7 @@ pack:
   - security
 frameworks:
 - slug: pci-dss-v4
+  kind: certification
   name: PCI-DSS
   version: '4.0'
   issuer: PCI Security Standards Council

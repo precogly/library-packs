@@ -4,7 +4,13 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from check_pack_files import MAX_FILE_BYTES, MAX_PACK_BYTES, check_packs, main
+from check_pack_files import (
+    FRAMEWORK_KINDS,
+    MAX_FILE_BYTES,
+    MAX_PACK_BYTES,
+    check_packs,
+    main,
+)
 from conftest import write_pack
 
 GOOD_SVG = '<svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1"/></svg>'
@@ -174,3 +180,40 @@ def test_a_demo_slug_is_reserved(packs_dir: Path):
 
 def test_a_missing_packs_folder_fails(tmp_path: Path):
     assert problems_for(tmp_path / "nowhere") != []
+
+
+def framework_lines(kind: str) -> str:
+    return f"frameworks:\n- slug: some-framework\n  kind: {kind}\n"
+
+
+@pytest.mark.parametrize("kind", FRAMEWORK_KINDS)
+def test_a_known_framework_kind_passes(packs_dir: Path, kind: str):
+    write_pack(packs_dir, "standards", "cra", extra_pack_lines=framework_lines(kind))
+    assert problems_for(packs_dir) == []
+
+
+def test_an_unknown_framework_kind_fails(packs_dir: Path):
+    write_pack(packs_dir, "standards", "cra", extra_pack_lines=framework_lines("law"))
+    problems = problems_for(packs_dir)
+    assert len(problems) == 1
+    assert "'law'" in problems[0]
+
+
+def test_a_pack_version_is_refused(packs_dir: Path):
+    write_pack(packs_dir, "taxonomies", "cwe", version="2026.12.27.1")
+    problems = problems_for(packs_dir)
+    assert len(problems) == 1
+    assert "remove pack.version" in problems[0]
+    assert main(["--packs-dir", str(packs_dir)]) == 1
+
+
+@pytest.mark.parametrize(
+    ("version", "passes"),
+    [("2026.12.27.1", True), ("1.0.0", False), (None, False)],
+)
+def test_an_uploaded_pack_needs_a_date_version(
+    packs_dir: Path, version: str | None, passes: bool
+):
+    write_pack(packs_dir, "taxonomies", "cwe", version=version)
+    exit_status = main(["--packs-dir", str(packs_dir), "--uploaded"])
+    assert exit_status == (0 if passes else 1)

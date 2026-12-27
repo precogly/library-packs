@@ -2,7 +2,6 @@ pack:
   schema_version: 1
   slug: imdrf-cyber
   name: IMDRF Cybersecurity Guidance
-  version: 1.0.0
   pack_type: compliance
   author: Precogly
   description: IMDRF guidance on principles and practices for medical device cybersecurity
@@ -13,6 +12,7 @@ pack:
   - international
 frameworks:
 - slug: imdrf-cyber-2020
+  kind: guidance
   name: IMDRF Cybersecurity
   version: '2020'
   issuer: International Medical Device Regulators Forum

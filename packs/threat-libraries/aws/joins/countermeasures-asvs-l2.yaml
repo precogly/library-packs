@@ -1,0 +1,471 @@
+framework: asvs-4-l2
+
+mappings:
+  # ---- S3 ----
+  - countermeasure: s3-encryption
+    requirements: ["V6.1.1"]
+    sufficiency: partial
+
+  - countermeasure: s3-access-logging
+    requirements: ["V7.1.3"]
+    sufficiency: partial
+
+  - countermeasure: s3-mfa-delete
+    requirements: ["V14.1.1"]
+    sufficiency: partial
+
+  # ---- Lambda ----
+  - countermeasure: lambda-least-privilege
+    requirements: ["V1.4.1"]
+    sufficiency: full
+
+  - countermeasure: lambda-vpc
+    requirements: ["V1.14.1"]
+    sufficiency: full
+
+  - countermeasure: lambda-secrets-manager
+    requirements: ["V1.6.2", "V2.10.4", "V6.4.1"]
+    sufficiency: full
+
+  - countermeasure: lambda-code-signing
+    requirements: ["V14.1.1"]
+    sufficiency: partial
+
+  # ---- API Gateway ----
+  - countermeasure: apigw-cognito-auth
+    requirements: ["V1.4.1"]
+    sufficiency: full
+
+  - countermeasure: apigw-waf
+    requirements: ["V1.4.1"]
+    sufficiency: partial
+
+  - countermeasure: apigw-cloudwatch-logging
+    requirements: ["V7.1.3"]
+    sufficiency: partial
+
+  # ---- DynamoDB ----
+  - countermeasure: dynamodb-encryption
+    requirements: ["V6.1.1"]
+    sufficiency: full
+
+  - countermeasure: dynamodb-vpc-endpoint
+    requirements: ["V1.14.1"]
+    sufficiency: full
+
+  # ---- SQS ----
+  - countermeasure: sqs-encryption
+    requirements: ["V6.1.1"]
+    sufficiency: full
+
+  # ---- Data Flow ----
+  - countermeasure: tls-encryption
+    requirements: ["V1.9.1", "V9.2.2"]
+    sufficiency: full
+
+  - countermeasure: request-signing
+    requirements: ["V9.2.2"]
+    sufficiency: partial
+
+  - countermeasure: vpc-private-link
+    requirements: ["V1.9.1", "V9.2.2"]
+    sufficiency: full
+
+  - countermeasure: api-gateway-private
+    requirements: ["V1.14.1"]
+    sufficiency: full
+
+  # ---- Bedrock / LLM ----
+  - countermeasure: bedrock-vpc-endpoint
+    requirements: ["V1.14.1"]
+    sufficiency: full
+
+  - countermeasure: bedrock-model-invocation-logging
+    requirements: ["V7.1.3"]
+    sufficiency: partial
+
+  # ---- RAG / OpenSearch ----
+  - countermeasure: opensearch-encryption
+    requirements: ["V6.1.1"]
+    sufficiency: full
+
+  # ---- WAF ----
+  - countermeasure: waf-managed-rules
+    requirements: ["V1.4.1"]
+    sufficiency: partial
+
+  # ---- CloudWatch ----
+  - countermeasure: cloudwatch-alarm
+    requirements: ["V7.1.3"]
+    sufficiency: partial
+
+  # ---- IAM ----
+  - countermeasure: iam-least-privilege
+    requirements: ["V1.4.1"]
+    sufficiency: full
+
+  - countermeasure: iam-access-key-rotation
+    requirements: ["V2.10.1", "V2.10.4"]
+    sufficiency: partial
+
+  - countermeasure: iam-access-analyzer
+    requirements: ["V7.2.2"]
+    sufficiency: partial
+
+  - countermeasure: iam-credential-report
+    requirements: ["V7.2.1"]
+    sufficiency: partial
+
+  - countermeasure: iam-permission-boundaries
+    requirements: ["V1.4.1"]
+    sufficiency: partial
+
+  # ---- KMS ----
+  - countermeasure: kms-restrictive-key-policy
+    requirements: ["V6.4.2"]
+    sufficiency: full
+
+  - countermeasure: kms-key-rotation
+    requirements: ["V1.6.3", "V6.2.4"]
+    sufficiency: full
+
+  - countermeasure: kms-deletion-protection
+    requirements: ["V1.6.1"]
+    sufficiency: partial
+
+  - countermeasure: kms-key-usage-logging
+    requirements: ["V7.1.3", "V7.2.2"]
+    sufficiency: partial
+
+  # ---- VPC ----
+  - countermeasure: vpc-restrictive-security-groups
+    requirements: ["V1.14.1"]
+    sufficiency: partial
+
+  - countermeasure: vpc-flow-logs
+    requirements: ["V7.1.3"]
+    sufficiency: partial
+
+  - countermeasure: vpc-private-subnets
+    requirements: ["V1.14.1"]
+    sufficiency: full
+
+  - countermeasure: vpc-network-segmentation
+    requirements: ["V1.14.1"]
+    sufficiency: full
+
+  - countermeasure: vpc-default-sg-lockdown
+    requirements: ["V1.14.1", "V14.1.1"]
+    sufficiency: partial
+
+  - countermeasure: vpc-nacls
+    requirements: ["V1.14.1"]
+    sufficiency: partial
+
+  - countermeasure: vpc-endpoints
+    requirements: ["V1.14.1", "V9.2.2"]
+    sufficiency: full
+
+  # ---- EC2 ----
+  - countermeasure: ec2-no-public-ip
+    requirements: ["V1.14.1"]
+    sufficiency: full
+
+  - countermeasure: ec2-ebs-encryption
+    requirements: ["V6.1.1"]
+    sufficiency: full
+
+  - countermeasure: ec2-least-privilege-profile
+    requirements: ["V1.4.1"]
+    sufficiency: full
+
+  - countermeasure: ec2-restrict-outbound
+    requirements: ["V1.14.1"]
+    sufficiency: partial
+
+  # ---- ELB ----
+  - countermeasure: elb-https-listeners
+    requirements: ["V9.2.2"]
+    sufficiency: full
+
+  - countermeasure: elb-waf-association
+    requirements: ["V1.4.1"]
+    sufficiency: partial
+
+  - countermeasure: elb-access-logging
+    requirements: ["V7.1.3"]
+    sufficiency: partial
+
+  - countermeasure: elb-desync-mitigation
+    requirements: ["V13.2.5"]
+    sufficiency: partial
+
+  - countermeasure: elb-deletion-protection
+    requirements: ["V14.1.1"]
+    sufficiency: partial
+
+  # ---- RDS ----
+  - countermeasure: rds-no-public-access
+    requirements: ["V1.14.1"]
+    sufficiency: full
+
+  - countermeasure: rds-encryption-at-rest
+    requirements: ["V6.1.1"]
+    sufficiency: full
+
+  - countermeasure: rds-encryption-in-transit
+    requirements: ["V9.2.2"]
+    sufficiency: full
+
+  - countermeasure: rds-iam-authentication
+    requirements: ["V2.10.4"]
+    sufficiency: full
+
+  - countermeasure: rds-audit-logging
+    requirements: ["V7.1.3"]
+    sufficiency: partial
+
+  # ---- CloudTrail ----
+  - countermeasure: cloudtrail-multi-region
+    requirements: ["V7.1.3"]
+    sufficiency: full
+
+  - countermeasure: cloudtrail-log-validation
+    requirements: ["V7.1.3"]
+    sufficiency: partial
+
+  - countermeasure: cloudtrail-encryption
+    requirements: ["V6.1.1"]
+    sufficiency: full
+
+  - countermeasure: cloudtrail-cloudwatch-integration
+    requirements: ["V7.1.3"]
+    sufficiency: full
+
+  # ==========================================================================
+  # Batch 2: Containers, Secrets, Edge, DNS
+  # ==========================================================================
+  # ---- ECS ----
+  - countermeasure: ecs-no-privileged-containers
+    requirements: ["V1.14.1"]
+    sufficiency: partial
+
+  - countermeasure: ecs-no-host-namespace
+    requirements: ["V1.14.1"]
+    sufficiency: partial
+
+  - countermeasure: ecs-secrets-from-secrets-manager
+    requirements: ["V1.6.2", "V2.10.4", "V6.4.1"]
+    sufficiency: full
+
+  - countermeasure: ecs-no-public-ip
+    requirements: ["V1.14.1"]
+    sufficiency: full
+
+  - countermeasure: ecs-logging-enabled
+    requirements: ["V7.1.3"]
+    sufficiency: partial
+
+  - countermeasure: ecs-readonly-root-filesystem
+    requirements: ["V14.1.1"]
+    sufficiency: partial
+
+  # ---- EKS ----
+  - countermeasure: eks-private-endpoint
+    requirements: ["V1.14.1"]
+    sufficiency: full
+
+  - countermeasure: eks-envelope-encryption
+    requirements: ["V6.1.1", "V6.4.2"]
+    sufficiency: full
+
+  - countermeasure: eks-audit-logging
+    requirements: ["V7.1.3"]
+    sufficiency: partial
+
+  - countermeasure: eks-rbac-least-privilege
+    requirements: ["V1.4.1"]
+    sufficiency: full
+
+  # ---- ECR ----
+  - countermeasure: ecr-immutable-tags
+    requirements: ["V14.1.1"]
+    sufficiency: partial
+
+  - countermeasure: ecr-lifecycle-policy
+    requirements: ["V14.1.1"]
+    sufficiency: partial
+
+  # ---- Secrets Manager ----
+  - countermeasure: secrets-manager-rotation
+    requirements: ["V2.10.1", "V2.10.4"]
+    sufficiency: full
+
+  - countermeasure: secrets-manager-cmk-encryption
+    requirements: ["V6.1.1", "V6.4.2"]
+    sufficiency: full
+
+  # ---- CloudFront ----
+  - countermeasure: cloudfront-https-only
+    requirements: ["V1.9.1", "V9.2.2"]
+    sufficiency: full
+
+  - countermeasure: cloudfront-custom-ssl
+    requirements: ["V1.9.1", "V9.2.2"]
+    sufficiency: partial
+
+  - countermeasure: cloudfront-access-logging
+    requirements: ["V7.1.3"]
+    sufficiency: partial
+
+  - countermeasure: cloudfront-modern-tls
+    requirements: ["V1.9.1"]
+    sufficiency: full
+
+  # ---- Route 53 ----
+  - countermeasure: route53-dnssec
+    requirements: ["V1.9.1"]
+    sufficiency: partial
+
+  - countermeasure: route53-query-logging
+    requirements: ["V7.1.3", "V7.2.2"]
+    sufficiency: partial
+
+  - countermeasure: route53-transfer-lock
+    requirements: ["V14.1.1"]
+    sufficiency: partial
+
+  # ==========================================================================
+  # Batch 3: DevOps, Detection, Data, AI Expansion
+  # ==========================================================================
+  # SNS
+  - countermeasure: sns-encryption
+    requirements: ["V6.1.1"]
+    sufficiency: partial
+
+  # EventBridge
+  - countermeasure: eventbridge-encryption
+    requirements: ["V6.1.1"]
+    sufficiency: partial
+
+  # Step Functions
+  - countermeasure: stepfunctions-least-privilege-role
+    requirements: ["V1.4.1"]
+    sufficiency: full
+
+  # AppSync
+  - countermeasure: appsync-authorization
+    requirements: ["V13.4.1"]
+    sufficiency: full
+
+  # ACM
+  - countermeasure: acm-dedicated-certificates
+    requirements: ["V9.2.1"]
+    sufficiency: partial
+
+  - countermeasure: acm-certificate-transparency
+    requirements: ["V9.2.1"]
+    sufficiency: partial
+
+  # EBS
+  - countermeasure: ebs-default-encryption
+    requirements: ["V6.1.1"]
+    sufficiency: partial
+
+  # CloudFormation
+  - countermeasure: cloudformation-template-validation
+    requirements: ["V1.14.1"]
+    sufficiency: partial
+
+  - countermeasure: cloudformation-no-secrets-in-outputs
+    requirements: ["V6.4.2"]
+    sufficiency: partial
+
+  # CodePipeline/CodeBuild
+  - countermeasure: codebuild-no-secrets-in-logs
+    requirements: ["V6.4.2"]
+    sufficiency: partial
+
+  - countermeasure: codepipeline-artifact-encryption
+    requirements: ["V6.1.1"]
+    sufficiency: partial
+
+  # SSM
+  - countermeasure: ssm-securestring-parameters
+    requirements: ["V6.4.1", "V6.1.1"]
+    sufficiency: partial
+
+  # GuardDuty
+  - countermeasure: guardduty-enable-all-regions
+    requirements: ["V7.1.3"]
+    sufficiency: partial
+
+  - countermeasure: guardduty-automated-response
+    requirements: ["V7.2.1"]
+    sufficiency: partial
+
+  # Config
+  - countermeasure: config-enable-all-regions
+    requirements: ["V7.1.3"]
+    sufficiency: partial
+
+  - countermeasure: config-conformance-packs
+    requirements: ["V1.1.6"]
+    sufficiency: partial
+
+  # ElastiCache
+  - countermeasure: elasticache-auth-token
+    requirements: ["V2.10.1"]
+    sufficiency: partial
+
+  - countermeasure: elasticache-private-subnet
+    requirements: ["V1.4.1"]
+    sufficiency: partial
+
+  # Redshift
+  - countermeasure: redshift-no-public-access
+    requirements: ["V1.4.1"]
+    sufficiency: partial
+
+  - countermeasure: redshift-spectrum-least-privilege
+    requirements: ["V1.4.4"]
+    sufficiency: partial
+
+  # SageMaker
+  - countermeasure: sagemaker-no-direct-internet
+    requirements: ["V1.4.1"]
+    sufficiency: partial
+
+  - countermeasure: sagemaker-vpc-isolation
+    requirements: ["V1.4.1"]
+    sufficiency: partial
+
+  - countermeasure: sagemaker-no-root-access
+    requirements: ["V1.4.4"]
+    sufficiency: partial
+
+  - countermeasure: sagemaker-endpoint-auth
+    requirements: ["V1.2.1"]
+    sufficiency: partial
+
+  # Bedrock Agents
+  - countermeasure: bedrock-agent-input-validation
+    requirements: ["V1.1.2"]
+    sufficiency: partial
+
+  - countermeasure: bedrock-agent-least-privilege
+    requirements: ["V1.4.4"]
+    sufficiency: partial
+
+  - countermeasure: bedrock-agent-role-restriction
+    requirements: ["V1.4.4"]
+    sufficiency: partial
+
+  # Bedrock Knowledge Bases
+  - countermeasure: bedrock-kb-scoped-sync
+    requirements: ["V1.4.4"]
+    sufficiency: partial
+
+  - countermeasure: bedrock-kb-access-control
+    requirements: ["V1.4.1"]
+    sufficiency: partial

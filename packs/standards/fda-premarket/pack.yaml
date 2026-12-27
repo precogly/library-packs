@@ -2,7 +2,6 @@ pack:
   schema_version: 1
   slug: fda-premarket
   name: FDA Pre-Market Cybersecurity
-  version: 1.0.0
   pack_type: compliance
   author: Precogly
   description: FDA guidance for pre-market cybersecurity of medical devices
@@ -13,6 +12,7 @@ pack:
   - united-states
 frameworks:
 - slug: fda-premarket-2023
+  kind: guidance
   name: FDA Pre-Market Cybersecurity
   version: '2023'
   issuer: U.S. Food and Drug Administration

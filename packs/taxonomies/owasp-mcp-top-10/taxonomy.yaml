@@ -1,6 +1,7 @@
 taxonomies:
   - slug: owasp-mcp-top-10-2025
     name: OWASP MCP Top 10 2025
+    version: "2025"
     description: "Top 10 risks for Model Context Protocol implementations, published by the OWASP MCP Top 10 Project"
     source_url: "https://owasp.org/www-project-mcp-top-10/"
     entries:

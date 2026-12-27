@@ -2,7 +2,6 @@ pack:
   schema_version: 1
   slug: cra
   name: Cyber Resilience Act
-  version: 2.0.0
   pack_type: compliance
   author: Precogly
   description: |
@@ -22,6 +21,7 @@ pack:
   - manufacturing
 frameworks:
 - slug: cra-2024
+  kind: regulation
   name: CRA
   version: '2024'
   issuer: European Union

@@ -1,6 +1,7 @@
 taxonomies:
   - slug: owasp-agentic-top-10-2026
     name: OWASP Top 10 for Agentic Applications 2026
+    version: "2026"
     description: "Top 10 risks for autonomous and agentic AI systems, published by the OWASP Agentic Security Initiative"
     source_url: "https://genai.owasp.org/agentic-security-initiative/"
     entries:

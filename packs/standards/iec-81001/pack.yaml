@@ -2,7 +2,6 @@ pack:
   schema_version: 1
   slug: iec-81001
   name: IEC 81001-5-1 Health Software Security
-  version: 1.0.0
   pack_type: compliance
   author: Precogly
   description: IEC 81001-5-1 safety, effectiveness and security for health software and health IT systems
@@ -13,6 +12,7 @@ pack:
   - health-software
 frameworks:
 - slug: iec-81001-2021
+  kind: certification
   name: IEC 81001-5-1
   version: '2021'
   issuer: International Electrotechnical Commission

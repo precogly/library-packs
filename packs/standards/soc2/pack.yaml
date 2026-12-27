@@ -2,7 +2,6 @@ pack:
   schema_version: 1
   slug: soc2
   name: SOC 2
-  version: 1.0.0
   pack_type: compliance
   author: Precogly
   description: Service Organization Control 2 compliance framework
@@ -12,6 +11,7 @@ pack:
   - security
 frameworks:
 - slug: soc2-2017
+  kind: certification
   name: SOC 2
   version: '2017'
   issuer: AICPA

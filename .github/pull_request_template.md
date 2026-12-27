@@ -12,5 +12,6 @@
 - [ ] Each new or changed threat and control cites a source
 - [ ] The source's licence or terms are stated, and allow this use
 - [ ] Mappings can be checked against the cited source
-- [ ] `version` in `pack.yaml` is raised
+- [ ] No `version` in `pack.yaml` (the release tool sets it)
+- [ ] Each requirement mapping is one the control fully meets
 - [ ] The checks pass locally (see CONTRIBUTING.md)

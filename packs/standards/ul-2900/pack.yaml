@@ -2,7 +2,6 @@ pack:
   schema_version: 1
   slug: ul-2900
   name: UL 2900 Software Cybersecurity
-  version: 1.0.0
   pack_type: compliance
   author: Precogly
   description: UL 2900 standard for software cybersecurity of network-connectable products
@@ -13,6 +12,7 @@ pack:
   - software-security
 frameworks:
 - slug: ul-2900-2017
+  kind: certification
   name: UL 2900
   version: '2017'
   issuer: Underwriters Laboratories

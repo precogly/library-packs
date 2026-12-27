@@ -24,7 +24,7 @@ countermeasures:
     description: |
       Deploy output-side guardrails that detect and filter harmful, biased,
       or policy-violating content in LLM responses before they reach end users.
-    control_functions: [detective, preventive]
+    control_functions: [preventive, detective]
     cost: medium
 
   - id: llm-system-prompt-protection
@@ -120,7 +120,7 @@ countermeasures:
       Verify embedding model checksums and signatures before deployment.
       Monitor embedding distributions for drift that could indicate model
       substitution or tampering.
-    control_functions: [detective, preventive]
+    control_functions: [preventive, detective]
     cost: low
 
   - id: embed-transport-encryption
@@ -281,7 +281,7 @@ countermeasures:
       Maintain a centralized inventory of all approved MCP servers. Implement
       deployment controls that prevent unauthorized MCP server registration
       and flag shadow deployments.
-    control_functions: [detective, preventive]
+    control_functions: [preventive, detective]
     cost: low
 
   - id: mcp-auth-enforcement

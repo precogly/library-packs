@@ -2,7 +2,6 @@ pack:
   schema_version: 1
   slug: owasp-top-10
   name: OWASP Top 10 2021
-  version: 1.0.0
   pack_type: compliance
   author: Precogly
   description: Open Web Application Security Project Top 10 2021
@@ -12,6 +11,7 @@ pack:
   - web
 frameworks:
 - slug: owasp-2021
+  kind: awareness
   name: OWASP
   version: '2021'
   issuer: OWASP Foundation

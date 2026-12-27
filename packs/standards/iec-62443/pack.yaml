@@ -2,7 +2,6 @@ pack:
   schema_version: 1
   slug: iec-62443
   name: IEC 62443
-  version: 1.0.0
   pack_type: compliance
   author: Precogly
   description: IEC 62443 Industrial Automation and Control Systems Security standard, split by Security Level. SL-1 contains
@@ -20,6 +19,7 @@ pack:
   - chemicals
 frameworks:
 - slug: iec-62443-sl1
+  kind: certification
   name: IEC 62443 SL-1
   version: 3-3:2013
   issuer: IEC
@@ -90,6 +90,7 @@ frameworks:
     description: 'Least functionality: the control system shall restrict the use of unnecessary functions, ports, protocols,
       and services'
 - slug: iec-62443-sl2
+  kind: certification
   name: IEC 62443 SL-2
   version: 3-3:2013
   issuer: IEC

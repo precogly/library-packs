@@ -2,7 +2,6 @@ pack:
   schema_version: 1
   slug: nist-csf
   name: NIST CSF 2.0
-  version: 1.0.0
   pack_type: compliance
   author: Precogly
   description: NIST Cybersecurity Framework 2.0
@@ -12,6 +11,7 @@ pack:
   - government
 frameworks:
 - slug: nist-csf-2
+  kind: guidance
   name: NIST CSF
   version: '2.0'
   issuer: NIST

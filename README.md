@@ -24,17 +24,25 @@ The folder name is the pack's slug, and every pack sits exactly two levels under
 
 ## How packs reach the app
 
-1. A pull request here changes a pack and raises its `version`.
+This is the `v0.6.0` branch: the catalog for Precogly v0.6.0.
+
+1. A pull request against `v0.6.0` changes a pack. It sets no version.
 2. CI checks the files and validates every pack with the app's own validator.
 3. When the pull request is merged, the release workflow publishes a new
-   release named by date, for example `v2026.11.27.1`, with `catalog.json` and
-   one archive per pack. Nobody pushes a tag by hand.
-4. The app reads `catalog.json` from the latest release and lists every pack on
-   its Libraries page. A new or changed pack shows up there within about ten
+   release named by date, for example `v2026.12.27.1`, with `catalog.json` and
+   one archive per pack. Nobody pushes a tag by hand. It then puts the same
+   `catalog.json` on the fixed release `catalog-v0.6`.
+4. The app reads `catalog.json` from `catalog-v0.6` and lists every pack on its
+   Libraries page. A new or changed pack shows up there within about ten
    minutes of the merge. A pack is downloaded only when someone previews or
    imports it. Importing a pack imports its dependencies first.
 
-Because a merge reaches every install, the review of the pull request is the
+A pack's version is the release in which it last changed, so the app offers an
+update only for packs that changed.
+
+These releases are never marked latest: Precogly v0.5 reads the latest release.
+
+Because a merge reaches every v0.6 install, the review of the pull request is the
 only gate. An operator who wants a fixed set of packs can point the app at one
 release, or at their own copy, with the `PACK_CATALOG_URL` setting.
 The format is in [docs/catalog-format.md](docs/catalog-format.md).
@@ -55,7 +63,7 @@ places (STRIDE), the app uses its bundled copy.
 1. Build a catalog from your clone:
 
    ```
-   uv run tools/build_release.py --tag v0.0.0-local --packs-dir packs --output-dir dist
+   uv run tools/build_release.py --tag v0000.00.00.0 --packs-dir packs --output-dir dist
    ```
 
 2. Serve it: `python3 -m http.server 8080 --directory dist`

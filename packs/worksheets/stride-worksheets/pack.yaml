@@ -2,7 +2,6 @@ pack:
   schema_version: 1
   slug: stride-worksheets
   name: STRIDE Worksheets
-  version: 1.0.0
   pack_type: template
   description: |
     Workshop worksheets as canvas tables, for facilitating a threat modeling

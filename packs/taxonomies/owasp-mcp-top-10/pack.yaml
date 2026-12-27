@@ -3,7 +3,6 @@ pack:
   slug: owasp-mcp-top-10
   name: OWASP MCP Top 10
   description: OWASP Top 10 risks for Model Context Protocol implementations (2025 edition)
-  version: 1.0.0
   pack_type: taxonomy
   author: Precogly
   tags:

@@ -1,0 +1,29 @@
+framework: asvs-4-l3
+
+mappings:
+  # ---- S3 ----
+  - countermeasure: s3-versioning
+    requirements: ["V8.1.5"]
+    sufficiency: partial
+
+  # ---- DynamoDB ----
+  - countermeasure: dynamodb-pitr
+    requirements: ["V8.1.5"]
+    sufficiency: full
+
+  # ---- RDS ----
+  - countermeasure: rds-automated-backups
+    requirements: ["V8.1.5"]
+    sufficiency: full
+
+  - countermeasure: rds-deletion-protection
+    requirements: ["V8.1.5"]
+    sufficiency: partial
+
+  # ==========================================================================
+  # Batch 2: Containers, Secrets, Edge, DNS
+  # ==========================================================================
+  # ---- Secrets Manager ----
+  - countermeasure: secrets-manager-deletion-protection
+    requirements: ["V8.1.5"]
+    sufficiency: partial

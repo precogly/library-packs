@@ -18,13 +18,14 @@ def write_pack(
     category: str,
     slug: str,
     *,
-    version: str = "1.0.0",
+    version: str | None = None,
     pack_slug: str | None = None,
     extra_pack_lines: str = "",
 ) -> Path:
     """Write a minimal pack at packs_dir/<category>/<slug> and return its folder."""
     pack_dir = packs_dir / category / slug
     pack_dir.mkdir(parents=True, exist_ok=True)
+    version_line = f"  version: {version}\n" if version else ""
     (pack_dir / "pack.yaml").write_text(
         dedent(
             f"""\
@@ -32,10 +33,10 @@ def write_pack(
               schema_version: 1
               slug: {pack_slug or slug}
               name: {slug.title()}
-              version: {version}
               pack_type: full
             """
         )
+        + version_line
         + extra_pack_lines,
         encoding="utf-8",
     )

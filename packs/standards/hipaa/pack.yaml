@@ -2,7 +2,6 @@ pack:
   schema_version: 1
   slug: hipaa
   name: HIPAA
-  version: 1.0.0
   pack_type: compliance
   author: Precogly
   description: Health Insurance Portability and Accountability Act
@@ -12,6 +11,7 @@ pack:
   - privacy
 frameworks:
 - slug: hipaa-1996
+  kind: regulation
   name: HIPAA
   version: '1996'
   issuer: US HHS

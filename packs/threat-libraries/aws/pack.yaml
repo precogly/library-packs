@@ -2,7 +2,6 @@ pack:
   schema_version: 1
   slug: aws
   name: AWS
-  version: 4.0.0
   pack_type: full
   description: |
     Comprehensive AWS threat library covering core infrastructure, compute, networking,

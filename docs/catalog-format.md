@@ -1,47 +1,68 @@
 # Catalog format
 
-Each release of this repo publishes a `catalog.json` and one archive per pack.
+This describes the releases for Precogly v0.6.0, made from the `v0.6.0` branch.
+Each one publishes a `catalog.json` and one archive per pack.
 The Precogly app reads `catalog.json` to list the packs on its Libraries page.
 It downloads an archive only when someone previews, validates or imports that pack.
 
 `tools/build_release.py` writes both. The release workflow runs it on every
-merge to `main` that changes a pack, and publishes the result as a new release
-named by date: `v2026.11.27.1`, then `v2026.11.27.2` for a second one that day.
-The app reads the latest one from
-`https://github.com/precogly/library-packs/releases/latest/download/catalog.json`.
+push to `v0.6.0` that changes `packs/` or `tools/`, and:
+
+1. publishes a new release named by date, `v2026.12.27.1`, then
+   `v2026.12.27.2` for a second one that day, holding `catalog.json` and every
+   archive;
+2. then puts the same `catalog.json` on the fixed release `catalog-v0.6`.
+
+The app reads
+`https://github.com/precogly/library-packs/releases/download/catalog-v0.6/catalog.json`.
+
+None of these releases is marked latest. Precogly v0.5 reads the catalog of the
+latest release, which must stay a v0.5 one.
 
 ## Files in a release
 
 | File | What it is |
 | --- | --- |
 | `catalog.json` | The list of packs, described below. |
-| `<category>__<slug>-<version>.tar.gz` | One pack. Example: `threat-libraries__aws-4.0.0.tar.gz`. |
+| `<category>__<slug>-<version>.tar.gz` | One pack. Example: `threat-libraries__aws-2026.12.27.1.tar.gz`. |
 
-The app fetches each archive from the release the catalog came from, so a new
-release published between reading the list and downloading a pack cannot mix
-two releases:
+The fixed release `catalog-v0.6` holds only `catalog.json`. The app takes each
+archive from the dated release the catalog names, so a release published between
+reading the list and downloading a pack cannot mix two releases:
 
-- For a catalog read from `.../releases/latest/download/catalog.json`, the
+- For a catalog read from `.../releases/download/catalog-v0.6/catalog.json`, the
   archive comes from `.../releases/download/<release>/<archive>`, with
   `release` taken from the catalog.
-- For any other address, the archive comes from the same folder as
+- For a copy hosted elsewhere, the archive comes from the same folder as
   `catalog.json`: the app replaces the file name in the address with the
-  `archive` value. So a copy of a release works anywhere, as long as all its
-  files sit in one folder.
+  `archive` value.
+
+## Pack versions
+
+A pack's version is the release in which it last changed: the tag without `v`,
+such as `2026.12.27.1`. Pack files in this repo have no `version`.
+
+`contentDigest` is a SHA-256 over the pack's archived files (sorted relative
+paths and their bytes), ignoring `pack.version`. The release tool reads the
+previous catalog (`--previous-catalog`). A pack with the same slug and digest
+keeps its version; any other pack gets this release's. The chosen version is
+written into the archive's `pack.yaml`, so the archive name, the catalog entry
+and `pack.yaml` agree.
 
 ## `catalog.json`
 
 ```json
 {
   "catalogVersion": 1,
-  "release": "v2026.11.0",
+  "release": "v2026.12.28.1",
   "packs": [
     {
       "slug": "azure",
       "path": "threat-libraries/azure",
       "name": "Azure Technologies",
       "description": "Microsoft Azure cloud components for threat modeling diagrams",
-      "version": "2.0.0",
+      "version": "2026.12.27.1",
+      "contentDigest": "64 lowercase hex characters",
       "packType": "technology",
       "schemaVersion": 1,
       "author": "Precogly",
@@ -51,7 +72,7 @@ two releases:
       "countermeasureCount": 0,
       "taxonomyCount": 0,
       "dependsOn": [],
-      "archive": "threat-libraries__azure-2.0.0.tar.gz",
+      "archive": "threat-libraries__azure-2026.12.27.1.tar.gz",
       "archiveSize": 23456,
       "sha256": "64 lowercase hex characters"
     }
@@ -75,7 +96,8 @@ two releases:
 | `path` | `<category>/<slug>`, the folder under `packs/` | |
 | `name` | `pack.name` | the slug |
 | `description` | `pack.description` | empty |
-| `version` | `pack.version` | `0.0.0` |
+| `version` | set by the release tool, see [Pack versions](#pack-versions) | |
+| `contentDigest` | see [Pack versions](#pack-versions) | |
 | `packType` | `pack.pack_type` | `technology` |
 | `schemaVersion` | `pack.schema_version` | `1` |
 | `author` | `pack.author` | empty |
@@ -122,7 +144,7 @@ the same 20 MB limit, so a pack that passes here is never refused there.
 
 For offline sites, or to try a pack before it is released:
 
-1. Build a release: `uv run tools/build_release.py --tag v2026.11.0-local --packs-dir packs --output-dir dist`,
+1. Build a release: `uv run tools/build_release.py --tag v2026.12.27.1 --packs-dir packs --output-dir dist`,
    or download `catalog.json` and every archive from a published release.
 2. Serve the folder over HTTP, for example `python3 -m http.server 8080 --directory dist`.
 3. Set `PACK_CATALOG_URL` in the app to the address of `catalog.json`.

@@ -2,7 +2,6 @@ pack:
   schema_version: 1
   slug: eu-mdr-cyber
   name: EU MDR Cybersecurity Requirements
-  version: 1.0.0
   pack_type: compliance
   author: Precogly
   description: Cybersecurity requirements from the EU Medical Device Regulation (Annex I)
@@ -13,6 +12,7 @@ pack:
   - mdr
 frameworks:
 - slug: eu-mdr-2017
+  kind: regulation
   name: EU MDR Cybersecurity
   version: 2017/745
   issuer: European Parliament

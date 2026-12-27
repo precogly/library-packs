@@ -8,7 +8,6 @@ pack:
     applicable to cloud workloads (container-native techniques, infrastructure
     acquisition, and the Valid Accounts family). Deprecated and revoked techniques
     excluded. See taxonomy.yaml for the full selection rule.
-  version: 1.0.0
   pack_type: taxonomy
   author: Precogly
   tags:

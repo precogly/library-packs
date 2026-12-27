@@ -1,6 +1,7 @@
 taxonomies:
   - slug: mitre-attack
     name: ATT&CK Enterprise Techniques
+    version: "ATT&CK v19.1"
     description: "MITRE ATT&CK Enterprise v19.1 (released 2026-05-12, current as of extraction -- verified against GitHub tagged releases with zero drift from the master branch). Selection rule, two tiers: (1) the full Cloud matrix -- all active techniques tagged IaaS, SaaS, Identity Provider, or Office Suite, per MITRE's own Cloud matrix definition -- 152 techniques, no curation; (2) a curated Enterprise tier of 19 additional techniques relevant to cloud workloads but not cloud-platform-tagged (container-native techniques, infrastructure acquisition, and the Valid Accounts family), selected by keyword score plus manual review for near-miss gaps. Deprecated and revoked STIX objects were excluded (161 of 858 total)."
     source_url: "https://attack.mitre.org/"
     entries:

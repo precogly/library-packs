@@ -8,7 +8,6 @@ pack:
     small set of manually added canonical patterns that matched the same criteria
     but scored just under the automated threshold. See taxonomy.yaml for the full
     selection rule.
-  version: 1.0.0
   pack_type: taxonomy
   author: Precogly
   tags:

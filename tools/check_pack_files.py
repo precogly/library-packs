@@ -8,13 +8,18 @@ This is a safety and layout check, not the pack validator. The validator runs in
 the app (see .github/workflows/validate.yml). This check refuses files the app
 must never receive: unexpected file types, symlinks, SVG that can run script,
 files too large for the app's download limit, and packs in the wrong place.
+It also refuses `pack.version` (the release tool sets it) and a framework `kind`
+outside the known values.
 
 In a git checkout it checks the files git tracks, so an untracked .DS_Store on a
 contributor's machine does not fail it. Outside a git checkout it walks the
 folder and skips .DS_Store.
 
 Usage:
-    uv run tools/check_pack_files.py [--packs-dir packs]
+    uv run tools/check_pack_files.py [--packs-dir packs] [--uploaded]
+
+--uploaded is for a pack an organization uploads to its own install rather than
+contributes here: its author sets pack.version, and it must be a date.
 
 Exit status 0 when every check passes, 1 with a list of problems otherwise.
 """
@@ -39,6 +44,15 @@ MAX_FILE_BYTES = 2 * 1024 * 1024
 MAX_PACK_BYTES = 20 * 1024 * 1024
 RESERVED_SLUG_PREFIX = "demo-"
 IGNORED_FILE_NAMES = {".DS_Store"}
+FRAMEWORK_KINDS = (
+    "regulation",
+    "certification",
+    "guidance",
+    "verification",
+    "awareness",
+    "unspecified",
+)
+_UPLOADED_VERSION_RE = re.compile(r"\d{4}\.\d{2}\.\d{2}\.\d+")
 
 _TAG_RE = re.compile(r"<[^>]*>", re.DOTALL)
 _EVENT_ATTRIBUTE_RE = re.compile(r"\son[a-z]+\s*=", re.IGNORECASE)
@@ -134,7 +148,30 @@ def _check_svg(svg_text: str) -> list[str]:
     return problems
 
 
-def check_packs(packs_dir: Path) -> CheckReport:
+def _check_pack_version(pack_meta: dict, uploaded: bool) -> str | None:
+    if not uploaded:
+        if "version" in pack_meta:
+            return "remove pack.version; the release tool sets it"
+        return None
+    if not _UPLOADED_VERSION_RE.fullmatch(str(pack_meta.get("version", ""))):
+        return "an uploaded pack needs pack.version as a date, such as 2026.12.27.1"
+    return None
+
+
+def _check_framework_kinds(pack_document: dict) -> list[str]:
+    problems = []
+    for framework in pack_document.get("frameworks") or []:
+        if not isinstance(framework, dict) or "kind" not in framework:
+            continue
+        if framework["kind"] not in FRAMEWORK_KINDS:
+            problems.append(
+                f"framework {framework.get('slug')!r} has kind {framework['kind']!r}; "
+                f"allowed: {', '.join(FRAMEWORK_KINDS)}"
+            )
+    return problems
+
+
+def check_packs(packs_dir: Path, *, uploaded: bool = False) -> CheckReport:
     report = CheckReport()
     packs_dir = packs_dir.resolve()
     if not packs_dir.is_dir():
@@ -223,6 +260,11 @@ def check_packs(packs_dir: Path) -> CheckReport:
         if not isinstance(pack_slug, str) or not pack_slug:
             report.add(f"{relative_pack_path}/pack.yaml", "pack.slug is missing")
             continue
+        version_problem = _check_pack_version(pack_meta, uploaded)
+        if version_problem:
+            report.add(f"{relative_pack_path}/pack.yaml", version_problem)
+        for kind_problem in _check_framework_kinds(pack_document):
+            report.add(f"{relative_pack_path}/pack.yaml", kind_problem)
         if pack_slug != pack_dir.name:
             report.add(
                 f"{relative_pack_path}/pack.yaml",
@@ -253,8 +295,13 @@ def main(argument_list: list[str] | None = None) -> int:
         default=Path(__file__).resolve().parent.parent / "packs",
         help="folder holding <category>/<slug>/pack.yaml (default: packs/)",
     )
+    parser.add_argument(
+        "--uploaded",
+        action="store_true",
+        help="check a pack to be uploaded to an install: pack.version is required",
+    )
     arguments = parser.parse_args(argument_list)
-    report = check_packs(arguments.packs_dir)
+    report = check_packs(arguments.packs_dir, uploaded=arguments.uploaded)
     if report.problems:
         print(f"{len(report.problems)} problem(s) found:")
         for problem in report.problems:

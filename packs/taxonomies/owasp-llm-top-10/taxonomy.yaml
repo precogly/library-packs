@@ -1,6 +1,7 @@
 taxonomies:
   - slug: owasp-llm-top-10-2025
     name: OWASP Top 10 for LLM Applications 2025
+    version: "2025"
     description: "Top 10 risks for Large Language Model applications, published by the OWASP GenAI Security Project"
     source_url: "https://genai.owasp.org/llm-top-10/"
     entries:

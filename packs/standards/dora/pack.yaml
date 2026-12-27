@@ -2,7 +2,6 @@ pack:
   schema_version: 1
   slug: dora
   name: DORA
-  version: 1.0.0
   pack_type: compliance
   author: Precogly
   description: Digital Operational Resilience Act
@@ -12,6 +11,7 @@ pack:
   - european-union
 frameworks:
 - slug: dora-2022
+  kind: regulation
   name: DORA
   version: '2022'
   issuer: European Union
