@@ -92,10 +92,14 @@ jobs:
             mkdir -p "$RUNNER_TEMP/built/packs/$folder"
             tar -xzf "$archive" -C "$RUNNER_TEMP/built/packs/$folder"
           done
-      - name: Start the database
+      # Built here, because a build inside `run` prints its log among the output
+      # that the next step counts.
+      - name: Build the app and start the database
         if: steps.scope.outputs.run == 'true'
         working-directory: app
-        run: docker compose -f docker-compose.dev.yml up -d db
+        run: |
+          docker compose -f docker-compose.dev.yml build backend
+          docker compose -f docker-compose.dev.yml up -d db
       # The development compose file: the normal image has no test tools.
       # LIBRARIES_PATH is the folder above packs/ because the app appends packs/.
       # The mount is read-only: validation and import never write to the packs.
@@ -111,8 +115,11 @@ jobs:
           }
           # The test checks whatever packs it finds, so make sure it finds these.
           built=$(ls "$RUNNER_TEMP"/dist/*.tar.gz | wc -l)
-          seen=$(in_app find /packs-under-test/packs -name pack.yaml | wc -l)
-          test "$seen" -eq "$built"
+          seen=$(in_app find /packs-under-test/packs -name pack.yaml | grep -c '/pack\.yaml$' || true)
+          if [ "$seen" -ne "$built" ]; then
+            echo "::error::The app sees $seen packs, but $built were built."
+            exit 1
+          fi
           in_app python -m pytest apps/packs/test_shipped_packs_validate.py
       - if: failure() && steps.scope.outputs.run == 'true'
         working-directory: app
