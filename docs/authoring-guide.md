@@ -1,37 +1,38 @@
 # Library Packs: Author Guide
 
-Library packs are modular bundles of threat-modeling content (components, threats, countermeasures, DFD templates, and compliance frameworks) that organizations install into Precogly. This guide covers everything you need to create a pack.
+Library packs are modular bundles of threat-modeling content (components, threats, countermeasures, DFD templates, requirement sets and taxonomies) that organizations import into Precogly. This guide covers everything you need to create a pack.
+
+On screen, Precogly calls a `framework` a "requirement set". The files and the API keep the word `framework`.
 
 ---
 
 ## Pack Types
 
-| `pack_type` | What it contains | Example |
-|---|---|---|
-| `technology` | Components only | `aws`, `azure`, `gcp` |
-| `full` | Components + threats + countermeasures + joins + templates | `aws` |
-| `compliance` | Framework definitions with requirements | `nist-csf`, `pci-dss` |
-| `taxonomy` | Classification entries (STRIDE, CWE, CAPEC, etc.) | `stride-taxonomy`, `cwe` |
-| `template` | DFD templates or worksheets only | `stride-worksheets` |
+| `pack_type` | Folder | What it contains | Example |
+|---|---|---|---|
+| `components` | `component-libraries/` | Any mix of components, threats, countermeasures, joins and DFD templates | `aws`, `azure` |
+| `requirements` | `requirements/` | One or more frameworks with their requirements | `nist-csf`, `owasp-asvs` |
+| `taxonomy` | `taxonomies/` | Classification entries (STRIDE, CWE, CAPEC and so on) | `stride-taxonomy`, `cwe` |
+
+A components pack never holds a framework or a taxonomy. It links to the packs that do, with [`links_to`](#dependencies-and-links).
 
 ---
 
 ## Directory Structure
 
-Every pack is a directory under one of the category folders in `packs/`:
+Every pack is a directory in the folder for its type:
 
 ```
 packs/
-├── taxonomies/          # Classification systems (STRIDE, CWE, CAPEC, ATT&CK)
-├── standards/           # Compliance frameworks (NIST CSF, OWASP, SOC 2, etc.)
-├── threat-libraries/    # Technology-specific threats (AWS, Azure, GCP, etc.)
-└── worksheets/          # Method worksheets for facilitated sessions (STRIDE)
+├── component-libraries/ # Components, threats and controls (AWS, Azure, OT/ICS)
+├── requirements/        # Requirement sets (NIST CSF, OWASP ASVS, SOC 2)
+└── taxonomies/          # Classification systems (STRIDE, CWE, CAPEC, ATT&CK)
 ```
 
 Only `pack.yaml` is required; all other files are optional depending on pack type.
 
 ```
-threat-libraries/aws/
+component-libraries/aws/
 ├── pack.yaml                              # Pack metadata (required)
 ├── components.yaml                        # Component definitions
 ├── threats.yaml                           # Threat definitions
@@ -43,10 +44,9 @@ threat-libraries/aws/
 │   ├── threats-cwe.yaml                  # Threat → CWE taxonomy mappings
 │   ├── threats-capec.yaml                # Threat → CAPEC taxonomy mappings
 │   ├── threats-mitre-attack.yaml         # Threat → ATT&CK taxonomy mappings
-│   ├── countermeasures-nist-csf.yaml      # Compliance mapping to NIST CSF
-│   ├── countermeasures-owasp.yaml         # Compliance mapping to OWASP
-│   ├── countermeasures-soc2.yaml          # Compliance mapping to SOC 2
-│   └── requirements-fda-premarket.yaml    # Cross-framework requirement mapping
+│   ├── countermeasures-nist-csf.yaml      # Which NIST CSF requirements a control meets
+│   ├── countermeasures-owasp.yaml         # The same for OWASP
+│   └── countermeasures-soc2.yaml          # The same for SOC 2
 └── dfd-templates/
     └── s3-lambda.yaml                     # DFD template
 ```
@@ -62,22 +62,17 @@ pack:
   schema_version: 1
   slug: aws
   name: AWS
-  pack_type: full
+  pack_type: components
   description: |
     AWS pack covering core infrastructure and AI/ML services
     with associated threats and countermeasures.
   author: Precogly
   depends_on:
+    - component-libraries/ai
+  links_to:
     - taxonomies/stride-taxonomy
-    - taxonomies/capec
     - taxonomies/cwe
-    - taxonomies/mitre-attack
-  tags:
-    - aws
-    - cloud
-    - serverless
-    - technology
-    - saas
+    - requirements/nist-csf
 ```
 
 ### Field Reference
@@ -88,27 +83,39 @@ pack:
 | `slug` | yes | Unique identifier. Lowercase alphanumeric + hyphens. |
 | `name` | yes | Display name. |
 | `version` | no | Leave it out: the release tool sets it. Only [uploaded packs](#uploaded-packs) set it. |
-| `pack_type` | yes | `technology`, `threat`, `countermeasure`, `compliance`, `template`, `full`, or `taxonomy` |
-| `description` | yes | Multi-line description. |
+| `pack_type` | yes | `components`, `requirements` or `taxonomy`. |
+| `description` | yes | Multi-line description. Search on the Libraries page looks in the name and description, so use the words people would search for, such as an industry or a region. |
 | `author` | no | Author name. |
-| `tags` | no | Searchable tags. |
-| `depends_on` | no | List of pack dependencies (see below). |
+| `depends_on` | no | Packs this one needs (see below). |
+| `links_to` | no | Taxonomy and requirement packs its join files point at (see below). |
+
+Any other field is an error. So is an unknown field in a component, threat or countermeasure.
 
 ### Pack versions
 
 Pack files in this repo have no `version`, and `tools/check_pack_files.py` refuses one. A pack's version is the release in which it last changed, such as `2026.12.27.1` (the release tag without `v`). The release tool compares each pack's content with the previous release and writes the version into the archive's `pack.yaml`. See [catalog format](catalog-format.md#pack-versions).
 
-### Dependencies
-
-Dependencies use path-format strings relative to the `packs/` root:
+### Dependencies and links
 
 ```yaml
 depends_on:
+  - component-libraries/ai
+links_to:
   - taxonomies/stride-taxonomy
   - taxonomies/cwe
+  - requirements/nist-csf
 ```
 
-`depends_on` names packs, never versions. Only the slug counts: the app takes the last path segment (`taxonomies/stride-taxonomy` resolves to slug `stride-taxonomy`) and ignores the folder part. Plain slugs (without `/`) also work. This matters because the app bundles a few demo packs in different folders (`demo-taxonomies/stride-taxonomy`), and a dependency must find them too.
+| Key | Names | When someone imports the pack |
+|---|---|---|
+| `depends_on` | Components packs this one can't work without, because it uses their components, threats or countermeasures | Always imported first |
+| `links_to` | Every taxonomy and requirement pack the files in `joins/` point at | Offered as a choice. Only STRIDE is ticked at the start |
+
+Links to a pack that is not imported wait, and switch on by themselves when it is.
+
+`links_to` must match the join files: `tools/check_pack_files.py` refuses a missing one and an unused one. A join file names a taxonomy or framework by its own slug, which can differ from its pack's slug. `taxonomy: stride` is in the pack `stride-taxonomy`, and `framework: nist-csf-2` in `nist-csf`.
+
+Both lists name packs, never versions. Only the slug counts: the app takes the last path segment (`taxonomies/stride-taxonomy` resolves to slug `stride-taxonomy`) and ignores the folder in front. Plain slugs also work.
 
 ### Pack format versioning
 
@@ -124,7 +131,7 @@ When we change the pack structure in the future (rename folders, add required fi
 
 ## components.yaml
 
-Defines the technology components in your pack.
+Defines the components in your pack.
 
 ```yaml
 components:
@@ -164,6 +171,8 @@ components:
 | `kind` | no | The CycloneDX asset type the component exports as, for example `device`, `service`, `api`, `gateway`, `data-store`. Defaults from the category: `process` gives `process`, `datastore` gives `data-store`, the two actor categories give `actor`. Any value outside the asset type list is a validation error. |
 | `type` | yes | Free-text component type (e.g. "Object Storage", "NoSQL Database"). |
 | `provider` | no | Provider name (e.g. `aws`, `azure`, `gcp`). |
+| `icon` | no | Path of an SVG inside the pack, such as `icons/s3.svg`. |
+| `parent` | no | `id` of another component in this pack that this one is a kind of. |
 | `description` | no | Multi-line description. |
 
 ---
@@ -208,7 +217,6 @@ countermeasures:
       Enable S3 Block Public Access settings at account and bucket level.
       Prevents accidental public exposure.
     control_functions: [preventive]
-    cost: low
 
   - id: apigw-waf
     name: API Gateway WAF Integration
@@ -216,8 +224,6 @@ countermeasures:
       Enable AWS WAF to protect against common web exploits.
       Block SQL injection, XSS, and known bad actors.
     control_functions: [preventive]
-    cost: medium
-    default_status: platform
 ```
 
 ### Field Reference
@@ -228,9 +234,6 @@ countermeasures:
 | `name` | yes | Display name. |
 | `description` | yes | What the control does and how it helps. |
 | `control_functions` | no | A list with one value: `preventive` (default), `detective`, `corrective`, `deterrent`, `recovery` or `compensating`. Only the first value is used. |
-| `control_nature` | no | `technical`, `administrative` or `physical`. |
-| `cost` | no | How much the countermeasure costs to put in place: `low`, `medium` (default) or `high`. |
-| `default_status` | no | `gap` (default) or `platform`. Platform countermeasures are treated as infrastructure-level controls managed by the security team. See [Platform Controls](../docs/concepts/platform-controls.md). |
 
 ---
 
@@ -247,9 +250,7 @@ mappings:
   - component: s3
     threats:
       - threat: s3-public-exposure
-        applies_to: component
       - threat: s3-data-tampering
-        applies_to: component
       - threat: dataflow-eavesdropping
         applies_to: flow
         flow_types: [data, message]
@@ -268,7 +269,7 @@ mappings:
 
 | Value | Meaning |
 |---|---|
-| `component` | Threat applies to the component itself |
+| `component` | Threat applies to the component itself. The default, so leave it out |
 | `flow` | Threat applies to flows involving the component |
 | `both` | Threat applies to both |
 
@@ -276,7 +277,7 @@ Two optional keys on each threat entry:
 
 | Key | Default | Meaning |
 |---|---|---|
-| `flow_types` | data-like flows only (`data`, `message`, `event`) | The flow types a `flow` or `both` link reaches: a list of flow types (see `flowType` under templates) or `any`. A link that says nothing never lands on a `signal`, `energy`, `physical`, `control`, `process` or `financial` flow. Not allowed on `applies_to: component`. |
+| `flow_types` | data-like flows only (`data`, `message`, `event`) | The flow types a `flow` or `both` link reaches: a list of flow types (see `flowType` under templates) or `any`. A link that says nothing never lands on a `signal`, `energy`, `physical`, `control`, `process` or `financial` flow. Only with `applies_to: flow` or `both`. |
 | `severity` | `medium` | The level a generated threat starts with: `info`, `low`, `medium`, `high` or `critical`. |
 
 ### threats-countermeasures.yaml
@@ -307,8 +308,6 @@ mappings:
 #### Cross-component countermeasure sharing
 
 A countermeasure can appear in multiple threat mappings across different components. In the example above, `lambda-input-validation` is assigned to both `lambda-injection` (on the Lambda) and `apigw-injection` (on the API Gateway). This models defense-in-depth: input validation matters at both the edge and the backend.
-
-This pattern is what enables [zone protections](../docs/concepts/zone-protections.md). When the API Gateway (in a DMZ) has `lambda-input-validation` set to platform, and the Lambda (in an inner zone) has it as a gap, Precogly can suggest inheriting the protection. Without the shared countermeasure, no match is found.
 
 ### threats-{taxonomy}.yaml
 
@@ -342,11 +341,11 @@ mappings:
 | `threat` | yes | ID of a threat in this pack (or qualified slug for cross-pack). |
 | `entries` | yes | List of `external_id` values from the taxonomy. |
 
-### Compliance Overlay Files
+### countermeasures-{framework}.yaml
 
-Map countermeasures to compliance framework requirements. File naming convention: `countermeasures-{framework-slug}.yaml`. Each file names one framework, so a standard with levels needs one file per level, with each requirement in the file for its level.
+Maps countermeasures to the requirements they meet. File naming convention: `countermeasures-{framework-slug}.yaml`. Each file names one framework, so a standard with levels needs one file per level, with each requirement in the file for its level.
 
-Link a control to a requirement only when it fully meets it. Every mapping means "satisfies". `sufficiency` is no longer read; some older files still carry it.
+Link a control to a requirement only when it fully meets it. Every mapping means "satisfies".
 
 ```yaml
 # joins/countermeasures-nist-csf.yaml
@@ -364,15 +363,15 @@ mappings:
 
 | Field | Required | Description |
 |---|---|---|
-| `framework` | yes | Slug of the compliance framework (must match a compliance pack). |
+| `framework` | yes | Slug of the framework. Its pack goes in `links_to`. |
 | `countermeasure` | yes | ID of a countermeasure in this pack. |
 | `requirements` | yes | List of `section_code` values from the framework. |
 
-### Cross-Framework Requirement Overlay Files
+### requirements-{framework}.yaml
 
-Map requirements between two compliance frameworks. File naming convention: `requirements-{target-framework-slug}.yaml`.
+Maps requirements between two frameworks. The file name carries the target framework.
 
-These overlays create direct requirement-to-requirement links between standards (e.g., IEC 81001 requirement "5.3" maps to FDA Premarket requirement "FDA-PM-1"). They appear in the **Cross-Framework Mappings** section of the Compliance report.
+For example, IEC 81001 requirement "5.3" maps to FDA Premarket requirement "FDA-PM-1". The mappings appear in the **Compliance** part of the item report.
 
 ```yaml
 # joins/requirements-fda-premarket.yaml
@@ -397,7 +396,7 @@ mappings:
 | `requirement` | yes | `section_code` of a requirement in the source framework. |
 | `entries` | yes | List of `section_code` values in the target framework. |
 
-As above, add a mapping only when meeting the source requirement fully meets the target one. `sufficiency` is no longer read.
+As above, add a mapping only when meeting the source requirement fully meets the target one.
 
 **Deferred activation:** If either framework is not imported when the pack is loaded, the mappings are stored as pending and activate automatically when both frameworks become available.
 
@@ -445,7 +444,7 @@ taxonomies:
 
 ## DFD Templates
 
-Templates are pre-built diagrams stored in the `dfd-templates/` directory. Each template produces a ready-to-use canvas when a user selects it. Templates can be traditional Data Flow Diagrams with DFD semantics (nodes, edges, trust zones) or worksheets: annotation-only canvases (typically table nodes) used to facilitate a threat modeling session rather than describe a system.
+Templates are pre-built diagrams stored in the `dfd-templates/` directory. Each template produces a ready-to-use canvas when a user selects it. A template is a data flow diagram: nodes, edges and trust zones. They sit in a components pack.
 
 ```yaml
 # dfd-templates/s3-lambda.yaml
@@ -538,7 +537,7 @@ canvas_data:
 
 ### Template Categories
 
-`webApplication`, `mobileApplication`, `microservices`, `dataPipeline`, `authentication`, `paymentProcessing`, `cloudInfrastructure`, `iot`, `apiGateway`, `worksheet`, `other`
+`webApplication`, `mobileApplication`, `microservices`, `dataPipeline`, `authentication`, `paymentProcessing`, `cloudInfrastructure`, `iot`, `apiGateway`, `other`
 
 ### Node Types
 
@@ -550,7 +549,7 @@ canvas_data:
 | `systemActor` | External APIs, third-party services, field devices | `systemType`, `vendor`, `component_ref`, `kind` |
 | `trustZone` | Trust, network and other zones | `zoneType`, `trustLevel`, `technology` |
 | `systemScope` | Top-level system containers | `owner`, `classification` |
-| `table` | Workshop worksheets, annotation grids | `headerRow`, `columnWidths`, `rows` (array of `{ height, cells }`) |
+| `table` | Tables of notes beside a diagram | `headerRow`, `columnWidths`, `rows` (array of `{ height, cells }`) |
 
 Containers (`trustZone`, `systemScope`) support nesting via `parentId` and must set `style: { width, height }`.
 
@@ -615,9 +614,9 @@ When a user creates a DFD from this template, the node will be linked to the S3 
 
 ---
 
-## Compliance Packs
+## Requirement Packs
 
-Compliance packs define frameworks and their requirements. Other packs reference these requirements in their compliance overlay join files.
+Requirement packs define frameworks and their requirements. Other packs point at these requirements in their join files.
 
 ### Identifier keys: `id` vs `slug`
 
@@ -628,24 +627,20 @@ Different item types use different identifier keys. Using the wrong key causes s
 | Components | `id` | Pack-local. Scoped to the pack that defines them. |
 | Threats | `id` | Pack-local. Scoped to the pack that defines them. |
 | Countermeasures | `id` | Pack-local. Scoped to the pack that defines them. |
-| Frameworks | `slug` | Shared across packs. Multiple packs reference the same framework via overlays. |
+| Frameworks | `slug` | Shared across packs. Multiple packs reference the same framework via join files. |
 | Taxonomies | `slug` | Shared across packs. Multiple packs reference the same taxonomy via join files. |
 
 Validation catches this automatically on import and suggests the fix.
 
 ```yaml
-# standards/nist-csf/pack.yaml
+# requirements/nist-csf/pack.yaml
 pack:
   schema_version: 1
   slug: nist-csf
   name: "NIST CSF 2.0"
-  pack_type: compliance
+  pack_type: requirements
   author: "Precogly"
   description: "NIST Cybersecurity Framework 2.0"
-  tags:
-    - compliance
-    - security
-    - government
 
 frameworks:
   - slug: nist-csf-2
@@ -698,11 +693,11 @@ An organization can upload its own pack to its own install as a `.tar.gz` in the
 Every path in the archive starts with the pack's slug (`acme-controls/pack.yaml`). The file rules in [catalog format](catalog-format.md#archives) apply.
 
 ```
-# Check it. The folder must sit at <some folder>/<category>/<slug>/.
+# Check it. The folder must sit at <some folder>/<folder for its type>/<slug>/.
 uv run tools/check_pack_files.py --packs-dir my-packs --uploaded
 
 # Build the archive (COPYFILE_DISABLE stops macOS adding extra files).
-COPYFILE_DISABLE=1 tar -czf acme-controls.tar.gz -C my-packs/standards acme-controls
+COPYFILE_DISABLE=1 tar -czf acme-controls.tar.gz -C my-packs/requirements acme-controls
 ```
 
 ---
@@ -724,7 +719,7 @@ Declare the dependency in `pack.yaml`:
 
 ```yaml
 depends_on:
-  - threat-libraries/aws
+  - component-libraries/aws
 ```
 
 ---
@@ -747,12 +742,14 @@ POST /api/packs/validate/
 | Required metadata (`slug`, `name`, `version`, `pack_type`) | Error | Missing pack identity fields. The release tool adds `version`. |
 | Missing `schema_version` | Warning | Pack format version not declared |
 | Unsupported `schema_version` | Error | Pack uses a format version the app cannot read |
-| Valid `pack_type` enum | Warning | Typos in pack type |
+| Valid `pack_type` | Error | Any type but the three |
+| Only known fields | Error | A field the app does not read, in `pack.yaml` or an entry |
+| Frameworks and taxonomies only in their own packs | Error | A components pack that holds one |
+| `depends_on` and `links_to` used for the right packs | Warning | A taxonomy or requirement pack in `depends_on`, a components pack in `links_to` |
 | Framework entries use `slug` not `id` | Warning | Wrong key name (causes silent skip) |
 | Taxonomy entries use `slug` not `id` | Warning | Wrong key name (causes silent skip) |
 | Components/threats/countermeasures have `id` | Error | Missing identifier |
 | Valid `control_functions` in countermeasures | Warning | Invalid enum value |
-| Valid `cost` in countermeasures | Warning | Invalid enum value |
 | Valid `category` in components | Error | Invalid enum value |
 | Valid `kind` in components and template nodes | Error | Value outside the CycloneDX asset type list |
 | Valid `applies_to`, `flow_types`, `severity` in `components-threats.yaml` | Error | Value outside its list; `flow_types` on an `applies_to: component` entry |
@@ -773,13 +770,13 @@ Before submitting a pack, verify:
 - [ ] All `id` / `slug` values are unique within their file
 - [ ] All `id` values are lowercase alphanumeric with hyphens (`^[a-z0-9]+(-[a-z0-9]+)*$`)
 - [ ] Each countermeasure has at most one `control_functions` value, from the list above
-- [ ] All `cost` values are `low`, `medium`, or `high`
+- [ ] `links_to` names every pack the join files point at, and no others
 - [ ] Each framework `kind` is from the list above
 - [ ] Every requirement mapping is one the control fully meets
-- [ ] All references in join files point to ids that exist in the pack (or in declared dependencies)
+- [ ] All references in join files point to ids that exist in the pack (or in a pack from `depends_on`)
 - [ ] All threat refs in `threats-{taxonomy}.yaml` join files resolve to valid threat IDs
-- [ ] All `framework` slugs in compliance overlays match a published compliance pack
-- [ ] All `source_framework` slugs in requirement overlays match a published compliance pack
+- [ ] All `framework` slugs in `countermeasures-*.yaml` files are in a published requirement pack
+- [ ] All `source_framework` slugs in `requirements-*.yaml` files are in a published requirement pack
 - [ ] All `section_code` values match requirements in the referenced framework
 - [ ] DFD template `component_ref` values match ids in `components.yaml`
 - [ ] Component and node `kind` values, template `zoneType`, `flowType` and `boundaryType` values are from the CycloneDX lists above; no `zoneRestricted` family values remain

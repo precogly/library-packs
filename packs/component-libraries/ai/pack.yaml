@@ -1,0 +1,27 @@
+pack:
+  schema_version: 1
+  slug: ai
+  name: AI / ML
+  pack_type: components
+  author: Precogly
+  description: |
+    Vendor-neutral AI/ML threat library covering LLMs, vector databases, embedding
+    services, agent orchestrators, tool executors, MCP servers, guardrails, training
+    pipelines, model registries, and AI gateways. Threats sourced from OWASP GenAI
+    LLM Top 10, OWASP Agentic Top 10, OWASP MCP Top 10, OWASP RAG Security Cheat
+    Sheet, and MITRE ATLAS. Countermeasures mapped to OWASP AISVS and OWASP ASVS,
+    informed by AIDEFEND defensive controls. Designed as a base layer that
+    provider-specific packs (AWS, Azure, GCP) overlay with service-specific threats
+    and controls.
+  links_to:
+  - taxonomies/capec
+  - taxonomies/cwe
+  - taxonomies/mitre-atlas
+  - taxonomies/mitre-attack
+  - taxonomies/owasp-agentic-top-10
+  - taxonomies/owasp-llm-top-10
+  - taxonomies/owasp-mcp-top-10
+  - taxonomies/stride-taxonomy
+  - requirements/owasp-aisvs
+  - requirements/owasp-asvs
+  - requirements/owasp-top-10

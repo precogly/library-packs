@@ -1,22 +1,29 @@
 # Precogly library packs
 
 The full threat-modeling library for [Precogly](https://github.com/precogly/precogly):
-taxonomies, compliance standards, threat libraries and worksheets, as YAML.
+component libraries, requirement sets and taxonomies, as YAML.
 
-A **pack** is one folder with a `pack.yaml` and, depending on its type,
-components, threats, countermeasures, mappings between them, DFD templates and
-icons. Examples: `threat-libraries/aws`, `standards/owasp-asvs`, `taxonomies/cwe`.
+A **pack** is one folder with a `pack.yaml`. There are three types:
+
+| Type | Holds | Example |
+| --- | --- | --- |
+| `components` | Any mix of components, threats, countermeasures and DFD templates | `component-libraries/aws` |
+| `requirements` | One or more requirement sets | `requirements/owasp-asvs` |
+| `taxonomy` | Threat categories | `taxonomies/cwe` |
+
+A components pack links to taxonomies and requirement packs. It never holds them.
+When someone imports a pack, Precogly offers the packs it links to. They choose
+which to bring along, now or later.
 
 ## Layout
 
 ```
 packs/
-  taxonomies/<slug>/         STRIDE, CWE, CAPEC, MITRE ATT&CK, ATLAS, OWASP risk lists
-  standards/<slug>/          OWASP ASVS, NIST CSF, PCI DSS, SOC 2, IEC 62443 and more
-  threat-libraries/<slug>/   AWS, Azure, GCP, AI/ML, OT/ICS, banking and more
-  worksheets/<slug>/         Worksheets for facilitated sessions
-tools/                       Checks and the release builder
-docs/                        Authoring guide and catalog format
+  component-libraries/<slug>/   AWS, Azure, GCP, AI/ML, OT/ICS, banking and more
+  requirements/<slug>/          OWASP ASVS, NIST CSF, PCI DSS, SOC 2, IEC 62443 and more
+  taxonomies/<slug>/            STRIDE, CWE, CAPEC, MITRE ATT&CK, ATLAS, OWASP risk lists
+tools/                          Checks and the release builder
+docs/                           Authoring guide and catalog format
 ```
 
 The folder name is the pack's slug, and every pack sits exactly two levels under
@@ -35,7 +42,8 @@ This is the `v0.6.0` branch: the catalog for Precogly v0.6.0.
 4. The app reads `catalog.json` from `catalog-v0.6` and lists every pack on its
    Libraries page. A new or changed pack shows up there within about ten
    minutes of the merge. A pack is downloaded only when someone previews or
-   imports it. Importing a pack imports its dependencies first.
+   imports it. Importing a pack first imports the packs it
+   needs (`depends_on`), then the linked ones the person ticked (`links_to`).
 
 A pack's version is the release in which it last changed, so the app offers an
 update only for packs that changed.
@@ -49,10 +57,9 @@ The format is in [docs/catalog-format.md](docs/catalog-format.md).
 
 ## Demo packs in the app
 
-The app repo bundles three small packs so a fresh install works with no
-download: `demo-aws` (a slice of `aws` for the two sample threat models),
-`demo-asvs` (a subset of OWASP ASVS) and a copy of `stride-taxonomy`. Those are
-edited in the app repo, not here. The `demo-` slug prefix is reserved for them,
+The app repo holds three small packs for tests and development: `demo-aws` (a
+slice of `aws`), `demo-asvs` (a subset of OWASP ASVS) and a copy of
+`stride-taxonomy`. Those are edited in the app repo, not here. The `demo-` slug prefix is reserved for them,
 and the checks here refuse it.
 
 Item IDs in `demo-aws` match the full `aws` pack. When a pack exists in both

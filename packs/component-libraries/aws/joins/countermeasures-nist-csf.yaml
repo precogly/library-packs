@@ -1,0 +1,350 @@
+framework: nist-csf-2
+
+mappings:
+  # PR.AC-1 - Identity management
+  - countermeasure: lambda-least-privilege
+    requirements:
+      - "PR.AC-1"
+
+  # PR.AC-4 - Least privilege
+  - countermeasure: s3-bucket-policy
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: lambda-least-privilege
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: s3-block-public-access
+    requirements:
+      - "PR.AC-4"
+
+  # SC-8 - Transmission confidentiality
+  - countermeasure: s3-encryption
+    requirements:
+      - "SC-8"
+
+  - countermeasure: lambda-vpc
+    requirements:
+      - "SC-8"
+
+  # AI / ML Countermeasures
+  # PR.AC-1 - Identity management
+  - countermeasure: cognito-mfa
+    requirements:
+      - "PR.AC-1"
+
+  - countermeasure: cognito-advanced-security
+    requirements:
+      - "PR.AC-1"
+
+  # PR.AC-4 - Least privilege
+  - countermeasure: rag-access-control
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: opensearch-access-policy
+    requirements:
+      - "PR.AC-4"
+
+  # SC-8 - Transmission confidentiality
+  - countermeasure: bedrock-vpc-endpoint
+    requirements:
+      - "SC-8"
+
+  - countermeasure: opensearch-encryption
+    requirements:
+      - "SC-8"
+
+  # ==========================================================================
+  # Batch 1: Foundational Infrastructure
+  # ==========================================================================
+
+  # PR.AC-1 - Identity management
+  - countermeasure: iam-mfa-enforcement
+    requirements:
+      - "PR.AC-1"
+
+  - countermeasure: iam-root-protection
+    requirements:
+      - "PR.AC-1"
+
+  - countermeasure: iam-credential-report
+    requirements:
+      - "PR.AC-1"
+
+  - countermeasure: ec2-least-privilege-profile
+    requirements:
+      - "PR.AC-1"
+
+  - countermeasure: rds-iam-authentication
+    requirements:
+      - "PR.AC-1"
+
+  # PR.AC-4 - Least privilege
+  - countermeasure: iam-least-privilege
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: iam-permission-boundaries
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: kms-restrictive-key-policy
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: vpc-restrictive-security-groups
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: ec2-least-privilege-profile
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: vpc-private-subnets
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: rds-no-public-access
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: rds-snapshot-private
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: cloudtrail-log-bucket-security
+    requirements:
+      - "PR.AC-4"
+
+  # SC-8 - Transmission confidentiality
+  - countermeasure: elb-https-listeners
+    requirements:
+      - "SC-8"
+
+  - countermeasure: elb-modern-tls-policy
+    requirements:
+      - "SC-8"
+
+  - countermeasure: ec2-ebs-encryption
+    requirements:
+      - "SC-8"
+
+  - countermeasure: vpc-endpoints
+    requirements:
+      - "SC-8"
+
+  - countermeasure: rds-encryption-in-transit
+    requirements:
+      - "SC-8"
+
+  - countermeasure: rds-encryption-at-rest
+    requirements:
+      - "SC-8"
+
+  - countermeasure: cloudtrail-encryption
+    requirements:
+      - "SC-8"
+
+  # ==========================================================================
+  # Batch 2: Containers, Secrets, Edge, DNS
+  # ==========================================================================
+
+  # PR.AC-1 — Identity management
+  - countermeasure: eks-rbac-least-privilege
+    requirements:
+      - "PR.AC-1"
+
+  - countermeasure: secrets-manager-rotation
+    requirements:
+      - "PR.AC-1"
+
+  # PR.AC-4 — Least privilege
+  - countermeasure: ecs-no-privileged-containers
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: eks-rbac-least-privilege
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: ecr-restrictive-policy
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: ecs-no-public-ip
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: secrets-manager-resource-policy
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: cloudfront-origin-access-control
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: route53-transfer-lock
+    requirements:
+      - "PR.AC-4"
+
+  # SC-8 — Transmission confidentiality
+  - countermeasure: eks-envelope-encryption
+    requirements:
+      - "SC-8"
+
+  - countermeasure: cloudfront-https-only
+    requirements:
+      - "SC-8"
+
+  - countermeasure: cloudfront-modern-tls
+    requirements:
+      - "SC-8"
+
+  - countermeasure: cloudfront-custom-ssl
+    requirements:
+      - "SC-8"
+
+  - countermeasure: secrets-manager-cmk-encryption
+    requirements:
+      - "SC-8"
+
+  - countermeasure: route53-dnssec
+    requirements:
+      - "SC-8"
+
+  # ==========================================================================
+  # Batch 3: Integration, Events, DevOps, Detection, Data, AI
+  # ==========================================================================
+
+  # PR.AC-1 - Identity management
+  - countermeasure: elasticache-auth-token
+    requirements:
+      - "PR.AC-1"
+
+  - countermeasure: sagemaker-endpoint-auth
+    requirements:
+      - "PR.AC-1"
+
+  # PR.AC-4 - Least privilege
+  - countermeasure: sns-topic-policy
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: eventbridge-bus-policy
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: stepfunctions-least-privilege-role
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: appsync-authorization
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: ebs-snapshot-access-control
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: ebs-direct-api-restriction
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: cloudformation-least-privilege-role
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: codebuild-least-privilege-role
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: beanstalk-least-privilege-profile
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: ssm-session-manager-controls
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: ssm-run-command-restrictions
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: elasticache-private-subnet
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: redshift-no-public-access
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: redshift-spectrum-least-privilege
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: sagemaker-no-direct-internet
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: bedrock-agent-least-privilege
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: bedrock-agent-role-restriction
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: bedrock-kb-access-control
+    requirements:
+      - "PR.AC-4"
+
+  - countermeasure: bedrock-kb-scoped-sync
+    requirements:
+      - "PR.AC-4"
+
+  # SC-8 - Transmission confidentiality
+  - countermeasure: sns-https-subscription
+    requirements:
+      - "SC-8"
+
+  - countermeasure: sns-encryption
+    requirements:
+      - "SC-8"
+
+  - countermeasure: eventbridge-encryption
+    requirements:
+      - "SC-8"
+
+  - countermeasure: ebs-default-encryption
+    requirements:
+      - "SC-8"
+
+  - countermeasure: acm-auto-renewal
+    requirements:
+      - "SC-8"
+
+  - countermeasure: ssm-securestring-parameters
+    requirements:
+      - "SC-8"
+
+  - countermeasure: codepipeline-artifact-encryption
+    requirements:
+      - "SC-8"
+
+  - countermeasure: elasticache-encryption-in-transit
+    requirements:
+      - "SC-8"
+
+  - countermeasure: elasticache-encryption-at-rest
+    requirements:
+      - "SC-8"
+
+  - countermeasure: redshift-encryption-at-rest
+    requirements:
+      - "SC-8"
+
+  - countermeasure: sagemaker-vpc-isolation
+    requirements:
+      - "SC-8"

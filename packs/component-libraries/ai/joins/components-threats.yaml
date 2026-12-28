@@ -1,0 +1,105 @@
+mappings:
+  - component: llm
+    threats:
+      - threat: llm-prompt-injection
+        applies_to: both
+      - threat: llm-sensitive-info-disclosure
+      - threat: llm-system-prompt-leakage
+      - threat: llm-insecure-output-handling
+        applies_to: flow
+      - threat: llm-misinformation
+      - threat: llm-unbounded-consumption
+      - threat: llm-excessive-agency
+      - threat: llm-training-data-extraction
+
+  - component: vector-database
+    threats:
+      - threat: vecdb-poisoned-embeddings
+      - threat: vecdb-unauthorized-retrieval
+      - threat: vecdb-embedding-inversion
+      - threat: vecdb-cross-tenant-leakage
+
+  - component: embedding-service
+    threats:
+      - threat: embed-model-substitution
+      - threat: embed-data-exfiltration
+        applies_to: flow
+      - threat: embed-adversarial-perturbation
+        applies_to: both
+
+  - component: agent-orchestrator
+    threats:
+      - threat: agent-goal-hijack
+        applies_to: both
+      - threat: agent-privilege-escalation
+      - threat: agent-memory-poisoning
+      - threat: agent-cascading-failure
+      - threat: agent-insecure-delegation
+        applies_to: flow
+      - threat: agent-rogue-behavior
+      - threat: agent-human-trust-exploitation
+      - threat: agent-excessive-autonomy
+
+  - component: tool-executor
+    threats:
+      - threat: tool-misuse
+        applies_to: both
+      - threat: tool-injection
+        applies_to: both
+      - threat: tool-rce
+      - threat: tool-excessive-permissions
+
+  - component: mcp-server
+    threats:
+      - threat: mcp-tool-poisoning
+      - threat: mcp-token-exposure
+      - threat: mcp-privilege-escalation
+      - threat: mcp-supply-chain
+      - threat: mcp-shadow-server
+      - threat: mcp-intent-subversion
+        applies_to: flow
+      - threat: mcp-context-oversharing
+        applies_to: flow
+      - threat: mcp-insufficient-auth
+
+  - component: guardrail
+    threats:
+      - threat: guardrail-bypass
+        applies_to: both
+      - threat: guardrail-misconfiguration
+      - threat: guardrail-output-failure
+        applies_to: flow
+
+  - component: training-pipeline
+    threats:
+      - threat: training-data-poisoning
+        applies_to: both
+      - threat: training-supply-chain
+      - threat: training-data-leakage
+      - threat: training-unauthorized-modification
+
+  - component: model-registry
+    threats:
+      - threat: registry-model-tampering
+      - threat: registry-unauthorized-deployment
+      - threat: registry-lineage-manipulation
+
+  - component: document-store
+    threats:
+      - threat: docstore-knowledge-poisoning
+        applies_to: both
+      - threat: docstore-unauthorized-access
+      - threat: docstore-sensitive-data-exposure
+
+  - component: ai-gateway
+    threats:
+      - threat: gateway-rate-limit-bypass
+      - threat: gateway-auth-bypass
+      - threat: gateway-logging-gap
+      - threat: gateway-model-routing-abuse
+
+  - component: evaluation-harness
+    threats:
+      - threat: eval-false-confidence
+      - threat: eval-data-contamination
+      - threat: eval-tampering

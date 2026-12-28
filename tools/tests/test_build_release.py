@@ -5,21 +5,23 @@ import json
 import tarfile
 from pathlib import Path
 
+import pytest
 import yaml
 from build_release import build_release, content_digest, main, set_pack_version
 from conftest import write_pack
 
 
-def make_threat_library(packs_dir: Path) -> Path:
+def make_component_library(packs_dir: Path) -> Path:
     pack_dir = write_pack(
         packs_dir,
-        "threat-libraries",
+        "component-libraries",
         "aws",
         extra_pack_lines=(
             "  description: A small test pack.\n"
             "  author: Tester\n"
-            "  tags: [aws, cloud]\n"
             "  depends_on:\n"
+            "    - component-libraries/ai\n"
+            "  links_to:\n"
             "    - taxonomies/stride-taxonomy\n"
             "    - cwe\n"
         ),
@@ -36,7 +38,7 @@ def make_threat_library(packs_dir: Path) -> Path:
 
 
 def test_catalog_fields_and_counts(packs_dir: Path, tmp_path: Path):
-    make_threat_library(packs_dir)
+    make_component_library(packs_dir)
     taxonomy_dir = write_pack(packs_dir, "taxonomies", "stride-taxonomy")
     (taxonomy_dir / "taxonomy.yaml").write_text(
         "taxonomies:\n  - slug: stride\n    entries: []\n"
@@ -50,49 +52,59 @@ def test_catalog_fields_and_counts(packs_dir: Path, tmp_path: Path):
     assert catalog["catalogVersion"] == 1
     assert catalog["release"] == "v2026.11.0"
     assert [entry["path"] for entry in catalog["packs"]] == [
+        "component-libraries/aws",
         "taxonomies/stride-taxonomy",
-        "threat-libraries/aws",
     ]
-    aws_entry = catalog["packs"][1]
+    aws_entry, stride_entry = catalog["packs"]
     expected_subset = {
         "slug": "aws",
         "name": "Aws",
         "description": "A small test pack.",
         "version": "2026.11.0",
-        "packType": "full",
+        "packType": "components",
         "schemaVersion": 1,
         "author": "Tester",
-        "tags": ["aws", "cloud"],
         "componentCount": 3,
         "threatCount": 2,
         "countermeasureCount": 1,
         "taxonomyCount": 0,
-        "dependsOn": ["taxonomies/stride-taxonomy", "cwe"],
-        "archive": "threat-libraries__aws-2026.11.0.tar.gz",
+        "dependsOn": ["component-libraries/ai"],
+        "linksTo": ["taxonomies/stride-taxonomy", "cwe"],
+        "archive": "component-libraries__aws-2026.11.0.tar.gz",
     }
     assert {key: aws_entry[key] for key in expected_subset} == expected_subset
-    assert catalog["packs"][0]["taxonomyCount"] == 1
-    assert catalog["packs"][0]["dependsOn"] == []
+    assert stride_entry["taxonomyCount"] == 1
+    assert stride_entry["dependsOn"] == []
+    assert stride_entry["linksTo"] == []
+    assert "tags" not in aws_entry
 
 
 def test_defaults_match_the_app(packs_dir: Path, tmp_path: Path):
-    pack_dir = packs_dir / "standards" / "bare"
+    pack_dir = packs_dir / "requirements" / "bare"
     pack_dir.mkdir(parents=True)
-    (pack_dir / "pack.yaml").write_text("pack:\n  slug: bare\n")
+    (pack_dir / "pack.yaml").write_text("pack:\n  slug: bare\n  pack_type: requirements\n")
     catalog = build_release("v1", packs_dir, tmp_path / "dist")
     entry = catalog["packs"][0]
     assert entry["name"] == "bare"
     assert entry["description"] == ""
     assert entry["version"] == "1"
-    assert entry["packType"] == "technology"
+    assert entry["packType"] == "requirements"
     assert entry["schemaVersion"] == 1
     assert entry["author"] == ""
-    assert entry["tags"] == []
-    assert entry["archive"] == "standards__bare-1.tar.gz"
+    assert entry["archive"] == "requirements__bare-1.tar.gz"
+
+
+@pytest.mark.parametrize("pack_type", ["requirements", "full"])
+def test_a_pack_in_the_wrong_folder_is_refused(
+    packs_dir: Path, tmp_path: Path, pack_type: str
+):
+    write_pack(packs_dir, "taxonomies", "cwe", pack_type=pack_type)
+    with pytest.raises(ValueError, match="does not belong in the folder taxonomies/"):
+        build_release("v1", packs_dir, tmp_path / "dist")
 
 
 def test_every_hash_and_size_matches_its_archive(packs_dir: Path, tmp_path: Path):
-    make_threat_library(packs_dir)
+    make_component_library(packs_dir)
     write_pack(packs_dir, "taxonomies", "cwe")
     output_dir = tmp_path / "dist"
     catalog = build_release("v1", packs_dir, output_dir)
@@ -108,10 +120,10 @@ def test_every_hash_and_size_matches_its_archive(packs_dir: Path, tmp_path: Path
 
 
 def test_an_archive_unpacks_to_the_slug_folder(packs_dir: Path, tmp_path: Path):
-    make_threat_library(packs_dir)
+    make_component_library(packs_dir)
     output_dir = tmp_path / "dist"
     build_release("v1", packs_dir, output_dir)
-    with tarfile.open(output_dir / "threat-libraries__aws-1.tar.gz") as archive:
+    with tarfile.open(output_dir / "component-libraries__aws-1.tar.gz") as archive:
         members = archive.getmembers()
         member_names = [member.name for member in members]
         assert member_names == sorted(member_names)
@@ -145,10 +157,10 @@ def test_main_writes_the_output(packs_dir: Path, tmp_path: Path):
     assert main(["--tag", "v1", "--packs-dir", str(tmp_path / "missing")]) == 1
 
 
-def test_counts_for_standards_taxonomies_and_templates(packs_dir: Path, tmp_path: Path):
+def test_counts_for_requirements_taxonomies_and_templates(packs_dir: Path, tmp_path: Path):
     standard_dir = write_pack(
         packs_dir,
-        "standards",
+        "requirements",
         "cra",
         extra_pack_lines=(
             "frameworks:\n"
@@ -167,7 +179,7 @@ def test_counts_for_standards_taxonomies_and_templates(packs_dir: Path, tmp_path
         "  - slug: cwe\n"
         "    entries: [{external_id: CWE-1}, {external_id: CWE-2}, {external_id: CWE-3}]\n"
     )
-    library_dir = write_pack(packs_dir, "threat-libraries", "aws")
+    library_dir = write_pack(packs_dir, "component-libraries", "aws")
     (library_dir / "dfd-templates").mkdir()
     (library_dir / "dfd-templates" / "one.yaml").write_text("template: {slug: one}\n")
     (library_dir / "dfd-templates" / "two.yaml").write_text("template: {slug: two}\n")
@@ -198,7 +210,7 @@ def archived_pack_yaml(output_dir: Path, entry: dict) -> str:
 
 def test_versions_follow_content(packs_dir: Path, tmp_path: Path):
     write_pack(packs_dir, "taxonomies", "cwe")
-    library_dir = make_threat_library(packs_dir)
+    library_dir = make_component_library(packs_dir)
     source_pack_yaml = (library_dir / "pack.yaml").read_text()
     first_dir = tmp_path / "first"
     first_catalog = build_release("v2026.12.27.1", packs_dir, first_dir)
@@ -222,11 +234,11 @@ def test_versions_follow_content(packs_dir: Path, tmp_path: Path):
         == 0
     )
     second_catalog = json.loads((second_dir / "catalog.json").read_text())
-    unchanged_entry, changed_entry = second_catalog["packs"]
+    changed_entry, unchanged_entry = second_catalog["packs"]
     assert unchanged_entry["version"] == "2026.12.27.1"
-    assert unchanged_entry["contentDigest"] == first_catalog["packs"][0]["contentDigest"]
+    assert unchanged_entry["contentDigest"] == first_catalog["packs"][1]["contentDigest"]
     assert changed_entry["version"] == "2026.12.28.1"
-    assert changed_entry["contentDigest"] != first_catalog["packs"][1]["contentDigest"]
+    assert changed_entry["contentDigest"] != first_catalog["packs"][0]["contentDigest"]
     for entry in second_catalog["packs"]:
         assert entry["archive"].endswith(f"-{entry['version']}.tar.gz")
         archived_pack = yaml.safe_load(archived_pack_yaml(second_dir, entry))["pack"]
@@ -237,7 +249,7 @@ def test_versions_follow_content(packs_dir: Path, tmp_path: Path):
 def test_content_digest_ignores_only_the_pack_version(packs_dir: Path):
     pack_dir = write_pack(
         packs_dir,
-        "standards",
+        "requirements",
         "cra",
         extra_pack_lines="frameworks:\n- slug: cra-2024\n  version: '2024'\n",
     )

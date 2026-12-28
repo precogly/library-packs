@@ -34,6 +34,13 @@ import yaml
 CATALOG_VERSION = 1
 CATALOG_FILE_NAME = "catalog.json"
 
+# The folder each type of pack sits in.
+FOLDER_BY_PACK_TYPE = {
+    "components": "component-libraries",
+    "requirements": "requirements",
+    "taxonomy": "taxonomies",
+}
+
 
 def _list_length(file_path: Path, key: str) -> int:
     """Count the items under one key, the way the app counts them.
@@ -71,7 +78,7 @@ def _nested_count(document: dict, outer_key: str, inner_key: str) -> tuple[int, 
 
 
 def find_pack_dirs(packs_dir: Path) -> list[Path]:
-    """Every packs/<category>/<slug> folder that holds a pack.yaml, sorted."""
+    """Every packs/<folder>/<slug> folder that holds a pack.yaml, sorted."""
     return sorted(pack_yaml.parent for pack_yaml in packs_dir.glob("*/*/pack.yaml"))
 
 
@@ -202,6 +209,12 @@ def catalog_entry_for(
     pack_document = yaml.safe_load((pack_dir / "pack.yaml").read_text(encoding="utf-8"))
     pack_meta = (pack_document or {}).get("pack") or {}
     pack_slug = pack_meta.get("slug", pack_dir.name)
+    pack_type = pack_meta.get("pack_type")
+    if FOLDER_BY_PACK_TYPE.get(pack_type) != pack_dir.parent.name:
+        raise ValueError(
+            f"{pack_dir.relative_to(packs_dir)}: pack_type {pack_type!r} does not "
+            f"belong in the folder {pack_dir.parent.name}/"
+        )
     pack_digest = content_digest(pack_dir)
     previous_entry = previous_entries_by_slug.get(pack_slug) or {}
     pack_version = release_version
@@ -225,10 +238,9 @@ def catalog_entry_for(
         "description": pack_meta.get("description", ""),
         "version": pack_version,
         "contentDigest": pack_digest,
-        "packType": pack_meta.get("pack_type", "technology"),
+        "packType": pack_type,
         "schemaVersion": pack_meta.get("schema_version", 1),
         "author": pack_meta.get("author", ""),
-        "tags": pack_meta.get("tags") or [],
         "componentCount": _list_length(pack_dir / "components.yaml", "components"),
         "threatCount": _list_length(pack_dir / "threats.yaml", "threats"),
         "countermeasureCount": _list_length(
@@ -240,6 +252,7 @@ def catalog_entry_for(
         "requirementCount": requirement_count,
         "templateCount": template_count,
         "dependsOn": pack_meta.get("depends_on") or [],
+        "linksTo": pack_meta.get("links_to") or [],
         "archive": archive_name,
         "archiveSize": archive_path.stat().st_size,
         "sha256": _sha256_of(archive_path),

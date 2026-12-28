@@ -1,0 +1,664 @@
+framework: owasp-2021
+
+mappings:
+  # A01:2021 - Broken Access Control
+  - countermeasure: s3-block-public-access
+    requirements:
+      - "A01:2021"
+      - "A05:2021"
+
+  - countermeasure: s3-bucket-policy
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: lambda-least-privilege
+    requirements:
+      - "A01:2021"
+
+  # A03:2021 - Injection
+  - countermeasure: lambda-input-validation
+    requirements:
+      - "A03:2021"
+
+  # A02:2021 - Cryptographic Failures
+  - countermeasure: s3-encryption
+    requirements:
+      - "A02:2021"
+
+  # A03:2021 - Injection (AI-specific)
+  - countermeasure: bedrock-input-validation
+    requirements:
+      - "A03:2021"
+
+  - countermeasure: bedrock-guardrails
+    requirements:
+      - "A03:2021"
+
+  # A01:2021 - Broken Access Control (AI-specific)
+  - countermeasure: rag-access-control
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: opensearch-access-policy
+    requirements:
+      - "A01:2021"
+
+  # A02:2021 - Cryptographic Failures (AI-specific)
+  - countermeasure: opensearch-encryption
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: bedrock-data-masking
+    requirements:
+      - "A02:2021"
+
+  # A07:2021 - Identification and Authentication Failures
+  - countermeasure: cognito-mfa
+    requirements:
+      - "A07:2021"
+
+  - countermeasure: cognito-advanced-security
+    requirements:
+      - "A07:2021"
+
+  # A09:2021 - Security Logging and Monitoring Failures
+  - countermeasure: bedrock-model-invocation-logging
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: cloudwatch-alarm
+    requirements:
+      - "A09:2021"
+
+  # ==========================================================================
+  # Batch 1: Foundational Infrastructure
+  # ==========================================================================
+
+  # A01:2021 - Broken Access Control
+  - countermeasure: iam-least-privilege
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: iam-permission-boundaries
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: kms-restrictive-key-policy
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: vpc-restrictive-security-groups
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: vpc-private-subnets
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: ec2-least-privilege-profile
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: ec2-no-public-ip
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: rds-no-public-access
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: rds-snapshot-private
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: rds-iam-authentication
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: cloudtrail-log-bucket-security
+    requirements:
+      - "A01:2021"
+
+  # A02:2021 - Cryptographic Failures
+  - countermeasure: kms-key-rotation
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: ec2-ebs-encryption
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: elb-https-listeners
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: elb-modern-tls-policy
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: rds-encryption-at-rest
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: rds-encryption-in-transit
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: cloudtrail-encryption
+    requirements:
+      - "A02:2021"
+
+  # A04:2021 - Insecure Design
+  - countermeasure: iam-access-analyzer
+    requirements:
+      - "A04:2021"
+
+  # A05:2021 - Security Misconfiguration
+  - countermeasure: iam-root-protection
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: iam-password-policy
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: vpc-default-sg-lockdown
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: ec2-imdsv2-enforcement
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: rds-no-public-access
+    requirements:
+      - "A05:2021"
+
+  # A06:2021 - Vulnerable and Outdated Components
+  - countermeasure: ec2-patch-management
+    requirements:
+      - "A06:2021"
+
+  # A07:2021 - Identification and Authentication Failures
+  - countermeasure: iam-mfa-enforcement
+    requirements:
+      - "A07:2021"
+
+  - countermeasure: iam-access-key-rotation
+    requirements:
+      - "A07:2021"
+
+  - countermeasure: rds-iam-authentication
+    requirements:
+      - "A07:2021"
+
+  # A09:2021 - Security Logging and Monitoring Failures
+  - countermeasure: kms-key-usage-logging
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: iam-credential-report
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: vpc-flow-logs
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: elb-access-logging
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: rds-audit-logging
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: cloudtrail-multi-region
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: cloudtrail-cloudwatch-integration
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: cloudtrail-log-validation
+    requirements:
+      - "A09:2021"
+
+  # ==========================================================================
+  # Batch 2: Containers, Secrets, Edge, DNS
+  # ==========================================================================
+
+  # A01:2021 - Broken Access Control
+  - countermeasure: ecs-no-privileged-containers
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: ecs-no-public-ip
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: eks-private-endpoint
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: eks-rbac-least-privilege
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: ecr-restrictive-policy
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: secrets-manager-resource-policy
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: cloudfront-origin-access-control
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: route53-transfer-lock
+    requirements:
+      - "A01:2021"
+
+  # A02:2021 - Cryptographic Failures
+  - countermeasure: eks-envelope-encryption
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: ecs-secrets-from-secrets-manager
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: secrets-manager-cmk-encryption
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: cloudfront-https-only
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: cloudfront-modern-tls
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: cloudfront-custom-ssl
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: route53-dnssec
+    requirements:
+      - "A02:2021"
+
+  # A05:2021 - Security Misconfiguration
+  - countermeasure: ecs-no-privileged-containers
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: ecs-no-host-namespace
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: ecs-readonly-root-filesystem
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: ecs-no-public-ip
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: secrets-manager-rotation
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: cloudfront-origin-access-control
+    requirements:
+      - "A05:2021"
+
+  # A06:2021 - Vulnerable and Outdated Components
+  - countermeasure: eks-version-management
+    requirements:
+      - "A06:2021"
+
+  - countermeasure: ecr-image-scanning
+    requirements:
+      - "A06:2021"
+
+  - countermeasure: ecr-lifecycle-policy
+    requirements:
+      - "A06:2021"
+
+  # A07:2021 - Identification and Authentication Failures
+  - countermeasure: secrets-manager-rotation
+    requirements:
+      - "A07:2021"
+
+  # A08:2021 - Software and Data Integrity Failures
+  - countermeasure: ecr-immutable-tags
+    requirements:
+      - "A08:2021"
+
+  # A09:2021 - Security Logging and Monitoring Failures
+  - countermeasure: ecs-logging-enabled
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: eks-audit-logging
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: cloudfront-access-logging
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: route53-query-logging
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: secrets-manager-deletion-protection
+    requirements:
+      - "A09:2021"
+
+  # ==========================================================================
+  # Batch 3: Integration, Events, DevOps, Detection, Data, AI
+  # ==========================================================================
+
+  # A01:2021 - Broken Access Control
+  - countermeasure: sns-topic-policy
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: eventbridge-bus-policy
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: appsync-authorization
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: ebs-snapshot-private
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: ebs-snapshot-access-control
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: ebs-direct-api-restriction
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: cloudformation-least-privilege-role
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: codebuild-least-privilege-role
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: beanstalk-least-privilege-profile
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: ssm-session-manager-controls
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: ssm-run-command-restrictions
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: beanstalk-private-environment
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: elasticache-auth-token
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: elasticache-private-subnet
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: redshift-no-public-access
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: redshift-spectrum-least-privilege
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: redshift-snapshot-private
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: sagemaker-no-direct-internet
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: sagemaker-endpoint-auth
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: bedrock-agent-least-privilege
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: bedrock-agent-role-restriction
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: bedrock-kb-access-control
+    requirements:
+      - "A01:2021"
+
+  - countermeasure: bedrock-kb-scoped-sync
+    requirements:
+      - "A01:2021"
+
+  # A02:2021 - Cryptographic Failures
+  - countermeasure: sns-encryption
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: sns-https-subscription
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: eventbridge-encryption
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: ebs-default-encryption
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: acm-auto-renewal
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: acm-dedicated-certificates
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: ssm-securestring-parameters
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: codepipeline-artifact-encryption
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: cloudformation-no-secrets-in-outputs
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: codebuild-no-secrets-in-logs
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: elasticache-encryption-in-transit
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: elasticache-encryption-at-rest
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: elasticache-snapshot-encryption
+    requirements:
+      - "A02:2021"
+
+  - countermeasure: redshift-encryption-at-rest
+    requirements:
+      - "A02:2021"
+
+  # A04:2021 - Insecure Design
+  - countermeasure: appsync-introspection-disabled
+    requirements:
+      - "A04:2021"
+
+  - countermeasure: stepfunctions-input-sanitization
+    requirements:
+      - "A04:2021"
+
+  - countermeasure: security-hub-enabled
+    requirements:
+      - "A04:2021"
+
+  - countermeasure: security-hub-automated-response
+    requirements:
+      - "A04:2021"
+
+  # A05:2021 - Security Misconfiguration
+  - countermeasure: sns-topic-policy
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: eventbridge-restrictive-rules
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: stepfunctions-least-privilege-role
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: ebs-snapshot-private
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: cloudformation-template-validation
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: cloudformation-drift-detection
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: config-conformance-packs
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: config-auto-remediation
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: elasticache-private-subnet
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: redshift-no-public-access
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: sagemaker-no-root-access
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: sagemaker-no-direct-internet
+    requirements:
+      - "A05:2021"
+
+  - countermeasure: bedrock-agent-guardrails
+    requirements:
+      - "A05:2021"
+
+  # A06:2021 - Vulnerable and Outdated Components
+  - countermeasure: beanstalk-managed-updates
+    requirements:
+      - "A06:2021"
+
+  - countermeasure: codepipeline-source-integrity
+    requirements:
+      - "A06:2021"
+
+  # A08:2021 - Software and Data Integrity Failures
+  - countermeasure: codepipeline-source-integrity
+    requirements:
+      - "A08:2021"
+
+  - countermeasure: codepipeline-artifact-encryption
+    requirements:
+      - "A08:2021"
+
+  - countermeasure: cloudformation-template-validation
+    requirements:
+      - "A08:2021"
+
+  - countermeasure: bedrock-kb-data-source-validation
+    requirements:
+      - "A08:2021"
+
+  - countermeasure: sagemaker-training-data-protection
+    requirements:
+      - "A08:2021"
+
+  # A09:2021 - Security Logging and Monitoring Failures
+  - countermeasure: sns-access-logging
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: eventbridge-dlq
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: stepfunctions-execution-logging
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: appsync-logging
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: acm-certificate-transparency
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: guardduty-enable-all-regions
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: guardduty-automated-response
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: guardduty-full-protection
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: config-enable-all-regions
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: redshift-audit-logging
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: security-hub-enabled
+    requirements:
+      - "A09:2021"
+
+  - countermeasure: security-hub-automated-response
+    requirements:
+      - "A09:2021"

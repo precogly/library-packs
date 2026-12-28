@@ -1,0 +1,59 @@
+mappings:
+  - component: neural-headset
+    threats:
+      - threat: headset-signal-spoofing
+      - threat: headset-signal-eavesdropping
+      - threat: headset-firmware-tampering
+      # Data flow threats for headset connections
+      - threat: dataflow-neural-mitm
+        applies_to: flow
+      - threat: dataflow-replay
+        applies_to: flow
+
+  - component: signal-processor
+    threats:
+      - threat: sigproc-adversarial-noise
+      - threat: sigproc-latency-dos
+      - threat: sigproc-calibration-theft
+      # Data flow threats for signal processor connections
+      - threat: dataflow-neural-mitm
+        applies_to: flow
+
+  - component: decoder-engine
+    threats:
+      - threat: decoder-model-poisoning
+      - threat: decoder-model-inversion
+      - threat: decoder-intent-manipulation
+      # Data flow threats for decoder connections
+      - threat: dataflow-command-injection
+        applies_to: flow
+      - threat: dataflow-replay
+        applies_to: flow
+
+  - component: stim-controller
+    threats:
+      - threat: stim-parameter-tampering
+      - threat: stim-unauthorized-activation
+      - threat: stim-safety-interlock-bypass
+      # Data flow threats for stimulation connections
+      - threat: dataflow-command-injection
+        applies_to: flow
+
+  - component: bci-cloud
+    threats:
+      - threat: cloud-neural-data-breach
+      - threat: cloud-model-supply-chain
+      - threat: cloud-session-repudiation
+      # Data flow threats for cloud connections
+      - threat: dataflow-neural-mitm
+        applies_to: flow
+      - threat: dataflow-replay
+        applies_to: flow
+
+  - component: neural-datastore
+    threats:
+      - threat: datastore-phi-exposure
+      - threat: datastore-recording-tampering
+      # Data flow threats for datastore connections
+      - threat: dataflow-neural-mitm
+        applies_to: flow

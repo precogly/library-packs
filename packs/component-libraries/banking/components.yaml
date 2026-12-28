@@ -1,0 +1,78 @@
+# Banking Components - Industry-specific
+components:
+  - id: core-banking
+    name: "Core Banking System"
+    category: process
+    type: banking-platform
+    provider: generic
+    description: "Central system for account management"
+
+  - id: swift-gateway
+    name: "SWIFT Gateway"
+    category: external_system_actor
+    type: payment-network
+    provider: generic
+    description: "International payment messaging network"
+
+  - id: payment-gateway
+    name: "Payment Gateway"
+    category: process
+    type: payment-processing
+    provider: generic
+    description: "Handles payment processing"
+
+  - id: fraud-detection
+    name: "Fraud Detection Engine"
+    category: process
+    type: security
+    provider: generic
+    description: "Real-time fraud detection and prevention"
+
+  - id: customer-database
+    name: "Customer Database"
+    category: datastore
+    type: database
+    provider: generic
+    description: "Customer information and KYC data"
+
+  - id: transaction-database
+    name: "Transaction Database"
+    category: datastore
+    type: database
+    provider: generic
+    description: "Transaction records and history"
+
+  - id: mobile-app
+    name: "Mobile Banking App"
+    category: process
+    type: mobile-application
+    provider: generic
+    description: "Customer-facing mobile application"
+
+  - id: internet-banking
+    name: "Internet Banking Portal"
+    category: process
+    type: web-application
+    provider: generic
+    description: "Customer-facing web portal"
+
+  - id: card-vault
+    name: "Card Data Vault"
+    category: datastore
+    type: secure-storage
+    provider: generic
+    description: "PCI-compliant card data storage"
+
+  - id: kyc-service
+    name: "KYC Service"
+    category: process
+    type: compliance
+    provider: generic
+    description: "Know Your Customer verification"
+
+  - id: aml-service
+    name: "AML Service"
+    category: process
+    type: compliance
+    provider: generic
+    description: "Anti-Money Laundering screening"

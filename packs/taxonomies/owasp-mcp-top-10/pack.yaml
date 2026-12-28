@@ -5,8 +5,3 @@ pack:
   description: OWASP Top 10 risks for Model Context Protocol implementations (2025 edition)
   pack_type: taxonomy
   author: Precogly
-  tags:
-  - owasp
-  - mcp
-  - model-context-protocol
-  - top-10

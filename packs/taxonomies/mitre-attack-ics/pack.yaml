@@ -6,9 +6,3 @@ pack:
     SCADA, DCS, PLC, and other industrial systems.
   pack_type: taxonomy
   author: Precogly
-  tags:
-  - mitre-attack
-  - ics
-  - ot-security
-  - industrial
-  - scada

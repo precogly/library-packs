@@ -10,8 +10,3 @@ pack:
     excluded. See taxonomy.yaml for the full selection rule.
   pack_type: taxonomy
   author: Precogly
-  tags:
-  - mitre-attack
-  - adversary-techniques
-  - mitre
-  - cloud

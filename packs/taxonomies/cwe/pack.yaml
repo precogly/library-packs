@@ -7,7 +7,3 @@ pack:
     plus manually curated cloud/infrastructure-relevant weaknesses.
   pack_type: taxonomy
   author: Precogly
-  tags:
-  - cwe
-  - weaknesses
-  - mitre

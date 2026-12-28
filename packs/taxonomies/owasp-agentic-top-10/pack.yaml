@@ -5,8 +5,3 @@ pack:
   description: OWASP Top 10 risks for autonomous and agentic AI systems (2026 edition)
   pack_type: taxonomy
   author: Precogly
-  tags:
-  - owasp
-  - agentic
-  - agents
-  - top-10

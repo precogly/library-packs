@@ -1,5 +1,5 @@
 name: New pack
-description: Propose a new pack (a taxonomy, standard, threat library or worksheet)
+description: Propose a new pack (a component library, requirement set or taxonomy)
 title: "[New pack]: "
 labels: ["new-pack"]
 body:
@@ -11,14 +11,13 @@ body:
     validations:
       required: true
   - type: dropdown
-    id: category
+    id: type
     attributes:
-      label: Category
+      label: Type
       options:
-        - taxonomies
-        - standards
-        - threat-libraries
-        - worksheets
+        - Components (component-libraries)
+        - Requirements (requirements)
+        - Taxonomy (taxonomies)
     validations:
       required: true
   - type: textarea
@@ -36,10 +35,10 @@ body:
     validations:
       required: true
   - type: textarea
-    id: dependencies
+    id: links
     attributes:
-      label: Dependencies
-      description: Other packs this one maps to (for example stride-taxonomy, cwe, owasp-asvs).
+      label: Needs or links to
+      description: Other packs this one needs or maps to (for example stride-taxonomy, cwe, owasp-asvs).
     validations:
       required: false
   - type: checkboxes

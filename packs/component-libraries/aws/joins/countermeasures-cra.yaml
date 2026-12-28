@@ -1,0 +1,889 @@
+framework: cra-2024
+
+mappings:
+  # ============================================================================
+  # Annex I.1(b) — No known exploitable vulnerabilities
+  # ============================================================================
+  - countermeasure: lambda-code-signing
+    requirements:
+      - "Annex I.1(b)"
+
+  - countermeasure: apigw-waf
+    requirements:
+      - "Annex I.1(b)"
+
+  # ============================================================================
+  # Annex I.1(c) — Secure by default configuration
+  # ============================================================================
+  - countermeasure: s3-block-public-access
+    requirements:
+      - "Annex I.1(c)"
+
+  - countermeasure: lambda-least-privilege
+    requirements:
+      - "Annex I.1(c)"
+
+  - countermeasure: apigw-request-validation
+    requirements:
+      - "Annex I.1(c)"
+
+  # ============================================================================
+  # Annex I.1(d) — Protection against unauthorized access
+  # ============================================================================
+  - countermeasure: apigw-cognito-auth
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: apigw-api-key
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: s3-bucket-policy
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: dynamodb-fine-grained-access
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: sqs-queue-policy
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: mutual-tls
+    requirements:
+      - "Annex I.1(d)"
+
+  # ============================================================================
+  # Annex I.1(e) — Confidentiality of data (encryption)
+  # ============================================================================
+  - countermeasure: s3-encryption
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: dynamodb-encryption
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: sqs-encryption
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: tls-encryption
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: vpc-private-link
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: lambda-secrets-manager
+    requirements:
+      - "Annex I.1(e)"
+
+  # ============================================================================
+  # Annex I.1(f) — Integrity of data, commands, and programs
+  # ============================================================================
+  - countermeasure: request-signing
+    requirements:
+      - "Annex I.1(f)"
+
+  - countermeasure: s3-mfa-delete
+    requirements:
+      - "Annex I.1(f)"
+
+  - countermeasure: s3-versioning
+    requirements:
+      - "Annex I.1(f)"
+
+  - countermeasure: lambda-code-signing
+    requirements:
+      - "Annex I.1(f)"
+
+  - countermeasure: lambda-input-validation
+    requirements:
+      - "Annex I.1(f)"
+
+  - countermeasure: apigw-request-validation
+    requirements:
+      - "Annex I.1(f)"
+
+  - countermeasure: sqs-message-validation
+    requirements:
+      - "Annex I.1(f)"
+
+  # ============================================================================
+  # Annex I.1(g) — Data minimization
+  # ============================================================================
+  - countermeasure: dynamodb-fine-grained-access
+    requirements:
+      - "Annex I.1(g)"
+
+  - countermeasure: lambda-least-privilege
+    requirements:
+      - "Annex I.1(g)"
+
+  - countermeasure: s3-bucket-policy
+    requirements:
+      - "Annex I.1(g)"
+
+  # ============================================================================
+  # Annex I.1(h) — Availability and resilience
+  # ============================================================================
+  - countermeasure: lambda-reserved-concurrency
+    requirements:
+      - "Annex I.1(h)"
+
+  - countermeasure: apigw-throttling
+    requirements:
+      - "Annex I.1(h)"
+
+  - countermeasure: dynamodb-pitr
+    requirements:
+      - "Annex I.1(h)"
+
+  - countermeasure: sqs-dlq
+    requirements:
+      - "Annex I.1(h)"
+
+  # ============================================================================
+  # Annex I.1(i) — Minimize negative impact on other services
+  # ============================================================================
+  - countermeasure: lambda-vpc
+    requirements:
+      - "Annex I.1(i)"
+
+  - countermeasure: dynamodb-vpc-endpoint
+    requirements:
+      - "Annex I.1(i)"
+
+  - countermeasure: vpc-private-link
+    requirements:
+      - "Annex I.1(i)"
+
+  - countermeasure: api-gateway-private
+    requirements:
+      - "Annex I.1(i)"
+
+  # ============================================================================
+  # Annex I.1(j) — Reduce attack surfaces
+  # ============================================================================
+  - countermeasure: apigw-waf
+    requirements:
+      - "Annex I.1(j)"
+
+  - countermeasure: api-gateway-private
+    requirements:
+      - "Annex I.1(j)"
+
+  - countermeasure: dynamodb-vpc-endpoint
+    requirements:
+      - "Annex I.1(j)"
+
+  - countermeasure: lambda-vpc
+    requirements:
+      - "Annex I.1(j)"
+
+  - countermeasure: s3-block-public-access
+    requirements:
+      - "Annex I.1(j)"
+
+  # ============================================================================
+  # Annex I.1(k) — Limit impact of exploitable vulnerabilities
+  # ============================================================================
+  - countermeasure: lambda-least-privilege
+    requirements:
+      - "Annex I.1(k)"
+
+  - countermeasure: lambda-vpc
+    requirements:
+      - "Annex I.1(k)"
+
+  - countermeasure: s3-versioning
+    requirements:
+      - "Annex I.1(k)"
+
+  - countermeasure: dynamodb-pitr
+    requirements:
+      - "Annex I.1(k)"
+
+  # ============================================================================
+  # Annex I.1(l) — Recording and monitoring internal activity
+  # ============================================================================
+  - countermeasure: apigw-cloudwatch-logging
+    requirements:
+      - "Annex I.1(l)"
+
+  - countermeasure: s3-access-logging
+    requirements:
+      - "Annex I.1(l)"
+
+  # ============================================================================
+  # Annex I.2(f) — Secure update distribution mechanism
+  # ============================================================================
+  - countermeasure: lambda-code-signing
+    requirements:
+      - "Annex I.2(f)"
+
+  # ============================================================================
+  # AI / ML Countermeasures
+  # ============================================================================
+
+  # Annex I.1(b) — No known exploitable vulnerabilities
+  - countermeasure: bedrock-guardrails
+    requirements:
+      - "Annex I.1(b)"
+
+  - countermeasure: waf-managed-rules
+    requirements:
+      - "Annex I.1(b)"
+
+  # Annex I.1(d) — Protection against unauthorized access
+  - countermeasure: rag-access-control
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: opensearch-access-policy
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: cognito-mfa
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: cognito-advanced-security
+    requirements:
+      - "Annex I.1(d)"
+
+  # Annex I.1(e) — Confidentiality of data (encryption)
+  - countermeasure: opensearch-encryption
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: bedrock-data-masking
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: bedrock-vpc-endpoint
+    requirements:
+      - "Annex I.1(e)"
+
+  # Annex I.1(f) — Integrity of data, commands, and programs
+  - countermeasure: bedrock-input-validation
+    requirements:
+      - "Annex I.1(f)"
+
+  - countermeasure: rag-data-sanitization
+    requirements:
+      - "Annex I.1(f)"
+
+  - countermeasure: bedrock-output-filtering
+    requirements:
+      - "Annex I.1(f)"
+
+  # Annex I.1(h) — Availability and resilience
+  - countermeasure: bedrock-token-budget
+    requirements:
+      - "Annex I.1(h)"
+
+  # Annex I.1(j) — Reduce attack surfaces
+  - countermeasure: bedrock-vpc-endpoint
+    requirements:
+      - "Annex I.1(j)"
+
+  # Annex I.1(l) — Recording and monitoring internal activity
+  - countermeasure: bedrock-model-invocation-logging
+    requirements:
+      - "Annex I.1(l)"
+
+  - countermeasure: cloudwatch-alarm
+    requirements:
+      - "Annex I.1(l)"
+
+  # ==========================================================================
+  # Batch 1: Foundational Infrastructure
+  # ==========================================================================
+
+  # Annex I.1(b) — No known exploitable vulnerabilities
+  - countermeasure: ec2-patch-management
+    requirements:
+      - "Annex I.1(b)"
+
+  - countermeasure: elb-waf-association
+    requirements:
+      - "Annex I.1(b)"
+
+  - countermeasure: elb-desync-mitigation
+    requirements:
+      - "Annex I.1(b)"
+
+  # Annex I.1(c) — Secure by default configuration
+  - countermeasure: iam-password-policy
+    requirements:
+      - "Annex I.1(c)"
+
+  - countermeasure: vpc-default-sg-lockdown
+    requirements:
+      - "Annex I.1(c)"
+
+  - countermeasure: ec2-imdsv2-enforcement
+    requirements:
+      - "Annex I.1(c)"
+
+  # Annex I.1(d) — Protection against unauthorized access
+  - countermeasure: iam-least-privilege
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: iam-mfa-enforcement
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: iam-root-protection
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: iam-permission-boundaries
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: vpc-restrictive-security-groups
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: vpc-private-subnets
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: vpc-nacls
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: ec2-least-privilege-profile
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: rds-no-public-access
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: rds-snapshot-private
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: rds-iam-authentication
+    requirements:
+      - "Annex I.1(d)"
+
+  # Annex I.1(e) — Confidentiality of data (encryption)
+  - countermeasure: kms-restrictive-key-policy
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: kms-key-rotation
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: ec2-ebs-encryption
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: elb-https-listeners
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: elb-modern-tls-policy
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: vpc-endpoints
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: rds-encryption-at-rest
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: rds-encryption-in-transit
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: cloudtrail-encryption
+    requirements:
+      - "Annex I.1(e)"
+
+  # Annex I.1(h) — Availability and resilience
+  - countermeasure: kms-deletion-protection
+    requirements:
+      - "Annex I.1(h)"
+
+  - countermeasure: elb-deletion-protection
+    requirements:
+      - "Annex I.1(h)"
+
+  - countermeasure: rds-automated-backups
+    requirements:
+      - "Annex I.1(h)"
+
+  - countermeasure: rds-deletion-protection
+    requirements:
+      - "Annex I.1(h)"
+
+  - countermeasure: rds-multi-az
+    requirements:
+      - "Annex I.1(h)"
+
+  # Annex I.1(i) — Minimize negative impact on other services
+  - countermeasure: vpc-network-segmentation
+    requirements:
+      - "Annex I.1(i)"
+
+  - countermeasure: ec2-restrict-outbound
+    requirements:
+      - "Annex I.1(i)"
+
+  - countermeasure: vpc-endpoints
+    requirements:
+      - "Annex I.1(i)"
+
+  # Annex I.1(j) — Reduce attack surfaces
+  - countermeasure: vpc-private-subnets
+    requirements:
+      - "Annex I.1(j)"
+
+  - countermeasure: ec2-no-public-ip
+    requirements:
+      - "Annex I.1(j)"
+
+  - countermeasure: vpc-default-sg-lockdown
+    requirements:
+      - "Annex I.1(j)"
+
+  - countermeasure: rds-no-public-access
+    requirements:
+      - "Annex I.1(j)"
+
+  - countermeasure: cloudtrail-log-bucket-security
+    requirements:
+      - "Annex I.1(j)"
+
+  # Annex I.1(k) — Limit impact of exploitable vulnerabilities
+  - countermeasure: iam-least-privilege
+    requirements:
+      - "Annex I.1(k)"
+
+  - countermeasure: ec2-least-privilege-profile
+    requirements:
+      - "Annex I.1(k)"
+
+  - countermeasure: vpc-network-segmentation
+    requirements:
+      - "Annex I.1(k)"
+
+  - countermeasure: ec2-patch-management
+    requirements:
+      - "Annex I.1(k)"
+
+  - countermeasure: rds-automated-backups
+    requirements:
+      - "Annex I.1(k)"
+
+  - countermeasure: rds-deletion-protection
+    requirements:
+      - "Annex I.1(k)"
+
+  # Annex I.1(l) — Recording and monitoring internal activity
+  - countermeasure: iam-access-analyzer
+    requirements:
+      - "Annex I.1(l)"
+
+  - countermeasure: iam-credential-report
+    requirements:
+      - "Annex I.1(l)"
+
+  - countermeasure: kms-key-usage-logging
+    requirements:
+      - "Annex I.1(l)"
+
+  - countermeasure: vpc-flow-logs
+    requirements:
+      - "Annex I.1(l)"
+
+  - countermeasure: elb-access-logging
+    requirements:
+      - "Annex I.1(l)"
+
+  - countermeasure: rds-audit-logging
+    requirements:
+      - "Annex I.1(l)"
+
+  - countermeasure: cloudtrail-multi-region
+    requirements:
+      - "Annex I.1(l)"
+
+  - countermeasure: cloudtrail-cloudwatch-integration
+    requirements:
+      - "Annex I.1(l)"
+
+  - countermeasure: cloudtrail-log-validation
+    requirements:
+      - "Annex I.1(l)"
+
+  # ==========================================================================
+  # Batch 2: Containers, Secrets, Edge, DNS
+  # ==========================================================================
+
+  # Annex I.1(b) - No known exploitable vulnerabilities
+  - countermeasure: eks-version-management
+    requirements:
+      - "Annex I.1(b)"
+
+  - countermeasure: ecr-image-scanning
+    requirements:
+      - "Annex I.1(b)"
+
+  - countermeasure: cloudfront-waf-integration
+    requirements:
+      - "Annex I.1(b)"
+
+  - countermeasure: cloudfront-modern-tls
+    requirements:
+      - "Annex I.1(b)"
+
+  # Annex I.1(c) - Secure by default configuration
+  - countermeasure: ecs-no-privileged-containers
+    requirements:
+      - "Annex I.1(c)"
+
+  - countermeasure: ecs-no-host-namespace
+    requirements:
+      - "Annex I.1(c)"
+
+  - countermeasure: ecs-readonly-root-filesystem
+    requirements:
+      - "Annex I.1(c)"
+
+  - countermeasure: secrets-manager-rotation
+    requirements:
+      - "Annex I.1(c)"
+
+  - countermeasure: cloudfront-https-only
+    requirements:
+      - "Annex I.1(c)"
+
+  - countermeasure: cloudfront-modern-tls
+    requirements:
+      - "Annex I.1(c)"
+
+  - countermeasure: route53-dnssec
+    requirements:
+      - "Annex I.1(c)"
+
+  # Annex I.1(d) - Protection against unauthorized access
+  - countermeasure: eks-private-endpoint
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: eks-rbac-least-privilege
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: ecr-restrictive-policy
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: ecs-no-public-ip
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: secrets-manager-resource-policy
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: secrets-manager-cmk-encryption
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: cloudfront-origin-access-control
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: route53-transfer-lock
+    requirements:
+      - "Annex I.1(d)"
+
+  # Annex I.1(e) - Confidentiality of data (encryption)
+  - countermeasure: eks-envelope-encryption
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: ecs-secrets-from-secrets-manager
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: secrets-manager-cmk-encryption
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: cloudfront-https-only
+    requirements:
+      - "Annex I.1(e)"
+
+  # Annex I.1(f) - Integrity of data, commands, and programs
+  - countermeasure: ecr-immutable-tags
+    requirements:
+      - "Annex I.1(f)"
+
+  # Annex I.1(g) - Recording and monitoring internal activity
+  - countermeasure: ecs-logging-enabled
+    requirements:
+      - "Annex I.1(g)"
+
+  - countermeasure: eks-audit-logging
+    requirements:
+      - "Annex I.1(g)"
+
+  - countermeasure: cloudfront-access-logging
+    requirements:
+      - "Annex I.1(g)"
+
+  - countermeasure: route53-query-logging
+    requirements:
+      - "Annex I.1(g)"
+
+  - countermeasure: secrets-manager-deletion-protection
+    requirements:
+      - "Annex I.1(g)"
+
+  # Annex I.1(j) - Reduce attack surfaces
+  - countermeasure: ecs-no-public-ip
+    requirements:
+      - "Annex I.1(j)"
+
+  - countermeasure: eks-private-endpoint
+    requirements:
+      - "Annex I.1(j)"
+
+  - countermeasure: ecr-lifecycle-policy
+    requirements:
+      - "Annex I.1(j)"
+
+  # Annex I.1(k) - Limit impact of exploitable vulnerabilities
+  - countermeasure: ecs-no-privileged-containers
+    requirements:
+      - "Annex I.1(k)"
+
+  - countermeasure: ecs-readonly-root-filesystem
+    requirements:
+      - "Annex I.1(k)"
+
+  - countermeasure: eks-rbac-least-privilege
+    requirements:
+      - "Annex I.1(k)"
+
+  # Annex I.1(l) - Recording and monitoring internal activity
+  - countermeasure: ecs-logging-enabled
+    requirements:
+      - "Annex I.1(l)"
+
+  - countermeasure: eks-audit-logging
+    requirements:
+      - "Annex I.1(l)"
+
+  # ==========================================================================
+  # Batch 3: Integration, Events, DevOps, Detection, Data, AI
+  # ==========================================================================
+
+  # Annex I.1(b) - No known exploitable vulnerabilities
+  - countermeasure: cloudformation-least-privilege-role
+    requirements:
+      - "Annex I.1(b)"
+
+  - countermeasure: codebuild-least-privilege-role
+    requirements:
+      - "Annex I.1(b)"
+
+  - countermeasure: ssm-session-manager-controls
+    requirements:
+      - "Annex I.1(b)"
+
+  - countermeasure: ssm-run-command-restrictions
+    requirements:
+      - "Annex I.1(b)"
+
+  - countermeasure: beanstalk-least-privilege-profile
+    requirements:
+      - "Annex I.1(b)"
+
+  - countermeasure: sagemaker-training-data-protection
+    requirements:
+      - "Annex I.1(b)"
+
+  - countermeasure: bedrock-kb-data-source-validation
+    requirements:
+      - "Annex I.1(b)"
+
+  # Annex I.1(c) - Secure by default configuration
+  - countermeasure: sns-topic-policy
+    requirements:
+      - "Annex I.1(c)"
+
+  - countermeasure: eventbridge-bus-policy
+    requirements:
+      - "Annex I.1(c)"
+
+  - countermeasure: stepfunctions-least-privilege-role
+    requirements:
+      - "Annex I.1(c)"
+
+  - countermeasure: appsync-authorization
+    requirements:
+      - "Annex I.1(c)"
+
+  - countermeasure: ebs-default-encryption
+    requirements:
+      - "Annex I.1(c)"
+
+  - countermeasure: ebs-snapshot-private
+    requirements:
+      - "Annex I.1(c)"
+
+  - countermeasure: bedrock-agent-input-validation
+    requirements:
+      - "Annex I.1(c)"
+
+  # Annex I.1(d) - Protection against unauthorized access
+  - countermeasure: sns-encryption
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: eventbridge-encryption
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: ebs-default-encryption
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: acm-auto-renewal
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: ssm-securestring-parameters
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: codepipeline-artifact-encryption
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: cloudformation-no-secrets-in-outputs
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: codebuild-no-secrets-in-logs
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: elasticache-auth-token
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: bedrock-agent-least-privilege
+    requirements:
+      - "Annex I.1(d)"
+
+  - countermeasure: bedrock-kb-access-control
+    requirements:
+      - "Annex I.1(d)"
+
+  # Annex I.1(e) - Confidentiality of data (encryption)
+  - countermeasure: beanstalk-private-environment
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: elasticache-encryption-in-transit
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: elasticache-encryption-at-rest
+    requirements:
+      - "Annex I.1(e)"
+
+  - countermeasure: redshift-encryption-at-rest
+    requirements:
+      - "Annex I.1(e)"
+
+  # Annex I.1(f) - Integrity of data, commands, and programs
+  - countermeasure: appsync-introspection-disabled
+    requirements:
+      - "Annex I.1(f)"
+
+  - countermeasure: ebs-direct-api-restriction
+    requirements:
+      - "Annex I.1(f)"
+
+  - countermeasure: redshift-audit-logging
+    requirements:
+      - "Annex I.1(f)"
+
+  - countermeasure: security-hub-enabled
+    requirements:
+      - "Annex I.1(f)"
+
+  # Annex I.1(g) - Designed and developed with limited attack surface
+  - countermeasure: cloudformation-template-validation
+    requirements:
+      - "Annex I.1(g)"
+
+  - countermeasure: codepipeline-source-integrity
+    requirements:
+      - "Annex I.1(g)"
+
+  - countermeasure: sagemaker-vpc-isolation
+    requirements:
+      - "Annex I.1(g)"
+
+  # Annex I.1(h) - Designed to ensure appropriate levels of availability
+  - countermeasure: config-auto-remediation
+    requirements:
+      - "Annex I.1(h)"
+
+  - countermeasure: redshift-no-public-access
+    requirements:
+      - "Annex I.1(h)"
+
+  # Annex I.1(j) - Monitoring and logging
+  - countermeasure: guardduty-enable-all-regions
+    requirements:
+      - "Annex I.1(j)"
+
+  - countermeasure: guardduty-automated-response
+    requirements:
+      - "Annex I.1(j)"
+
+  - countermeasure: config-enable-all-regions
+    requirements:
+      - "Annex I.1(j)"
+
+  # Annex I.1(k) - Vulnerabilities addressed through updates
+  - countermeasure: beanstalk-managed-updates
+    requirements:
+      - "Annex I.1(k)"
+
+  # Annex I.2(a) - Identify and document vulnerabilities
+  - countermeasure: sns-access-logging
+    requirements:
+      - "Annex I.2(a)"
+
+  - countermeasure: stepfunctions-execution-logging
+    requirements:
+      - "Annex I.2(a)"
+
+  - countermeasure: appsync-logging
+    requirements:
+      - "Annex I.2(a)"
+
+  - countermeasure: acm-certificate-transparency
+    requirements:
+      - "Annex I.2(a)"

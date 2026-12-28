@@ -1,0 +1,7 @@
+pack:
+  schema_version: 1
+  slug: banking
+  name: Banking
+  description: Banking, payments and financial services components, such as SWIFT, and DFD templates
+  author: Precogly
+  pack_type: components

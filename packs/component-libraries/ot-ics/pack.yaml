@@ -1,0 +1,18 @@
+pack:
+  schema_version: 1
+  slug: ot-ics
+  name: OT/ICS Industrial Control Systems
+  pack_type: components
+  description: |
+    Comprehensive OT/ICS library pack for threat modeling industrial control systems,
+    SCADA networks, DCS environments, and safety instrumented systems. Includes components
+    for PLCs, RTUs, HMIs, historians, and safety systems with threats mapped to MITRE
+    ATT&CK for ICS and countermeasures aligned to IEC 62443. Designed for energy,
+    utilities, oil and gas, chemical, and manufacturing sectors, and other critical infrastructure.
+  author: Precogly
+  links_to:
+  - taxonomies/cwe
+  - taxonomies/mitre-attack-ics
+  - taxonomies/stride-taxonomy
+  - requirements/iec-62443
+  - requirements/nist-csf

@@ -8,8 +8,9 @@ This is a safety and layout check, not the pack validator. The validator runs in
 the app (see .github/workflows/validate.yml). This check refuses files the app
 must never receive: unexpected file types, symlinks, SVG that can run script,
 files too large for the app's download limit, and packs in the wrong place.
-It also refuses `pack.version` (the release tool sets it) and a framework `kind`
-outside the known values.
+It also refuses `pack.version` (the release tool sets it), a framework `kind`
+outside the known values, a pack in a folder that is not for its type, and a
+`links_to` that differs from what the join files point at.
 
 In a git checkout it checks the files git tracks, so an untracked .DS_Store on a
 contributor's machine does not fail it. Outside a git checkout it walks the
@@ -35,6 +36,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
+from build_release import FOLDER_BY_PACK_TYPE
 
 ALLOWED_SUFFIXES = {".yaml", ".yml", ".svg", ".md"}
 MAX_FILE_BYTES = 2 * 1024 * 1024
@@ -171,6 +173,72 @@ def _check_framework_kinds(pack_document: dict) -> list[str]:
     return problems
 
 
+def _check_folder(pack_meta: dict, folder_name: str) -> str | None:
+    pack_type = pack_meta.get("pack_type")
+    if pack_type not in FOLDER_BY_PACK_TYPE:
+        return f"pack_type {pack_type!r} is not one of {', '.join(FOLDER_BY_PACK_TYPE)}"
+    if folder_name != FOLDER_BY_PACK_TYPE[pack_type]:
+        return f"a {pack_type} pack belongs in {FOLDER_BY_PACK_TYPE[pack_type]}/"
+    return None
+
+
+def _named_slugs(pack_meta: dict, key: str) -> set[str]:
+    """The packs a list names. The folder in front of a slug does not count."""
+    return {str(entry).rsplit("/", 1)[-1] for entry in pack_meta.get(key) or []}
+
+
+def _read_mapping(file_path: Path) -> dict:
+    """A YAML file as a mapping. One that does not parse is reported elsewhere."""
+    try:
+        document = yaml.safe_load(file_path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError, UnicodeDecodeError):
+        return {}
+    return document if isinstance(document, dict) else {}
+
+
+def _check_links(packs: dict[str, tuple[Path, dict]]) -> list[tuple[Path, str]]:
+    """links_to and the join files say the same.
+
+    A join file names a taxonomy or framework by its own slug, which can differ
+    from the slug of the pack that holds it: `stride` is in `stride-taxonomy`.
+    """
+    holder: dict[tuple[str, str], str] = {}
+    for slug, (pack_dir, document) in packs.items():
+        for framework in document.get("frameworks") or []:
+            holder["framework", str(framework.get("slug"))] = slug
+        for taxonomy in _read_mapping(pack_dir / "taxonomy.yaml").get("taxonomies") or []:
+            holder["taxonomy", str(taxonomy.get("slug"))] = slug
+
+    problems = []
+    for slug, (pack_dir, document) in packs.items():
+        pack_meta = document.get("pack") or {}
+        linked = _named_slugs(pack_meta, "links_to")
+        used = set()
+        for join_path in sorted((pack_dir / "joins").glob("*.y*ml")):
+            join = _read_mapping(join_path)
+            for key in ("taxonomy", "framework", "source_framework"):
+                if key not in join:
+                    continue
+                target = holder.get((key.removeprefix("source_"), str(join[key])))
+                if target is None:
+                    problems.append((join_path, f"no pack here holds the {key} {join[key]!r}"))
+                elif target != slug:
+                    used.add(target)
+        pack_yaml = pack_dir / "pack.yaml"
+        for missing in sorted(used - linked):
+            problems.append((pack_yaml, f"joins/ points at {missing!r}: add it to links_to"))
+        for unused in sorted(linked - used):
+            problems.append((pack_yaml, f"links_to names {unused!r}, but no join file does"))
+        for needed in sorted(_named_slugs(pack_meta, "depends_on")):
+            if needed not in packs:
+                problems.append((pack_yaml, f"depends_on names {needed!r}, which is not here"))
+            elif (packs[needed][1].get("pack") or {}).get("pack_type") != "components":
+                problems.append(
+                    (pack_yaml, f"depends_on names {needed!r}: a taxonomy or requirement pack goes in links_to")
+                )
+    return problems
+
+
 def check_packs(packs_dir: Path, *, uploaded: bool = False) -> CheckReport:
     report = CheckReport()
     packs_dir = packs_dir.resolve()
@@ -234,7 +302,7 @@ def check_packs(packs_dir: Path, *, uploaded: bool = False) -> CheckReport:
             if len(relative_parts) != 3:
                 report.add(
                     relative_path,
-                    "a pack must sit exactly at packs/<category>/<slug>/pack.yaml",
+                    "a pack must sit exactly at packs/<folder>/<slug>/pack.yaml",
                 )
             else:
                 pack_dirs.append(file_path.parent)
@@ -247,6 +315,7 @@ def check_packs(packs_dir: Path, *, uploaded: bool = False) -> CheckReport:
             )
 
     packs_by_slug: dict[str, list[str]] = defaultdict(list)
+    packs: dict[str, tuple[Path, dict]] = {}
     for pack_dir in pack_dirs:
         relative_pack_path = pack_dir.relative_to(packs_dir).as_posix()
         try:
@@ -263,6 +332,9 @@ def check_packs(packs_dir: Path, *, uploaded: bool = False) -> CheckReport:
         version_problem = _check_pack_version(pack_meta, uploaded)
         if version_problem:
             report.add(f"{relative_pack_path}/pack.yaml", version_problem)
+        folder_problem = _check_folder(pack_meta, pack_dir.parent.name)
+        if folder_problem:
+            report.add(f"{relative_pack_path}/pack.yaml", folder_problem)
         for kind_problem in _check_framework_kinds(pack_document):
             report.add(f"{relative_pack_path}/pack.yaml", kind_problem)
         if pack_slug != pack_dir.name:
@@ -277,6 +349,12 @@ def check_packs(packs_dir: Path, *, uploaded: bool = False) -> CheckReport:
                 f"packs bundled with the app",
             )
         packs_by_slug[pack_slug].append(relative_pack_path)
+        packs[pack_slug] = (pack_dir, pack_document)
+
+    # An uploaded pack links to packs that are not beside it.
+    if not uploaded:
+        for file_path, link_problem in _check_links(packs):
+            report.add(file_path.relative_to(packs_dir).as_posix(), link_problem)
 
     for pack_slug, pack_paths in sorted(packs_by_slug.items()):
         if len(pack_paths) > 1:
@@ -293,7 +371,7 @@ def main(argument_list: list[str] | None = None) -> int:
         "--packs-dir",
         type=Path,
         default=Path(__file__).resolve().parent.parent / "packs",
-        help="folder holding <category>/<slug>/pack.yaml (default: packs/)",
+        help="folder holding <folder>/<slug>/pack.yaml (default: packs/)",
     )
     parser.add_argument(
         "--uploaded",

@@ -24,7 +24,7 @@ latest release, which must stay a v0.5 one.
 | File | What it is |
 | --- | --- |
 | `catalog.json` | The list of packs, described below. |
-| `<category>__<slug>-<version>.tar.gz` | One pack. Example: `threat-libraries__aws-2026.12.27.1.tar.gz`. |
+| `<folder>__<slug>-<version>.tar.gz` | One pack. Example: `component-libraries__aws-2026.12.27.1.tar.gz`. |
 
 The fixed release `catalog-v0.6` holds only `catalog.json`. The app takes each
 archive from the dated release the catalog names, so a release published between
@@ -58,21 +58,21 @@ and `pack.yaml` agree.
   "packs": [
     {
       "slug": "azure",
-      "path": "threat-libraries/azure",
+      "path": "component-libraries/azure",
       "name": "Azure Technologies",
       "description": "Microsoft Azure cloud components for threat modeling diagrams",
       "version": "2026.12.27.1",
       "contentDigest": "64 lowercase hex characters",
-      "packType": "technology",
+      "packType": "components",
       "schemaVersion": 1,
       "author": "Precogly",
-      "tags": ["azure"],
       "componentCount": 45,
       "threatCount": 0,
       "countermeasureCount": 0,
       "taxonomyCount": 0,
       "dependsOn": [],
-      "archive": "threat-libraries__azure-2026.12.27.1.tar.gz",
+      "linksTo": [],
+      "archive": "component-libraries__azure-2026.12.27.1.tar.gz",
       "archiveSize": 23456,
       "sha256": "64 lowercase hex characters"
     }
@@ -93,15 +93,14 @@ and `pack.yaml` agree.
 | Field | From | Default when `pack.yaml` leaves it out |
 | --- | --- | --- |
 | `slug` | `pack.slug` | the folder name |
-| `path` | `<category>/<slug>`, the folder under `packs/` | |
+| `path` | `<folder>/<slug>`, the folder under `packs/` | |
 | `name` | `pack.name` | the slug |
 | `description` | `pack.description` | empty |
 | `version` | set by the release tool, see [Pack versions](#pack-versions) | |
 | `contentDigest` | see [Pack versions](#pack-versions) | |
-| `packType` | `pack.pack_type` | `technology` |
+| `packType` | `pack.pack_type`: `components`, `requirements` or `taxonomy` | none: the release tool refuses a pack whose type and folder differ |
 | `schemaVersion` | `pack.schema_version` | `1` |
 | `author` | `pack.author` | empty |
-| `tags` | `pack.tags` | empty list |
 | `componentCount` | length of `components` in `components.yaml` | `0` |
 | `threatCount` | length of `threats` in `threats.yaml` | `0` |
 | `countermeasureCount` | length of `countermeasures` in `countermeasures.yaml` | `0` |
@@ -110,7 +109,8 @@ and `pack.yaml` agree.
 | `frameworkCount` | length of `frameworks` in `pack.yaml` | `0` |
 | `requirementCount` | total `requirements` across those frameworks | `0` |
 | `templateCount` | number of `.yaml` files in `dfd-templates/` | `0` |
-| `dependsOn` | `pack.depends_on`, unchanged | empty list |
+| `dependsOn` | `pack.depends_on`, unchanged: packs it needs | empty list |
+| `linksTo` | `pack.links_to`, unchanged: taxonomy and requirement packs it links to, each a choice when importing | empty list |
 | `archive` | the archive's file name | |
 | `archiveSize` | the archive's size in bytes | |
 | `sha256` | the archive's SHA-256, lowercase hex | |
@@ -118,11 +118,7 @@ and `pack.yaml` agree.
 The defaults and counts are the same ones the app uses when it reads a pack
 from disk, so a pack looks the same in the list whichever way it arrives.
 
-The last four counts were added after `catalogVersion` 1 was first published.
-They are additive: an app that does not know them ignores them, and an app
-that knows them treats a missing one as `0`.
-
-`dependsOn` entries are written as they appear in `pack.yaml`, for example
+`dependsOn` and `linksTo` entries are written as they appear in `pack.yaml`, for example
 `taxonomies/stride-taxonomy`. The app uses only the slug, the part after the
 last `/`.
 

@@ -1,0 +1,379 @@
+# GCP Components
+components:
+  # DATABASES
+  - id: cloudsql-postgresql
+    icon: icons/cloudsql-postgresql.svg
+    name: "GCP Cloud SQL (PostgreSQL)"
+    category: datastore
+    type: database
+    provider: gcp
+    description: "Managed PostgreSQL database service"
+
+  - id: cloudsql-mysql
+    icon: icons/cloudsql-mysql.svg
+    name: "GCP Cloud SQL (MySQL)"
+    category: datastore
+    type: database
+    provider: gcp
+    description: "Managed MySQL database service"
+
+  - id: firestore
+    icon: icons/firestore.svg
+    name: "GCP Firestore"
+    category: datastore
+    type: database
+    provider: gcp
+    description: "Serverless NoSQL document database"
+
+  - id: bigtable
+    icon: icons/bigtable.svg
+    name: "GCP Bigtable"
+    category: datastore
+    type: database
+    provider: gcp
+    description: "Wide-column NoSQL database"
+
+  - id: bigquery
+    icon: icons/bigquery.svg
+    name: "GCP BigQuery"
+    category: datastore
+    type: database
+    provider: gcp
+    description: "Serverless data warehouse"
+
+  - id: spanner
+    icon: icons/spanner.svg
+    name: "GCP Cloud Spanner"
+    category: datastore
+    type: database
+    provider: gcp
+    description: "Globally distributed relational database"
+
+  - id: datastore
+    icon: icons/datastore.svg
+    name: "GCP Datastore"
+    category: datastore
+    type: database
+    provider: gcp
+    description: "NoSQL document database (legacy mode)"
+
+  # STORAGE
+  - id: cloud-storage
+    icon: icons/cloud-storage.svg
+    name: "GCP Cloud Storage"
+    category: datastore
+    type: storage
+    provider: gcp
+    description: "Object storage service"
+
+  - id: filestore
+    icon: icons/filestore.svg
+    name: "GCP Filestore"
+    category: datastore
+    type: storage
+    provider: gcp
+    description: "Managed NFS file storage"
+
+  - id: persistent-disk
+    icon: icons/persistent-disk.svg
+    name: "GCP Persistent Disk"
+    category: datastore
+    type: storage
+    provider: gcp
+    description: "Block storage for VMs"
+
+  # CACHE
+  - id: memorystore-redis
+    icon: icons/memorystore-redis.svg
+    name: "GCP Memorystore (Redis)"
+    category: datastore
+    type: cache
+    provider: gcp
+    description: "Managed Redis in-memory cache"
+
+  - id: memorystore-memcached
+    icon: icons/memorystore-memcached.svg
+    name: "GCP Memorystore (Memcached)"
+    category: datastore
+    type: cache
+    provider: gcp
+    description: "Managed Memcached in-memory cache"
+
+  # COMPUTE
+  - id: cloud-functions
+    icon: icons/cloud-functions.svg
+    name: "GCP Cloud Functions"
+    category: process
+    type: compute
+    provider: gcp
+    description: "Serverless function execution"
+
+  - id: cloud-run
+    icon: icons/cloud-run.svg
+    name: "GCP Cloud Run"
+    category: process
+    type: compute
+    provider: gcp
+    description: "Serverless container platform"
+
+  - id: gke
+    icon: icons/gke.svg
+    name: "GCP GKE"
+    category: process
+    type: compute
+    provider: gcp
+    description: "Google Kubernetes Engine - managed Kubernetes"
+
+  - id: compute-engine
+    icon: icons/compute-engine.svg
+    name: "GCP Compute Engine"
+    category: process
+    type: compute
+    provider: gcp
+    description: "Virtual machine instances"
+
+  - id: app-engine
+    icon: icons/app-engine.svg
+    name: "GCP App Engine"
+    category: process
+    type: compute
+    provider: gcp
+    description: "PaaS for web applications"
+
+  - id: cloud-build
+    icon: icons/cloud-build.svg
+    name: "GCP Cloud Build"
+    category: process
+    type: compute
+    provider: gcp
+    description: "CI/CD build service"
+
+  # MESSAGING
+  - id: pubsub
+    icon: icons/pubsub.svg
+    name: "GCP Pub/Sub"
+    category: process
+    type: messaging
+    provider: gcp
+    description: "Messaging and event ingestion"
+
+  - id: cloud-tasks
+    icon: icons/cloud-tasks.svg
+    name: "GCP Cloud Tasks"
+    category: process
+    type: messaging
+    provider: gcp
+    description: "Asynchronous task execution"
+
+  - id: dataflow
+    icon: icons/dataflow.svg
+    name: "GCP Dataflow"
+    category: process
+    type: messaging
+    provider: gcp
+    description: "Stream and batch data processing"
+
+  # NETWORKING
+  - id: vpc
+    icon: icons/vpc.svg
+    name: "GCP VPC"
+    category: process
+    type: networking
+    provider: gcp
+    description: "Virtual Private Cloud network"
+
+  - id: subnet
+    icon: icons/subnet.svg
+    name: "GCP Subnet"
+    category: process
+    type: networking
+    provider: gcp
+    description: "Regional subnet within VPC"
+
+  - id: private-service-connect
+    icon: icons/private-service-connect.svg
+    name: "GCP Private Service Connect"
+    category: process
+    type: networking
+    provider: gcp
+    description: "Private connectivity to Google services"
+
+  - id: network-connectivity
+    icon: icons/network-connectivity.svg
+    name: "GCP Network Connectivity Center"
+    category: process
+    type: networking
+    provider: gcp
+    description: "Network hub for hybrid connectivity"
+
+  - id: cloud-load-balancing
+    icon: icons/cloud-load-balancing.svg
+    name: "GCP Cloud Load Balancing"
+    category: process
+    type: networking
+    provider: gcp
+    description: "Global and regional load balancing"
+
+  - id: cloud-cdn
+    icon: icons/cloud-cdn.svg
+    name: "GCP Cloud CDN"
+    category: process
+    type: networking
+    provider: gcp
+    description: "Content Delivery Network"
+
+  - id: cloud-dns
+    icon: icons/cloud-dns.svg
+    name: "GCP Cloud DNS"
+    category: process
+    type: networking
+    provider: gcp
+    description: "Managed DNS service"
+
+  - id: cloud-nat
+    icon: icons/cloud-nat.svg
+    name: "GCP Cloud NAT"
+    category: process
+    type: networking
+    provider: gcp
+    description: "Network Address Translation"
+
+  # SECURITY
+  - id: cloud-armor
+    icon: icons/cloud-armor.svg
+    name: "GCP Cloud Armor"
+    category: process
+    type: security
+    provider: gcp
+    description: "DDoS protection and WAF"
+
+  - id: cloud-firewall
+    icon: icons/cloud-firewall.svg
+    name: "GCP Cloud Firewall"
+    category: process
+    type: security
+    provider: gcp
+    description: "Network firewall rules"
+
+  - id: security-command-center
+    icon: icons/security-command-center.svg
+    name: "GCP Security Command Center"
+    category: process
+    type: security
+    provider: gcp
+    description: "Security and risk management"
+
+  - id: cloud-kms
+    icon: icons/cloud-kms.svg
+    name: "GCP Cloud KMS"
+    category: process
+    type: security
+    provider: gcp
+    description: "Key Management Service"
+
+  - id: secret-manager
+    icon: icons/secret-manager.svg
+    name: "GCP Secret Manager"
+    category: process
+    type: security
+    provider: gcp
+    description: "Secrets storage and management"
+
+  - id: cloud-hsm
+    icon: icons/cloud-hsm.svg
+    name: "GCP Cloud HSM"
+    category: process
+    type: security
+    provider: gcp
+    description: "Hardware Security Module"
+
+  - id: cloud-vpn
+    icon: icons/cloud-vpn.svg
+    name: "GCP Cloud VPN"
+    category: process
+    type: security
+    provider: gcp
+    description: "Site-to-site VPN connectivity"
+
+  - id: iap
+    icon: icons/iap.svg
+    name: "GCP Identity-Aware Proxy"
+    category: process
+    type: security
+    provider: gcp
+    description: "Zero-trust access to applications"
+
+  # AUTH / IDENTITY
+  - id: identity-platform
+    icon: icons/identity-platform.svg
+    name: "GCP Identity Platform"
+    category: process
+    type: auth
+    provider: gcp
+    description: "Customer identity management"
+
+  - id: iam
+    icon: icons/iam.svg
+    name: "GCP IAM"
+    category: process
+    type: auth
+    provider: gcp
+    description: "Identity and Access Management"
+
+  - id: workload-identity
+    icon: icons/workload-identity.svg
+    name: "GCP Workload Identity"
+    category: process
+    type: auth
+    provider: gcp
+    description: "Kubernetes workload identity federation"
+
+  # MONITORING
+  - id: cloud-monitoring
+    icon: icons/cloud-monitoring.svg
+    name: "GCP Cloud Monitoring"
+    category: process
+    type: monitoring
+    provider: gcp
+    description: "Infrastructure and application monitoring"
+
+  - id: cloud-logging
+    icon: icons/cloud-logging.svg
+    name: "GCP Cloud Logging"
+    category: process
+    type: monitoring
+    provider: gcp
+    description: "Log management and analysis"
+
+  - id: cloud-trace
+    icon: icons/cloud-trace.svg
+    name: "GCP Cloud Trace"
+    category: process
+    type: monitoring
+    provider: gcp
+    description: "Distributed tracing"
+
+  - id: cloud-profiler
+    icon: icons/cloud-profiler.svg
+    name: "GCP Cloud Profiler"
+    category: process
+    type: monitoring
+    provider: gcp
+    description: "Application performance profiling"
+
+  # API MANAGEMENT
+  - id: api-gateway
+    icon: icons/api-gateway.svg
+    name: "GCP API Gateway"
+    category: process
+    type: networking
+    provider: gcp
+    description: "Serverless API gateway"
+
+  - id: apigee
+    icon: icons/apigee.svg
+    name: "GCP Apigee"
+    category: process
+    type: networking
+    provider: gcp
+    description: "Full-featured API management platform"

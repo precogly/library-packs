@@ -1,0 +1,410 @@
+framework: soc2-2017
+
+mappings:
+  # CC6.1 - Logical access controls
+  - countermeasure: s3-bucket-policy
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: s3-block-public-access
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: lambda-least-privilege
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: lambda-vpc
+    requirements:
+      - "CC6.1"
+
+  # CC6.2 - User registration and authorization
+  - countermeasure: lambda-least-privilege
+    requirements:
+      - "CC6.2"
+
+  # CC7.2 - System monitoring
+  - countermeasure: s3-versioning
+    requirements:
+      - "CC7.2"
+
+  # AI / ML Countermeasures
+  # CC6.1 - Logical access controls
+  - countermeasure: rag-access-control
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: opensearch-access-policy
+    requirements:
+      - "CC6.1"
+
+  # CC6.2 - User registration and authorization
+  - countermeasure: cognito-mfa
+    requirements:
+      - "CC6.2"
+
+  - countermeasure: cognito-advanced-security
+    requirements:
+      - "CC6.2"
+
+  # CC7.2 - System monitoring
+  - countermeasure: bedrock-model-invocation-logging
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: cloudwatch-alarm
+    requirements:
+      - "CC7.2"
+
+  # ==========================================================================
+  # Batch 1: Foundational Infrastructure
+  # ==========================================================================
+
+  # CC6.1 - Logical access controls
+  - countermeasure: iam-least-privilege
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: iam-permission-boundaries
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: kms-restrictive-key-policy
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: vpc-restrictive-security-groups
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: vpc-private-subnets
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: ec2-least-privilege-profile
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: ec2-no-public-ip
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: vpc-network-segmentation
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: rds-no-public-access
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: rds-snapshot-private
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: rds-iam-authentication
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: cloudtrail-log-bucket-security
+    requirements:
+      - "CC6.1"
+
+  # CC6.2 - User registration and authorization
+  - countermeasure: iam-mfa-enforcement
+    requirements:
+      - "CC6.2"
+
+  - countermeasure: iam-root-protection
+    requirements:
+      - "CC6.2"
+
+  - countermeasure: iam-access-key-rotation
+    requirements:
+      - "CC6.2"
+
+  - countermeasure: ec2-least-privilege-profile
+    requirements:
+      - "CC6.2"
+
+  # CC7.2 - System monitoring
+  - countermeasure: iam-access-analyzer
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: iam-credential-report
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: kms-key-usage-logging
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: vpc-flow-logs
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: elb-access-logging
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: rds-audit-logging
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: cloudtrail-multi-region
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: cloudtrail-cloudwatch-integration
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: cloudtrail-log-validation
+    requirements:
+      - "CC7.2"
+
+  # ==========================================================================
+  # Batch 2: Containers, Secrets, Edge, DNS
+  # ==========================================================================
+
+  # CC6.1 — Logical access controls
+  - countermeasure: ecs-no-privileged-containers
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: ecs-no-public-ip
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: eks-private-endpoint
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: eks-rbac-least-privilege
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: ecr-restrictive-policy
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: secrets-manager-resource-policy
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: secrets-manager-cmk-encryption
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: cloudfront-origin-access-control
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: route53-transfer-lock
+    requirements:
+      - "CC6.1"
+
+  # CC6.2 — User registration and authorization
+  - countermeasure: eks-rbac-least-privilege
+    requirements:
+      - "CC6.2"
+
+  - countermeasure: secrets-manager-rotation
+    requirements:
+      - "CC6.2"
+
+  # CC7.2 — System monitoring
+  - countermeasure: ecs-logging-enabled
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: eks-audit-logging
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: ecr-image-scanning
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: cloudfront-access-logging
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: route53-query-logging
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: secrets-manager-deletion-protection
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: route53-health-checks
+    requirements:
+      - "CC7.2"
+
+  # ==========================================================================
+  # Batch 3: Integration, Events, DevOps, Detection, Data, AI
+  # ==========================================================================
+
+  # CC6.1 - Logical access controls
+  - countermeasure: sns-topic-policy
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: eventbridge-bus-policy
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: appsync-authorization
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: ebs-snapshot-private
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: ebs-snapshot-access-control
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: ebs-direct-api-restriction
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: stepfunctions-least-privilege-role
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: cloudformation-least-privilege-role
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: codebuild-least-privilege-role
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: beanstalk-least-privilege-profile
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: ssm-session-manager-controls
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: ssm-run-command-restrictions
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: beanstalk-private-environment
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: elasticache-auth-token
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: elasticache-private-subnet
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: redshift-no-public-access
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: redshift-spectrum-least-privilege
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: sagemaker-no-direct-internet
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: sagemaker-endpoint-auth
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: bedrock-agent-least-privilege
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: bedrock-agent-role-restriction
+    requirements:
+      - "CC6.1"
+
+  - countermeasure: bedrock-kb-access-control
+    requirements:
+      - "CC6.1"
+
+  # CC6.2 - User registration and authorization
+  - countermeasure: appsync-authorization
+    requirements:
+      - "CC6.2"
+
+  - countermeasure: elasticache-auth-token
+    requirements:
+      - "CC6.2"
+
+  - countermeasure: sagemaker-endpoint-auth
+    requirements:
+      - "CC6.2"
+
+  # CC7.2 - System monitoring
+  - countermeasure: sns-access-logging
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: eventbridge-dlq
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: stepfunctions-execution-logging
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: appsync-logging
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: acm-certificate-transparency
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: guardduty-enable-all-regions
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: guardduty-automated-response
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: guardduty-full-protection
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: config-enable-all-regions
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: config-conformance-packs
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: cloudformation-drift-detection
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: redshift-audit-logging
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: security-hub-enabled
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: security-hub-automated-response
+    requirements:
+      - "CC7.2"
+
+  - countermeasure: security-hub-auto-enable
+    requirements:
+      - "CC7.2"

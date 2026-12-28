@@ -5,8 +5,3 @@ pack:
   description: OWASP Top 10 risks for Large Language Model applications (2025 edition)
   pack_type: taxonomy
   author: Precogly
-  tags:
-  - owasp
-  - llm
-  - genai
-  - top-10

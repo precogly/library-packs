@@ -8,7 +8,7 @@ body:
     attributes:
       label: Pack
       description: The pack slug or folder.
-      placeholder: "threat-libraries/aws"
+      placeholder: "component-libraries/aws"
     validations:
       required: true
   - type: input

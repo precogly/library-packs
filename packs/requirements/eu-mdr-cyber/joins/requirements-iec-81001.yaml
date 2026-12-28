@@ -1,0 +1,12 @@
+framework: iec-81001-2021
+source_framework: eu-mdr-2017
+
+mappings:
+  - requirement: "Annex-I-17.1"
+    entries:
+      - "5.2"
+      - "6.1"
+
+  - requirement: "Annex-I-17.2"
+    entries:
+      - "6.1"

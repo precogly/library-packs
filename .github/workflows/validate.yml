@@ -16,14 +16,12 @@ env:
   # change in the app cannot change this repo's merge gate without a deliberate
   # edit here. Pinned by commit rather than tag name, because a tag can be moved.
   # Raise it with each app release, so packs are checked against what users run.
-  #
-  # TODO(owner): PLACEHOLDER. Set this to a v0.6.0 commit of precogly/precogly
-  # once the app branch is pushed. The value below is still v0.5.0.
-  PRECOGLY_REF: bbec1b2a287b822109cb8d89f5948f9a04bc558a # v0.5.0
+  PRECOGLY_REF: 3d5fdb402c20df5c2964a425d676239b0fabeacb # v0.6.0 branch, 2026-12-28
 
 jobs:
   # Safety and layout checks that need no app: file types, symlinks, SVG
-  # content, sizes, folder layout, slugs, framework kinds and no pack.version.
+  # content, sizes, folder per pack type, slugs, links, framework kinds and no
+  # pack.version.
   files:
     runs-on: ubuntu-latest
     steps:
@@ -82,32 +80,40 @@ jobs:
           version: '0.9.13'
           enable-cache: false
       # The app requires pack.version, which only a built archive has. Validate
-      # what a release would ship: build one and unpack it as packs/<category>/.
+      # what a release would ship: build one and unpack it as packs/<folder>/.
       - name: Build the packs to validate
         if: steps.scope.outputs.run == 'true'
         working-directory: packs-repo
         run: |
           uv run tools/build_release.py --tag v0000.00.00.0 --packs-dir packs --output-dir "$RUNNER_TEMP/dist"
           for archive in "$RUNNER_TEMP"/dist/*.tar.gz; do
-            category=$(basename "$archive")
-            category=${category%%__*}
-            mkdir -p "$RUNNER_TEMP/built/packs/$category"
-            tar -xzf "$archive" -C "$RUNNER_TEMP/built/packs/$category"
+            folder=$(basename "$archive")
+            folder=${folder%%__*}
+            mkdir -p "$RUNNER_TEMP/built/packs/$folder"
+            tar -xzf "$archive" -C "$RUNNER_TEMP/built/packs/$folder"
           done
       - name: Start the database
         if: steps.scope.outputs.run == 'true'
         working-directory: app
-        run: docker compose up -d db
+        run: docker compose -f docker-compose.dev.yml up -d db
+      # The development compose file: the normal image has no test tools.
       # LIBRARIES_PATH is the folder above packs/ because the app appends packs/.
       # The mount is read-only: validation and import never write to the packs.
       - name: Validate and import every pack
         if: steps.scope.outputs.run == 'true'
         working-directory: app
-        run: >-
-          docker compose run --rm
-          -e LIBRARIES_PATH=/packs-under-test
-          -v "$RUNNER_TEMP/built:/packs-under-test:ro"
-          backend python -m pytest apps/packs/test_shipped_packs_validate.py
+        run: |
+          in_app() {
+            docker compose -f docker-compose.dev.yml run --rm -T \
+              -e LIBRARIES_PATH=/packs-under-test \
+              -v "$RUNNER_TEMP/built:/packs-under-test:ro" \
+              backend "$@"
+          }
+          # The test checks whatever packs it finds, so make sure it finds these.
+          built=$(ls "$RUNNER_TEMP"/dist/*.tar.gz | wc -l)
+          seen=$(in_app find /packs-under-test/packs -name pack.yaml | wc -l)
+          test "$seen" -eq "$built"
+          in_app python -m pytest apps/packs/test_shipped_packs_validate.py
       - if: failure() && steps.scope.outputs.run == 'true'
         working-directory: app
-        run: docker compose logs db
+        run: docker compose -f docker-compose.dev.yml logs db

@@ -1,0 +1,25 @@
+pack:
+  schema_version: 1
+  slug: gdpr
+  name: GDPR
+  pack_type: requirements
+  author: Precogly
+  description: General Data Protection Regulation, the EU privacy and data protection law
+frameworks:
+- slug: gdpr-2018
+  kind: regulation
+  name: GDPR
+  version: '2018'
+  issuer: European Union
+  description: General Data Protection Regulation
+  requirements:
+  - section_code: Art. 5
+    description: Principles relating to processing of personal data
+  - section_code: Art. 25
+    description: Data protection by design and by default
+  - section_code: Art. 32
+    description: Security of processing
+  - section_code: Art. 33
+    description: Notification of a personal data breach to the supervisory authority
+  - section_code: Art. 34
+    description: Communication of a personal data breach to the data subject

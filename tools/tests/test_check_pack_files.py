@@ -21,7 +21,7 @@ def problems_for(packs_dir: Path) -> list[str]:
 
 
 def test_a_clean_tree_passes(packs_dir: Path):
-    pack_dir = write_pack(packs_dir, "threat-libraries", "aws")
+    pack_dir = write_pack(packs_dir, "component-libraries", "aws")
     (pack_dir / "icons").mkdir()
     (pack_dir / "icons" / "s3.svg").write_text(GOOD_SVG)
     (pack_dir / "README.md").write_text("# AWS\n")
@@ -116,7 +116,7 @@ def test_a_pack_over_the_size_limit_fails(packs_dir: Path):
     ],
 )
 def test_unsafe_svg_fails(packs_dir: Path, svg_text: str, expected_fragment: str):
-    pack_dir = write_pack(packs_dir, "threat-libraries", "aws")
+    pack_dir = write_pack(packs_dir, "component-libraries", "aws")
     (pack_dir / "icon.svg").write_text(svg_text)
     problems = problems_for(packs_dir)
     assert problems, svg_text
@@ -136,14 +136,14 @@ def test_unsafe_svg_fails(packs_dir: Path, svg_text: str, expected_fragment: str
     ],
 )
 def test_safe_svg_passes(packs_dir: Path, svg_text: str):
-    pack_dir = write_pack(packs_dir, "threat-libraries", "aws")
+    pack_dir = write_pack(packs_dir, "component-libraries", "aws")
     (pack_dir / "icon.svg").write_text(svg_text)
     assert problems_for(packs_dir) == []
 
 
 @pytest.mark.parametrize(
     "pack_location",
-    [("aws",), ("threat-libraries", "cloud", "aws")],
+    [("aws",), ("component-libraries", "cloud", "aws")],
 )
 def test_a_pack_at_the_wrong_depth_fails(packs_dir: Path, pack_location: tuple[str, ...]):
     pack_dir = packs_dir.joinpath(*pack_location)
@@ -151,11 +151,11 @@ def test_a_pack_at_the_wrong_depth_fails(packs_dir: Path, pack_location: tuple[s
     (pack_dir / "pack.yaml").write_text("pack:\n  slug: aws\n  version: 1.0.0\n")
     problems = problems_for(packs_dir)
     assert len(problems) == 1
-    assert "packs/<category>/<slug>/pack.yaml" in problems[0]
+    assert "packs/<folder>/<slug>/pack.yaml" in problems[0]
 
 
 def test_a_slug_that_differs_from_the_folder_fails(packs_dir: Path):
-    write_pack(packs_dir, "threat-libraries", "aws", pack_slug="amazon")
+    write_pack(packs_dir, "component-libraries", "aws", pack_slug="amazon")
     problems = problems_for(packs_dir)
     assert len(problems) == 1
     assert "differs from the folder name" in problems[0]
@@ -163,16 +163,16 @@ def test_a_slug_that_differs_from_the_folder_fails(packs_dir: Path):
 
 def test_two_packs_with_one_slug_fail(packs_dir: Path):
     write_pack(packs_dir, "taxonomies", "stride-taxonomy")
-    write_pack(packs_dir, "worksheets", "stride-taxonomy")
+    write_pack(packs_dir, "component-libraries", "stride-taxonomy")
     problems = problems_for(packs_dir)
     assert len(problems) == 1
     assert "share the slug 'stride-taxonomy'" in problems[0]
     assert "taxonomies/stride-taxonomy" in problems[0]
-    assert "worksheets/stride-taxonomy" in problems[0]
+    assert "component-libraries/stride-taxonomy" in problems[0]
 
 
 def test_a_demo_slug_is_reserved(packs_dir: Path):
-    write_pack(packs_dir, "threat-libraries", "demo-aws")
+    write_pack(packs_dir, "component-libraries", "demo-aws")
     problems = problems_for(packs_dir)
     assert len(problems) == 1
     assert "reserved" in problems[0]
@@ -188,12 +188,12 @@ def framework_lines(kind: str) -> str:
 
 @pytest.mark.parametrize("kind", FRAMEWORK_KINDS)
 def test_a_known_framework_kind_passes(packs_dir: Path, kind: str):
-    write_pack(packs_dir, "standards", "cra", extra_pack_lines=framework_lines(kind))
+    write_pack(packs_dir, "requirements", "cra", extra_pack_lines=framework_lines(kind))
     assert problems_for(packs_dir) == []
 
 
 def test_an_unknown_framework_kind_fails(packs_dir: Path):
-    write_pack(packs_dir, "standards", "cra", extra_pack_lines=framework_lines("law"))
+    write_pack(packs_dir, "requirements", "cra", extra_pack_lines=framework_lines("law"))
     problems = problems_for(packs_dir)
     assert len(problems) == 1
     assert "'law'" in problems[0]
@@ -217,3 +217,64 @@ def test_an_uploaded_pack_needs_a_date_version(
     write_pack(packs_dir, "taxonomies", "cwe", version=version)
     exit_status = main(["--packs-dir", str(packs_dir), "--uploaded"])
     assert exit_status == (0 if passes else 1)
+
+
+@pytest.mark.parametrize(
+    ("folder", "pack_type", "expected_fragment"),
+    [
+        ("taxonomies", "components", "belongs in component-libraries/"),
+        ("standards", "requirements", "belongs in requirements/"),
+        ("component-libraries", "full", "is not one of"),
+    ],
+)
+def test_a_pack_sits_in_the_folder_of_its_type(
+    packs_dir: Path, folder: str, pack_type: str, expected_fragment: str
+):
+    write_pack(packs_dir, folder, "some-pack", pack_type=pack_type)
+    problems = problems_for(packs_dir)
+    assert len(problems) == 1
+    assert expected_fragment in problems[0]
+
+
+def write_linked_packs(packs_dir: Path, aws_lines: str) -> None:
+    """AWS with a join to STRIDE, whose taxonomy slug differs from its pack's."""
+    stride_dir = write_pack(packs_dir, "taxonomies", "stride-taxonomy")
+    (stride_dir / "taxonomy.yaml").write_text("taxonomies:\n  - slug: stride\n    entries: []\n")
+    write_pack(packs_dir, "taxonomies", "cwe")
+    aws_dir = write_pack(packs_dir, "component-libraries", "aws", extra_pack_lines=aws_lines)
+    (aws_dir / "joins").mkdir()
+    (aws_dir / "joins" / "threats-stride.yaml").write_text("taxonomy: stride\nmappings: []\n")
+
+
+@pytest.mark.parametrize(
+    ("aws_lines", "expected_fragment"),
+    [
+        ("  links_to: [taxonomies/stride-taxonomy]\n", None),
+        ("", "joins/ points at 'stride-taxonomy'"),
+        ("  links_to: [stride-taxonomy, cwe]\n", "links_to names 'cwe', but no join file does"),
+        (
+            "  links_to: [stride-taxonomy]\n  depends_on: [taxonomies/cwe]\n",
+            "a taxonomy or requirement pack goes in links_to",
+        ),
+        ("  links_to: [stride-taxonomy]\n  depends_on: [ai]\n", "'ai', which is not here"),
+    ],
+)
+def test_links_to_matches_the_join_files(
+    packs_dir: Path, aws_lines: str, expected_fragment: str | None
+):
+    write_linked_packs(packs_dir, aws_lines)
+    problems = problems_for(packs_dir)
+    if expected_fragment is None:
+        assert problems == []
+    else:
+        assert len(problems) == 1
+        assert expected_fragment in problems[0]
+
+
+def test_a_join_to_something_no_pack_holds_fails(packs_dir: Path):
+    write_linked_packs(packs_dir, "  links_to: [stride-taxonomy]\n")
+    join_path = packs_dir / "component-libraries" / "aws" / "joins" / "countermeasures-x.yaml"
+    join_path.write_text("framework: no-such-set\nmappings: []\n")
+    problems = problems_for(packs_dir)
+    assert len(problems) == 1
+    assert "no pack here holds the framework 'no-such-set'" in problems[0]

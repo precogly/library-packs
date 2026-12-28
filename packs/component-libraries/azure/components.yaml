@@ -1,0 +1,371 @@
+# Azure Components
+components:
+  # DATABASES
+  - id: sql-database
+    icon: icons/sql-database.svg
+    name: "Azure SQL Database"
+    category: datastore
+    type: database
+    provider: azure
+    description: "Managed SQL Server database service"
+
+  - id: cosmosdb
+    icon: icons/cosmosdb.svg
+    name: "Azure Cosmos DB"
+    category: datastore
+    type: database
+    provider: azure
+    description: "Globally distributed multi-model database"
+
+  - id: postgresql
+    icon: icons/postgresql.svg
+    name: "Azure Database for PostgreSQL"
+    category: datastore
+    type: database
+    provider: azure
+    description: "Managed PostgreSQL database service"
+
+  - id: mysql
+    icon: icons/mysql.svg
+    name: "Azure Database for MySQL"
+    category: datastore
+    type: database
+    provider: azure
+    description: "Managed MySQL database service"
+
+  - id: synapse
+    icon: icons/synapse.svg
+    name: "Azure Synapse Analytics"
+    category: datastore
+    type: database
+    provider: azure
+    description: "Analytics and data warehouse service"
+
+  # STORAGE
+  - id: blob-storage
+    icon: icons/blob-storage.svg
+    name: "Azure Blob Storage"
+    category: datastore
+    type: storage
+    provider: azure
+    description: "Object storage for unstructured data"
+
+  - id: files
+    icon: icons/files.svg
+    name: "Azure Files"
+    category: datastore
+    type: storage
+    provider: azure
+    description: "Managed file shares (SMB/NFS)"
+
+  - id: data-lake
+    icon: icons/data-lake.svg
+    name: "Azure Data Lake Storage"
+    category: datastore
+    type: storage
+    provider: azure
+    description: "Big data analytics storage"
+
+  - id: queue-storage
+    icon: icons/queue-storage.svg
+    name: "Azure Queue Storage"
+    category: datastore
+    type: storage
+    provider: azure
+    description: "Message queue storage service"
+
+  # CACHE
+  - id: cache-redis
+    icon: icons/cache-redis.svg
+    name: "Azure Cache for Redis"
+    category: datastore
+    type: cache
+    provider: azure
+    description: "Managed Redis in-memory cache"
+
+  # COMPUTE
+  - id: functions
+    icon: icons/functions.svg
+    name: "Azure Functions"
+    category: process
+    type: compute
+    provider: azure
+    description: "Serverless function execution"
+
+  - id: aks
+    icon: icons/aks.svg
+    name: "Azure AKS"
+    category: process
+    type: compute
+    provider: azure
+    description: "Azure Kubernetes Service - managed Kubernetes"
+
+  - id: app-service
+    icon: icons/app-service.svg
+    name: "Azure App Service"
+    category: process
+    type: compute
+    provider: azure
+    description: "PaaS for web apps and APIs"
+
+  - id: container-apps
+    icon: icons/container-apps.svg
+    name: "Azure Container Apps"
+    category: process
+    type: compute
+    provider: azure
+    description: "Serverless container platform"
+
+  - id: container-instances
+    icon: icons/container-instances.svg
+    name: "Azure Container Instances"
+    category: process
+    type: compute
+    provider: azure
+    description: "Run containers without managing servers"
+
+  - id: virtual-machines
+    icon: icons/virtual-machines.svg
+    name: "Azure Virtual Machines"
+    category: process
+    type: compute
+    provider: azure
+    description: "IaaS virtual servers"
+
+  - id: batch
+    icon: icons/batch.svg
+    name: "Azure Batch"
+    category: process
+    type: compute
+    provider: azure
+    description: "Large-scale parallel batch processing"
+
+  # MESSAGING
+  - id: service-bus
+    icon: icons/service-bus.svg
+    name: "Azure Service Bus"
+    category: process
+    type: messaging
+    provider: azure
+    description: "Enterprise message broker"
+
+  - id: event-hubs
+    icon: icons/event-hubs.svg
+    name: "Azure Event Hubs"
+    category: process
+    type: messaging
+    provider: azure
+    description: "Big data streaming platform"
+
+  - id: event-grid
+    icon: icons/event-grid.svg
+    name: "Azure Event Grid"
+    category: process
+    type: messaging
+    provider: azure
+    description: "Event routing service"
+
+  # NETWORKING
+  - id: vnet
+    icon: icons/vnet.svg
+    name: "Azure Virtual Network"
+    category: process
+    type: networking
+    provider: azure
+    description: "Isolated virtual network"
+
+  - id: subnet
+    icon: icons/subnet.svg
+    name: "Azure Subnet"
+    category: process
+    type: networking
+    provider: azure
+    description: "Network subnet within VNet"
+
+  - id: private-endpoint
+    icon: icons/private-endpoint.svg
+    name: "Azure Private Endpoint"
+    category: process
+    type: networking
+    provider: azure
+    description: "Private connectivity to Azure services"
+
+  - id: virtual-wan
+    icon: icons/virtual-wan.svg
+    name: "Azure Virtual WAN"
+    category: process
+    type: networking
+    provider: azure
+    description: "Network transit hub"
+
+  - id: application-gateway
+    icon: icons/application-gateway.svg
+    name: "Azure Application Gateway"
+    category: process
+    type: networking
+    provider: azure
+    description: "Layer 7 load balancer with WAF"
+
+  - id: front-door
+    icon: icons/front-door.svg
+    name: "Azure Front Door"
+    category: process
+    type: networking
+    provider: azure
+    description: "Global load balancer and CDN"
+
+  - id: load-balancer
+    icon: icons/load-balancer.svg
+    name: "Azure Load Balancer"
+    category: process
+    type: networking
+    provider: azure
+    description: "Layer 4 load balancer"
+
+  - id: traffic-manager
+    icon: icons/traffic-manager.svg
+    name: "Azure Traffic Manager"
+    category: process
+    type: networking
+    provider: azure
+    description: "DNS-based traffic routing"
+
+  - id: dns
+    icon: icons/dns.svg
+    name: "Azure DNS"
+    category: process
+    type: networking
+    provider: azure
+    description: "DNS hosting service"
+
+  # SECURITY
+  - id: waf
+    icon: icons/waf.svg
+    name: "Azure WAF"
+    category: process
+    type: security
+    provider: azure
+    description: "Web Application Firewall"
+
+  - id: ddos-protection
+    icon: icons/ddos-protection.svg
+    name: "Azure DDoS Protection"
+    category: process
+    type: security
+    provider: azure
+    description: "DDoS attack mitigation"
+
+  - id: firewall
+    icon: icons/firewall.svg
+    name: "Azure Firewall"
+    category: process
+    type: security
+    provider: azure
+    description: "Cloud-native network firewall"
+
+  - id: defender
+    icon: icons/defender.svg
+    name: "Microsoft Defender for Cloud"
+    category: process
+    type: security
+    provider: azure
+    description: "Cloud security posture management"
+
+  - id: sentinel
+    icon: icons/sentinel.svg
+    name: "Microsoft Sentinel"
+    category: process
+    type: security
+    provider: azure
+    description: "Cloud-native SIEM and SOAR"
+
+  - id: key-vault
+    icon: icons/key-vault.svg
+    name: "Azure Key Vault"
+    category: process
+    type: security
+    provider: azure
+    description: "Secrets, keys, and certificate management"
+
+  - id: dedicated-hsm
+    icon: icons/dedicated-hsm.svg
+    name: "Azure Dedicated HSM"
+    category: process
+    type: security
+    provider: azure
+    description: "Hardware Security Module"
+
+  - id: bastion
+    icon: icons/bastion.svg
+    name: "Azure Bastion"
+    category: process
+    type: security
+    provider: azure
+    description: "Secure RDP/SSH access to VMs"
+
+  - id: vpn-gateway
+    icon: icons/vpn-gateway.svg
+    name: "Azure VPN Gateway"
+    category: process
+    type: security
+    provider: azure
+    description: "Site-to-site and point-to-site VPN"
+
+  # AUTH / IDENTITY
+  - id: active-directory
+    icon: icons/active-directory.svg
+    name: "Microsoft Entra ID"
+    category: process
+    type: auth
+    provider: azure
+    description: "Cloud identity and access management (formerly Azure AD)"
+
+  - id: ad-b2c
+    icon: icons/ad-b2c.svg
+    name: "Azure AD B2C"
+    category: process
+    type: auth
+    provider: azure
+    description: "Customer identity management"
+
+  - id: managed-identity
+    icon: icons/managed-identity.svg
+    name: "Azure Managed Identity"
+    category: process
+    type: auth
+    provider: azure
+    description: "Automatic credential management for Azure resources"
+
+  # MONITORING
+  - id: monitor
+    icon: icons/monitor.svg
+    name: "Azure Monitor"
+    category: process
+    type: monitoring
+    provider: azure
+    description: "Full-stack monitoring service"
+
+  - id: app-insights
+    icon: icons/app-insights.svg
+    name: "Azure Application Insights"
+    category: process
+    type: monitoring
+    provider: azure
+    description: "Application performance monitoring"
+
+  - id: log-analytics
+    icon: icons/log-analytics.svg
+    name: "Azure Log Analytics"
+    category: process
+    type: monitoring
+    provider: azure
+    description: "Log collection and analysis"
+
+  # API MANAGEMENT
+  - id: api-management
+    icon: icons/api-management.svg
+    name: "Azure API Management"
+    category: process
+    type: networking
+    provider: azure
+    description: "API gateway and developer portal"

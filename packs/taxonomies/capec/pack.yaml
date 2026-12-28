@@ -10,7 +10,3 @@ pack:
     selection rule.
   pack_type: taxonomy
   author: Precogly
-  tags:
-  - capec
-  - attack-patterns
-  - mitre

@@ -1,0 +1,19 @@
+pack:
+  schema_version: 1
+  slug: bci-mini
+  name: BCI Mini
+  pack_type: components
+  description: |
+    A minimal Brain-Computer Interface pack for threat modeling BCI systems.
+    Includes neural signal acquisition, signal processing, decoder engine,
+    stimulation controller, and cloud analytics components with STRIDE-based threats.
+    For neurotech, healthcare and other medical device teams.
+  author: Precogly
+  links_to:
+  - taxonomies/capec
+  - taxonomies/cwe
+  - taxonomies/mitre-attack
+  - taxonomies/stride-taxonomy
+  - requirements/fda-premarket
+  - requirements/hipaa-security
+  - requirements/iec-81001

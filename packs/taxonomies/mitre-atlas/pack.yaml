@@ -6,8 +6,3 @@ pack:
     tactics and techniques covering adversary behaviors that target AI/ML systems.
   pack_type: taxonomy
   author: Precogly
-  tags:
-  - mitre-atlas
-  - adversarial-ml
-  - ai-security
-  - mitre

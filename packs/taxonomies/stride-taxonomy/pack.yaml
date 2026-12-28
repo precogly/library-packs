@@ -5,6 +5,3 @@ pack:
   description: Microsoft STRIDE threat classification model
   pack_type: taxonomy
   author: Precogly
-  tags:
-  - stride
-  - threat-classification

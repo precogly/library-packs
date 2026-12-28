@@ -1,0 +1,16 @@
+framework: iso-14971-2019
+source_framework: iec-81001-2021
+
+mappings:
+  - requirement: "5.2"
+    entries:
+      - "4.1"
+      - "5.1"
+
+  - requirement: "5.3"
+    entries:
+      - "5.1"
+
+  - requirement: "7.1"
+    entries:
+      - "6.1"

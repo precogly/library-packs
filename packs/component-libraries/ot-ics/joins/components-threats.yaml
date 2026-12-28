@@ -1,0 +1,123 @@
+mappings:
+  - component: plc
+    threats:
+      - threat: plc-firmware-manipulation
+      - threat: plc-logic-tampering
+      - threat: plc-unauthorized-access
+      - threat: ot-protocol-mitm
+        applies_to: flow
+        flow_types: [data, message, control]
+      - threat: ot-unencrypted-traffic
+        applies_to: flow
+        flow_types: [data, message, control]
+      - threat: ot-command-replay
+        applies_to: flow
+        flow_types: [data, message, control]
+
+  - component: rtu
+    threats:
+      - threat: rtu-protocol-exploit
+      - threat: rtu-spoofed-commands
+      - threat: ot-protocol-mitm
+        applies_to: flow
+        flow_types: [data, message, control]
+      - threat: ot-unencrypted-traffic
+        applies_to: flow
+        flow_types: [data, message, control]
+      - threat: ot-command-replay
+        applies_to: flow
+        flow_types: [data, message, control]
+
+  - component: scada-server
+    threats:
+      - threat: scada-unauthorized-access
+      - threat: scada-command-injection
+      - threat: scada-data-manipulation
+      - threat: ot-protocol-mitm
+        applies_to: flow
+        flow_types: [data, message, control]
+      - threat: ot-unencrypted-traffic
+        applies_to: flow
+        flow_types: [data, message, control]
+
+  - component: hmi
+    threats:
+      - threat: hmi-unauthorized-access
+      - threat: hmi-display-manipulation
+      - threat: ot-unencrypted-traffic
+        applies_to: flow
+        flow_types: [data, message, control]
+
+  - component: historian
+    threats:
+      - threat: historian-data-tampering
+      - threat: historian-data-exfiltration
+      - threat: ot-unencrypted-traffic
+        applies_to: flow
+        flow_types: [data, message, control]
+
+  - component: dcs-controller
+    threats:
+      - threat: dcs-config-manipulation
+      - threat: dcs-controller-disruption
+      - threat: ot-protocol-mitm
+        applies_to: flow
+        flow_types: [data, message, control]
+      - threat: ot-unencrypted-traffic
+        applies_to: flow
+        flow_types: [data, message, control]
+      - threat: ot-command-replay
+        applies_to: flow
+        flow_types: [data, message, control]
+
+  - component: engineering-workstation
+    threats:
+      - threat: ews-compromise
+      - threat: ews-rogue-project
+      - threat: it-ot-lateral-movement
+        applies_to: flow
+        flow_types: [data, message]
+
+  - component: sis
+    threats:
+      - threat: sis-bypass
+      - threat: sis-false-trip
+      - threat: ot-protocol-mitm
+        applies_to: flow
+        flow_types: [data, message, control]
+
+  - component: industrial-firewall
+    threats:
+      - threat: firewall-bypass
+      - threat: firewall-misconfiguration
+      - threat: it-ot-lateral-movement
+        applies_to: flow
+        flow_types: [data, message]
+
+  - component: opc-ua-gateway
+    threats:
+      - threat: opcua-auth-bypass
+      - threat: opcua-data-interception
+        applies_to: both
+        flow_types: [data, message, event]
+      - threat: it-ot-lateral-movement
+        applies_to: flow
+        flow_types: [data, message]
+
+  - component: field-sensor
+    threats:
+      - threat: sensor-spoofing
+      - threat: sensor-physical-tampering
+      - threat: ot-unencrypted-traffic
+        applies_to: flow
+        flow_types: [data, message, signal]
+
+  - component: actuator
+    threats:
+      - threat: rtu-spoofed-commands
+        applies_to: flow
+        flow_types: [control, signal]
+      - threat: sensor-physical-tampering
+      - threat: ot-command-replay
+        applies_to: flow
+        flow_types: [control, signal]

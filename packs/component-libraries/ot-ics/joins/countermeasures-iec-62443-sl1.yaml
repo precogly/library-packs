@@ -1,0 +1,105 @@
+framework: iec-62443-sl1
+
+mappings:
+  # FR 1 - Identification and Authentication Control
+  - countermeasure: ot-rbac
+    requirements:
+      - "SR 1.1"
+      - "SR 1.3"
+
+  - countermeasure: plc-access-protection
+    requirements:
+      - "SR 1.2"
+
+  - countermeasure: mfa-remote-access
+    requirements:
+      - "SR 1.1"
+
+  - countermeasure: command-authentication
+    requirements:
+      - "SR 1.2"
+
+  # FR 2 - Use Control
+  - countermeasure: physical-access-control
+    requirements:
+      - "SR 2.1"
+      - "SR 2.5"
+
+  - countermeasure: audit-logging
+    requirements:
+      - "SR 2.8"
+      - "SR 2.9"
+
+  # FR 3 - System Integrity
+  - countermeasure: encrypted-protocols
+    requirements:
+      - "SR 3.1"
+
+  - countermeasure: patch-management
+    requirements:
+      - "SR 3.2"
+
+  - countermeasure: ids-ips-ot
+    requirements:
+      - "SR 3.2"
+
+  - countermeasure: firmware-validation
+    requirements:
+      - "SR 3.4"
+
+  - countermeasure: deep-packet-inspection
+    requirements:
+      - "SR 3.5"
+
+  # FR 4 - Data Confidentiality
+  - countermeasure: network-segmentation
+    requirements:
+      - "SR 4.1"
+
+  - countermeasure: industrial-dmz
+    requirements:
+      - "SR 4.1"
+
+  # FR 5 - Restricted Data Flow
+  - countermeasure: network-segmentation
+    requirements:
+      - "SR 5.1"
+      - "SR 5.2"
+
+  - countermeasure: industrial-dmz
+    requirements:
+      - "SR 5.1"
+      - "SR 5.2"
+
+  - countermeasure: deep-packet-inspection
+    requirements:
+      - "SR 5.2"
+
+  # FR 6 - Timely Response to Events
+  - countermeasure: audit-logging
+    requirements:
+      - "SR 6.1"
+
+  # FR 7 - Resource Availability
+  - countermeasure: ids-ips-ot
+    requirements:
+      - "SR 7.1"
+
+  - countermeasure: sis-independence
+    requirements:
+      - "SR 7.1"
+      - "SR 7.7"
+
+  - countermeasure: asset-inventory
+    requirements:
+      - "SR 7.2"
+      - "SR 7.6"
+
+  - countermeasure: configuration-backup
+    requirements:
+      - "SR 7.3"
+      - "SR 7.4"
+
+  - countermeasure: emergency-procedures
+    requirements:
+      - "SR 7.4"

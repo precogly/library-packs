@@ -1,0 +1,369 @@
+mappings:
+  - component: s3
+    threats:
+      - threat: s3-public-exposure
+      - threat: s3-data-tampering
+      - threat: s3-deletion
+      - threat: dataflow-eavesdropping
+        applies_to: flow
+      - threat: dataflow-mitm
+        applies_to: flow
+  - component: lambda
+    threats:
+      - threat: lambda-injection
+      - threat: lambda-privilege-escalation
+      - threat: lambda-secret-exposure
+      - threat: lambda-dos
+      - threat: dataflow-injection
+        applies_to: flow
+      - threat: dataflow-replay-attack
+        applies_to: flow
+  - component: api-gateway
+    threats:
+      - threat: apigw-unauthorized-access
+      - threat: apigw-injection
+        applies_to: both
+      - threat: apigw-rate-limit-bypass
+      - threat: apigw-logging-gap
+      - threat: dataflow-mitm
+        applies_to: flow
+      - threat: dataflow-eavesdropping
+        applies_to: flow
+      - threat: dataflow-replay-attack
+        applies_to: flow
+  - component: dynamodb
+    threats:
+      - threat: dynamodb-unauthorized-access
+      - threat: dynamodb-injection
+      - threat: dynamodb-capacity-exhaustion
+      - threat: dataflow-eavesdropping
+        applies_to: flow
+  - component: sqs
+    threats:
+      - threat: sqs-message-tampering
+        applies_to: both
+      - threat: sqs-message-injection
+        applies_to: both
+      - threat: sqs-queue-flooding
+      - threat: dataflow-mitm
+        applies_to: flow
+      - threat: dataflow-replay-attack
+        applies_to: flow
+  - component: bedrock
+    threats:
+      - threat: bedrock-prompt-injection
+        applies_to: both
+      - threat: bedrock-jailbreak
+      - threat: bedrock-data-leakage
+        applies_to: both
+      - threat: bedrock-sensitive-data-in-prompt
+        applies_to: flow
+      - threat: bedrock-model-abuse
+      - threat: dataflow-eavesdropping
+        applies_to: flow
+      - threat: ai/llm-prompt-injection
+        applies_to: both
+      - threat: ai/llm-sensitive-info-disclosure
+        applies_to: both
+      - threat: ai/llm-system-prompt-leakage
+      - threat: ai/llm-insecure-output-handling
+        applies_to: flow
+      - threat: ai/llm-misinformation
+      - threat: ai/llm-unbounded-consumption
+      - threat: ai/llm-excessive-agency
+  - component: opensearch-serverless
+    threats:
+      - threat: rag-poisoning
+      - threat: rag-unauthorized-retrieval
+        applies_to: both
+      - threat: opensearch-data-exfiltration
+      - threat: dataflow-eavesdropping
+        applies_to: flow
+      - threat: dataflow-injection
+        applies_to: flow
+      - threat: ai/vecdb-poisoned-embeddings
+      - threat: ai/vecdb-unauthorized-retrieval
+        applies_to: both
+      - threat: ai/vecdb-embedding-inversion
+      - threat: ai/vecdb-cross-tenant-leakage
+        applies_to: both
+  - component: cognito
+    threats:
+      - threat: cognito-token-theft
+        applies_to: both
+      - threat: cognito-account-takeover
+      - threat: dataflow-mitm
+        applies_to: flow
+  - component: waf
+    threats:
+      - threat: waf-bypass
+  - component: cloudwatch
+    threats:
+      - threat: cloudwatch-log-injection
+        applies_to: both
+  - component: iam
+    threats:
+      - threat: iam-overprivileged-policy
+      - threat: iam-stale-credentials
+      - threat: iam-root-user-abuse
+      - threat: iam-missing-mfa
+      - threat: iam-weak-password-policy
+      - threat: iam-cross-account-escalation
+      - threat: iam-policy-drift
+  - component: kms
+    threats:
+      - threat: kms-unrestricted-decrypt
+      - threat: kms-key-deletion
+      - threat: kms-no-key-rotation
+      - threat: kms-public-key-policy
+      - threat: dataflow-eavesdropping
+        applies_to: flow
+  - component: vpc
+    threats:
+      - threat: vpc-unrestricted-ingress
+      - threat: vpc-missing-flow-logs
+      - threat: vpc-public-subnet-exposure
+      - threat: vpc-default-security-group
+      - threat: vpc-missing-network-segmentation
+      - threat: dataflow-eavesdropping
+        applies_to: flow
+      - threat: dataflow-mitm
+        applies_to: flow
+  - component: ec2
+    threats:
+      - threat: ec2-imdsv1-credential-theft
+      - threat: ec2-public-instance-exposure
+      - threat: ec2-unencrypted-ebs
+      - threat: ec2-overprivileged-instance-profile
+      - threat: ec2-unpatched-instances
+      - threat: ec2-unrestricted-outbound
+      - threat: dataflow-eavesdropping
+        applies_to: flow
+      - threat: dataflow-injection
+        applies_to: flow
+  - component: elb
+    threats:
+      - threat: elb-unencrypted-listener
+        applies_to: both
+      - threat: elb-missing-waf
+      - threat: elb-missing-access-logs
+      - threat: elb-weak-tls-policy
+        applies_to: both
+      - threat: elb-http-desync
+      - threat: dataflow-mitm
+        applies_to: flow
+      - threat: dataflow-eavesdropping
+        applies_to: flow
+  - component: rds
+    threats:
+      - threat: rds-public-exposure
+      - threat: rds-snapshot-leak
+      - threat: rds-unencrypted-storage
+      - threat: rds-unencrypted-transit
+        applies_to: flow
+      - threat: rds-credential-abuse
+      - threat: rds-missing-audit-logging
+      - threat: rds-deletion-data-loss
+      - threat: dataflow-eavesdropping
+        applies_to: flow
+      - threat: dataflow-mitm
+        applies_to: flow
+  - component: cloudtrail
+    threats:
+      - threat: cloudtrail-disabled
+      - threat: cloudtrail-log-tampering
+      - threat: cloudtrail-blind-spots
+      - threat: cloudtrail-no-alerting
+  - component: ecs
+    threats:
+      - threat: ecs-privileged-container
+      - threat: ecs-host-namespace-sharing
+      - threat: ecs-secrets-in-env
+      - threat: ecs-public-task-ip
+      - threat: ecs-missing-logging
+      - threat: ecs-readonly-root-disabled
+      - threat: dataflow-eavesdropping
+        applies_to: flow
+      - threat: dataflow-injection
+        applies_to: flow
+  - component: eks
+    threats:
+      - threat: eks-public-endpoint
+      - threat: eks-unsupported-version
+      - threat: eks-unencrypted-secrets
+      - threat: eks-missing-audit-logging
+      - threat: eks-overpermissive-rbac
+      - threat: dataflow-eavesdropping
+        applies_to: flow
+      - threat: dataflow-mitm
+        applies_to: flow
+  - component: ecr
+    threats:
+      - threat: ecr-mutable-tags
+      - threat: ecr-no-image-scanning
+      - threat: ecr-no-lifecycle-policy
+      - threat: ecr-unrestricted-access
+      - threat: dataflow-eavesdropping
+        applies_to: flow
+  - component: secrets-manager
+    threats:
+      - threat: secrets-manager-unrotated-secrets
+      - threat: secrets-manager-cross-account-access
+      - threat: secrets-manager-no-cmk-encryption
+      - threat: secrets-manager-missing-resource-policy
+      - threat: secrets-manager-deletion-without-recovery
+      - threat: dataflow-eavesdropping
+        applies_to: flow
+  - component: cloudfront
+    threats:
+      - threat: cloudfront-http-only-origin
+        applies_to: both
+      - threat: cloudfront-missing-waf
+      - threat: cloudfront-default-certificate
+      - threat: cloudfront-missing-access-logs
+      - threat: cloudfront-outdated-tls
+        applies_to: flow
+      - threat: cloudfront-missing-oac
+      - threat: dataflow-mitm
+        applies_to: flow
+      - threat: dataflow-eavesdropping
+        applies_to: flow
+  - component: route53
+    threats:
+      - threat: route53-no-dnssec
+        applies_to: both
+      - threat: route53-no-query-logging
+      - threat: route53-missing-transfer-lock
+      - threat: route53-hosted-zone-info-exposure
+  - component: sns
+    threats:
+      - threat: sns-topic-policy-exposure
+      - threat: sns-unencrypted-messages
+      - threat: sns-http-subscription
+        applies_to: flow
+      - threat: sns-cross-account-access
+  - component: eventbridge
+    threats:
+      - threat: eventbridge-overpermissive-rules
+      - threat: eventbridge-cross-account-bus
+      - threat: eventbridge-missing-dlq
+      - threat: eventbridge-unencrypted-bus
+  - component: step-functions
+    threats:
+      - threat: stepfunctions-overprivileged-role
+      - threat: stepfunctions-missing-logging
+      - threat: stepfunctions-state-data-exposure
+  - component: appsync
+    threats:
+      - threat: appsync-no-authorization
+      - threat: appsync-introspection-leak
+      - threat: appsync-missing-logging
+      - threat: appsync-missing-waf
+  - component: acm
+    threats:
+      - threat: acm-certificate-expiration
+      - threat: acm-wildcard-overuse
+        applies_to: both
+      - threat: acm-no-certificate-transparency
+  - component: ebs
+    threats:
+      - threat: ebs-public-snapshot
+      - threat: ebs-unencrypted-volume
+      - threat: ebs-snapshot-cross-account
+      - threat: ebs-no-default-encryption
+      - threat: ebs-direct-api-access
+  - component: cloudformation
+    threats:
+      - threat: cloudformation-malicious-template
+      - threat: cloudformation-overprivileged-stack-role
+      - threat: cloudformation-stack-drift
+      - threat: cloudformation-exported-secrets
+  - component: codepipeline
+    threats:
+      - threat: codepipeline-pipeline-poisoning
+      - threat: codepipeline-build-secret-leakage
+      - threat: codepipeline-artifact-tampering
+        applies_to: flow
+      - threat: codepipeline-overprivileged-build-role
+  - component: elastic-beanstalk
+    threats:
+      - threat: beanstalk-public-exposure
+      - threat: beanstalk-outdated-platform
+      - threat: beanstalk-permissive-instance-profile
+  - component: ssm
+    threats:
+      - threat: ssm-unencrypted-parameters
+      - threat: ssm-unrestricted-session-access
+      - threat: ssm-run-command-abuse
+      - threat: ssm-overprivileged-agent
+  - component: guardduty
+    threats:
+      - threat: guardduty-disabled
+      - threat: guardduty-findings-ignored
+      - threat: guardduty-incomplete-protection
+  - component: config
+    threats:
+      - threat: config-not-enabled
+      - threat: config-incomplete-rules
+      - threat: config-no-remediation
+  - component: elasticache
+    threats:
+      - threat: elasticache-no-auth
+      - threat: elasticache-unencrypted-transit
+        applies_to: flow
+      - threat: elasticache-unencrypted-at-rest
+      - threat: elasticache-public-exposure
+      - threat: elasticache-snapshot-leak
+  - component: redshift
+    threats:
+      - threat: redshift-public-cluster
+      - threat: redshift-unencrypted-storage
+      - threat: redshift-missing-audit-logging
+      - threat: redshift-spectrum-s3-exposure
+        applies_to: flow
+      - threat: redshift-snapshot-exposure
+  - component: security-hub
+    threats:
+      - threat: security-hub-disabled
+      - threat: security-hub-no-auto-enable
+      - threat: security-hub-unactioned-findings
+  - component: sagemaker
+    threats:
+      - threat: sagemaker-public-notebook
+      - threat: sagemaker-no-vpc-isolation
+      - threat: sagemaker-root-access
+      - threat: sagemaker-training-data-poisoning
+        applies_to: flow
+      - threat: sagemaker-model-endpoint-abuse
+      - threat: ai/training-data-poisoning
+        applies_to: flow
+      - threat: ai/training-supply-chain
+      - threat: ai/training-data-leakage
+        applies_to: both
+  - component: bedrock-agents
+    threats:
+      - threat: bedrock-agent-tool-invocation
+        applies_to: both
+      - threat: bedrock-agent-overpermissive-actions
+      - threat: bedrock-agent-role-escalation
+      - threat: bedrock-agent-no-guardrails
+      - threat: ai/agent-goal-hijack
+        applies_to: both
+      - threat: ai/agent-privilege-escalation
+      - threat: ai/agent-rogue-behavior
+      - threat: ai/agent-excessive-autonomy
+  - component: bedrock-knowledge-bases
+    threats:
+      - threat: bedrock-kb-data-poisoning
+        applies_to: flow
+      - threat: bedrock-kb-overpermissive-sync
+      - threat: bedrock-kb-cross-context-leakage
+        applies_to: both
+      - threat: bedrock-kb-credential-harvesting
+        applies_to: both
+      - threat: ai/docstore-knowledge-poisoning
+        applies_to: flow
+      - threat: ai/docstore-unauthorized-access
+        applies_to: both
+      - threat: ai/docstore-sensitive-data-exposure
+        applies_to: both

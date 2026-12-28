@@ -25,7 +25,8 @@ accept on your first pull request.
 - **Checkable mappings.** A reviewer must be able to check a mapping (threat to
   CWE, countermeasure to ASVS) against the cited source.
 - **Full mappings only.** Link a control to a requirement only when it fully
-  meets it. `sufficiency` is no longer read.
+  meets it.
+- **Only known fields.** The app refuses a field it does not know.
 - **No `version` in `pack.yaml`.** The release tool sets it from the release in
   which the pack last changed.
 - **One pack per PR** where possible. It keeps reviews short.
@@ -42,8 +43,9 @@ The `Validate` workflow runs on every pull request:
    - `tools/check_pack_files.py`: only `.yaml`, `.yml`, `.svg` and `.md`
      files, no symlinks, YAML that parses, no script or external links in SVG,
      files up to 2 MB and packs up to 20 MB, packs at
-     `packs/<category>/<slug>/`, the slug equal to the folder name, unique slugs,
-     no `pack.version`, and framework `kind` values from the known list.
+     `packs/<folder>/<slug>/` in the folder for their type, the slug equal to the
+     folder name, unique slugs, `links_to` naming exactly the packs the join files
+     point at, no `pack.version`, and framework `kind` values from the known list.
 2. **`validate`** (required): builds the packs as a release would, imports every
    one, in dependency order, into a pinned version of the Precogly app and runs
    its validator. Errors and warnings both fail.
@@ -57,23 +59,26 @@ uv run tools/check_pack_files.py
 uvx --with 'pyyaml>=6,<7' --from 'pytest>=8,<9' pytest tools/tests
 ```
 
+`check_pack_files.py` reads the files git tracks, so `git add` new or moved files
+first.
+
 To run the app's validator, clone `precogly/precogly` next to this repo. The app
 needs `pack.version`, so it checks built packs, not the source files. In this repo:
 
 ```
 uv run tools/build_release.py --tag v0000.00.00.0 --packs-dir packs --output-dir dist
 for archive in dist/*.tar.gz; do
-  category=$(basename "$archive"); category=${category%%__*}
-  mkdir -p "dist/built/packs/$category"
-  tar -xzf "$archive" -C "dist/built/packs/$category"
+  folder=$(basename "$archive"); folder=${folder%%__*}
+  mkdir -p "dist/built/packs/$folder"
+  tar -xzf "$archive" -C "dist/built/packs/$folder"
 done
 ```
 
 Then in the app clone:
 
 ```
-docker compose up -d db
-docker compose run --rm \
+docker compose -f docker-compose.dev.yml up -d db
+docker compose -f docker-compose.dev.yml run --rm \
   -e LIBRARIES_PATH=/packs-under-test \
   -v "$PWD/../library-packs/dist/built:/packs-under-test:ro" \
   backend python -m pytest apps/packs/test_shipped_packs_validate.py

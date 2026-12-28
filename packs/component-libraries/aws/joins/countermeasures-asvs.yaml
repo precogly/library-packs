@@ -1,0 +1,303 @@
+framework: asvs-4-l1
+
+mappings:
+  # ---- S3 ----
+  - countermeasure: s3-block-public-access
+    requirements: ["V4.1.1", "V8.3.4"]
+
+  - countermeasure: s3-bucket-policy
+    requirements: ["V4.1.3", "V8.3.4"]
+
+  # ---- Lambda ----
+  - countermeasure: lambda-input-validation
+    requirements: ["V5.1.3", "V5.1.4", "V5.5.3", "V13.2.2"]
+
+  - countermeasure: lambda-least-privilege
+    requirements: ["V4.1.3"]
+
+  - countermeasure: lambda-reserved-concurrency
+    requirements: ["V11.1.4"]
+
+  # ---- API Gateway ----
+  - countermeasure: apigw-cognito-auth
+    requirements: ["V4.1.1"]
+
+  - countermeasure: apigw-api-key
+    requirements: ["V4.1.1"]
+
+  - countermeasure: apigw-waf
+    requirements: ["V11.1.4"]
+
+  - countermeasure: apigw-throttling
+    requirements: ["V11.1.4"]
+
+  - countermeasure: apigw-request-validation
+    requirements: ["V5.1.3", "V5.1.4", "V13.2.2"]
+
+  # ---- DynamoDB ----
+  - countermeasure: dynamodb-fine-grained-access
+    requirements: ["V4.1.1", "V4.1.3"]
+
+  # ---- SQS ----
+  - countermeasure: sqs-queue-policy
+    requirements: ["V4.1.3"]
+
+  - countermeasure: sqs-dlq
+    requirements: ["V11.1.4"]
+
+  - countermeasure: sqs-message-validation
+    requirements: ["V5.1.3", "V5.5.3"]
+
+  # ---- Data Flow ----
+  - countermeasure: tls-encryption
+    requirements: ["V9.1.1"]
+
+  - countermeasure: mutual-tls
+    requirements: ["V9.1.1"]
+
+  # ---- Bedrock / LLM ----
+  - countermeasure: bedrock-input-validation
+    requirements: ["V5.1.3", "V5.1.4", "V5.5.3"]
+
+  - countermeasure: bedrock-output-filtering
+    requirements: ["V5.5.3"]
+
+  - countermeasure: bedrock-data-masking
+    requirements: ["V8.3.4"]
+
+  # ---- RAG / OpenSearch ----
+  - countermeasure: rag-access-control
+    requirements: ["V4.1.1", "V4.1.3"]
+
+  - countermeasure: opensearch-access-policy
+    requirements: ["V4.1.3"]
+
+  # ---- Cognito ----
+  - countermeasure: cognito-mfa
+    requirements: ["V4.1.1"]
+
+  - countermeasure: cognito-advanced-security
+    requirements: ["V4.1.1", "V11.1.4"]
+
+  # ---- WAF ----
+  - countermeasure: waf-managed-rules
+    requirements: ["V11.1.4"]
+
+  # ---- IAM ----
+  - countermeasure: iam-least-privilege
+    requirements: ["V4.1.3"]
+
+  - countermeasure: iam-mfa-enforcement
+    requirements: ["V2.8.1", "V4.3.1"]
+
+  - countermeasure: iam-password-policy
+    requirements: ["V2.1.1", "V2.1.7", "V2.1.9"]
+
+  - countermeasure: iam-root-protection
+    requirements: ["V2.5.4", "V4.3.1"]
+
+  - countermeasure: iam-access-analyzer
+    requirements: ["V4.1.3"]
+
+  - countermeasure: iam-permission-boundaries
+    requirements: ["V4.1.3"]
+
+  # ---- KMS ----
+  - countermeasure: kms-restrictive-key-policy
+    requirements: ["V4.1.3"]
+
+  # ---- VPC ----
+  - countermeasure: vpc-restrictive-security-groups
+    requirements: ["V4.1.1"]
+
+  # ---- EC2 ----
+  - countermeasure: ec2-imdsv2-enforcement
+    requirements: ["V4.1.1"]
+
+  - countermeasure: ec2-least-privilege-profile
+    requirements: ["V4.1.3"]
+
+  - countermeasure: ec2-patch-management
+    requirements: ["V14.2.1"]
+
+  # ---- ELB ----
+  - countermeasure: elb-https-listeners
+    requirements: ["V9.1.1"]
+
+  - countermeasure: elb-waf-association
+    requirements: ["V11.1.4"]
+
+  - countermeasure: elb-modern-tls-policy
+    requirements: ["V9.1.1"]
+
+  # ---- RDS ----
+  - countermeasure: rds-no-public-access
+    requirements: ["V4.1.3"]
+
+  - countermeasure: rds-snapshot-private
+    requirements: ["V4.1.3", "V8.3.4"]
+
+  - countermeasure: rds-encryption-in-transit
+    requirements: ["V9.1.1"]
+
+  - countermeasure: rds-iam-authentication
+    requirements: ["V4.1.1"]
+
+  - countermeasure: rds-multi-az
+    requirements: ["V11.1.4"]
+
+  # ---- CloudTrail ----
+  - countermeasure: cloudtrail-log-bucket-security
+    requirements: ["V4.1.3", "V8.3.4"]
+
+  # ==========================================================================
+  # Batch 2: Containers, Secrets, Edge, DNS
+  # ==========================================================================
+  # ---- EKS ----
+  - countermeasure: eks-version-management
+    requirements: ["V14.2.1"]
+
+  - countermeasure: eks-rbac-least-privilege
+    requirements: ["V4.1.3"]
+
+  # ---- ECR ----
+  - countermeasure: ecr-image-scanning
+    requirements: ["V14.2.1"]
+
+  - countermeasure: ecr-restrictive-policy
+    requirements: ["V4.1.3"]
+
+  # ---- Secrets Manager ----
+  - countermeasure: secrets-manager-resource-policy
+    requirements: ["V4.1.3"]
+
+  # ---- CloudFront ----
+  - countermeasure: cloudfront-https-only
+    requirements: ["V9.1.1"]
+
+  - countermeasure: cloudfront-waf-integration
+    requirements: ["V5.1.3", "V5.5.3"]
+
+  - countermeasure: cloudfront-modern-tls
+    requirements: ["V9.1.1"]
+
+  - countermeasure: cloudfront-origin-access-control
+    requirements: ["V4.1.1"]
+
+  # ---- Route 53 ----
+  - countermeasure: route53-health-checks
+    requirements: ["V11.1.4"]
+
+  # ==========================================================================
+  # Batch 3: DevOps, Detection, Data, AI Expansion
+  # ==========================================================================
+  # SNS
+  - countermeasure: sns-topic-policy
+    requirements: ["V4.1.1", "V4.1.3"]
+
+  - countermeasure: sns-https-subscription
+    requirements: ["V9.1.1"]
+
+  - countermeasure: sns-access-logging
+    requirements: ["V7.1.1"]
+
+  # EventBridge
+  - countermeasure: eventbridge-restrictive-rules
+    requirements: ["V4.1.1"]
+
+  - countermeasure: eventbridge-bus-policy
+    requirements: ["V4.1.3"]
+
+  # Step Functions
+  - countermeasure: stepfunctions-least-privilege-role
+    requirements: ["V4.1.1"]
+
+  - countermeasure: stepfunctions-execution-logging
+    requirements: ["V7.1.1", "V7.1.2"]
+
+  - countermeasure: stepfunctions-input-sanitization
+    requirements: ["V8.3.4"]
+
+  # AppSync
+  - countermeasure: appsync-authorization
+    requirements: ["V4.1.1"]
+
+  - countermeasure: appsync-introspection-disabled
+    requirements: ["V14.5.2"]
+
+  - countermeasure: appsync-logging
+    requirements: ["V7.1.1", "V7.1.2"]
+
+  - countermeasure: appsync-waf
+    requirements: ["V13.1.1"]
+
+  # ACM
+  - countermeasure: acm-auto-renewal
+    requirements: ["V9.1.1"]
+
+  # EBS
+  - countermeasure: ebs-snapshot-private
+    requirements: ["V8.3.4"]
+
+  - countermeasure: ebs-snapshot-access-control
+    requirements: ["V4.1.3"]
+
+  - countermeasure: ebs-direct-api-restriction
+    requirements: ["V4.1.1"]
+
+  # CloudFormation
+  - countermeasure: cloudformation-least-privilege-role
+    requirements: ["V4.1.1"]
+
+  # CodePipeline/CodeBuild
+  - countermeasure: codepipeline-source-integrity
+    requirements: ["V14.2.1"]
+
+  - countermeasure: codebuild-least-privilege-role
+    requirements: ["V4.1.1"]
+
+  # Elastic Beanstalk
+  - countermeasure: beanstalk-least-privilege-profile
+    requirements: ["V4.1.1"]
+
+  - countermeasure: beanstalk-managed-updates
+    requirements: ["V14.2.1"]
+
+  # SSM
+  - countermeasure: ssm-session-manager-controls
+    requirements: ["V4.1.1", "V4.1.3"]
+
+  - countermeasure: ssm-run-command-restrictions
+    requirements: ["V4.1.1"]
+
+  # ElastiCache
+  - countermeasure: elasticache-encryption-in-transit
+    requirements: ["V9.1.1"]
+
+  - countermeasure: elasticache-encryption-at-rest
+    requirements: ["V6.2.1"]
+
+  # Redshift
+  - countermeasure: redshift-encryption-at-rest
+    requirements: ["V6.2.1"]
+
+  - countermeasure: redshift-audit-logging
+    requirements: ["V7.1.1"]
+
+  # Security Hub
+  - countermeasure: security-hub-enabled
+    requirements: ["V7.1.1"]
+
+  - countermeasure: security-hub-automated-response
+    requirements: ["V7.1.1"]
+
+  # SageMaker
+  - countermeasure: sagemaker-training-data-protection
+    requirements: ["V8.3.1"]
+
+  # Bedrock Knowledge Bases
+  - countermeasure: bedrock-kb-data-source-validation
+    requirements: ["V14.2.1"]
+
+  - countermeasure: bedrock-kb-sensitive-data-exclusion
+    requirements: ["V8.3.1"]
