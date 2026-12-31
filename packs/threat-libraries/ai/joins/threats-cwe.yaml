@@ -82,6 +82,18 @@ mappings:
     entries: [CWE-653, CWE-200]
   - threat: mcp-insufficient-auth
     entries: [CWE-306, CWE-862]
+  - threat: mcp-confused-deputy
+    entries: [CWE-441, CWE-352]
+  - threat: mcp-token-passthrough
+    entries: [CWE-441, CWE-287]
+  - threat: mcp-oauth-metadata-ssrf
+    entries: [CWE-918]
+  - threat: mcp-state-handle-hijack
+    entries: [CWE-639, CWE-862]
+  - threat: mcp-dns-rebinding
+    entries: [CWE-290, CWE-306]
+  - threat: mcp-missing-audit-trail
+    entries: [CWE-778]
 
   # Guardrail threats
   - threat: guardrail-bypass

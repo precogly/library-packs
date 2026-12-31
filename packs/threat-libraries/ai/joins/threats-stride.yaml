@@ -82,6 +82,18 @@ mappings:
     entries: [information-disclosure]
   - threat: mcp-insufficient-auth
     entries: [spoofing, elevation-of-privilege]
+  - threat: mcp-confused-deputy
+    entries: [spoofing, elevation-of-privilege]
+  - threat: mcp-token-passthrough
+    entries: [spoofing, elevation-of-privilege]
+  - threat: mcp-oauth-metadata-ssrf
+    entries: [information-disclosure, tampering]
+  - threat: mcp-state-handle-hijack
+    entries: [information-disclosure, elevation-of-privilege]
+  - threat: mcp-dns-rebinding
+    entries: [spoofing, elevation-of-privilege]
+  - threat: mcp-missing-audit-trail
+    entries: [repudiation]
 
   # Guardrail threats
   - threat: guardrail-bypass

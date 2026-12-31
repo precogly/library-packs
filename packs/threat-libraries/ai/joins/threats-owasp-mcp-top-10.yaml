@@ -19,3 +19,5 @@ mappings:
     entries: ["MCP07:2025"]
   - threat: tool-injection
     entries: ["MCP05:2025"]
+  - threat: mcp-missing-audit-trail
+    entries: ["MCP08:2025"]

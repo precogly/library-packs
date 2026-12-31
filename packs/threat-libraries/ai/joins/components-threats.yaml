@@ -86,6 +86,20 @@ mappings:
         applies_to: flow
       - threat: mcp-insufficient-auth
         applies_to: component
+      - threat: tool-injection
+        applies_to: component
+      - threat: mcp-confused-deputy
+        applies_to: component
+      - threat: mcp-token-passthrough
+        applies_to: component
+      - threat: mcp-oauth-metadata-ssrf
+        applies_to: component
+      - threat: mcp-state-handle-hijack
+        applies_to: component
+      - threat: mcp-dns-rebinding
+        applies_to: component
+      - threat: mcp-missing-audit-trail
+        applies_to: component
 
   - component: guardrail
     threats:

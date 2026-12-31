@@ -264,6 +264,64 @@ threats:
       MCP servers fail to verify client identity, enforce per-tool authorization,
       or validate request scopes, allowing unauthorized agents or users to invoke
       sensitive tools.
+  - id: mcp-confused-deputy
+    name: MCP Confused Deputy Authorization Bypass
+    description: |
+      An MCP proxy server that uses one static client ID with a third-party
+      authorization server, while letting MCP clients register their own, can
+      be used to obtain an authorization code without the user's consent. After
+      a legitimate first consent the third-party server sets a consent cookie,
+      so a crafted authorization request carrying an attacker-registered
+      redirect URI skips the consent screen and delivers the code to the
+      attacker.
+
+  - id: mcp-token-passthrough
+    name: MCP Token Passthrough
+    description: |
+      An MCP server accepts access tokens that were issued for another service,
+      without checking that the audience is the server itself, and forwards
+      them unchanged to a downstream API. The downstream API trusts the token
+      as though the MCP server had validated it, which defeats its rate
+      limiting, request validation and audit trail, and lets a stolen token be
+      replayed through the server.
+
+  - id: mcp-oauth-metadata-ssrf
+    name: MCP OAuth Metadata Server-Side Request Forgery
+    description: |
+      A malicious MCP server points the OAuth discovery URLs it controls at
+      internal destinations: the resource_metadata URL in the
+      WWW-Authenticate header, the authorization_servers URLs, or the token and
+      authorization endpoints in server metadata. The MCP client fetches them
+      during discovery, which exposes cloud credentials through the metadata
+      endpoint, maps internal services through error messages, or triggers
+      state changes on internal systems.
+
+  - id: mcp-state-handle-hijack
+    name: MCP State Handle Hijacking
+    description: |
+      MCP has no protocol-level session, so a server that needs state across
+      requests mints a handle and receives it back as an ordinary tool
+      argument. An attacker who obtains or guesses another user's handle passes
+      it to the server's tools. If the server does not bind the handle to the
+      caller, it operates on the other user's state.
+
+  - id: mcp-dns-rebinding
+    name: MCP Server DNS Rebinding
+    description: |
+      A local MCP server that listens over HTTP without authentication can be
+      reached from a web page on the same machine. The attacker's domain
+      resolves to a public address first and to a loopback address afterwards,
+      so the browser treats the request as same-origin and the page drives the
+      server's tools with the privileges of the local client.
+
+  - id: mcp-missing-audit-trail
+    name: MCP Server Without Audit Trail
+    description: |
+      An MCP server keeps no per-request audit trail: which client called which
+      tool, with what arguments, on whose behalf, and what the tool returned.
+      Without it, tool invocations and data access cannot be reconstructed or
+      attributed to a client or a user after an incident.
+
 
   # ============================================================================
   # Guardrail Threats

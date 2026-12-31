@@ -311,6 +311,59 @@ countermeasures:
     control_functions: [preventive]
     cost: medium
 
+  - id: mcp-per-client-consent
+    name: MCP Per-Client Consent Registry
+    description: |
+      Record which MCP client IDs each user has approved, and check that
+      registry before the third-party authorization flow starts, so a consent
+      cookie from an earlier session cannot be reused by a newly registered
+      client. Show the client name, the requested scopes and the registered
+      redirect URI on the consent screen, and match the redirect URI exactly.
+    control_functions: [preventive]
+    cost: medium
+
+  - id: mcp-token-audience-validation
+    name: MCP Token Audience Validation
+    description: |
+      Check that every access token an MCP server accepts was issued for that
+      server, using the audience claim, and never forward a client's token to a
+      downstream API unchanged. Use a token the server obtained for the
+      downstream service, so the downstream API can still attribute and limit
+      the call.
+    control_functions: [preventive]
+    cost: medium
+
+  - id: mcp-oauth-discovery-egress-controls
+    name: MCP OAuth Discovery Egress Controls
+    description: |
+      Restrict where OAuth discovery may fetch: require HTTPS, refuse private,
+      loopback and link-local address ranges including the cloud metadata
+      endpoint, validate every redirect hop, and route server-side discovery
+      through an egress proxy that blocks internal destinations. Resolve DNS
+      once and pin the result between the check and the request.
+    control_functions: [preventive]
+    cost: medium
+
+  - id: mcp-state-handle-binding
+    name: MCP State Handle Binding
+    description: |
+      Treat a state handle as an identifier, never as authentication. Generate
+      handles from a secure random source, store them server-side keyed by the
+      authenticated user taken from the verified token, expire them, and reject
+      a handle presented by any other principal.
+    control_functions: [preventive]
+    cost: low
+
+  - id: mcp-local-server-access-control
+    name: MCP Local Server Access Control
+    description: |
+      Keep a local MCP server reachable only by its own client: prefer the
+      stdio transport, and when it listens over HTTP require an authorization
+      token or a Unix domain socket with restricted access, so other processes
+      and web pages on the machine cannot drive its tools.
+    control_functions: [preventive]
+    cost: medium
+
   # ============================================================================
   # Guardrail Countermeasures
   # ============================================================================

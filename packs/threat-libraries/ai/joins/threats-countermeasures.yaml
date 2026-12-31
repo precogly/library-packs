@@ -156,6 +156,28 @@ mappings:
   - threat: mcp-insufficient-auth
     countermeasures:
       - mcp-auth-enforcement
+  - threat: mcp-confused-deputy
+    countermeasures:
+      - mcp-per-client-consent
+      - mcp-audit-logging
+  - threat: mcp-token-passthrough
+    countermeasures:
+      - mcp-token-audience-validation
+      - mcp-scope-enforcement
+  - threat: mcp-oauth-metadata-ssrf
+    countermeasures:
+      - mcp-oauth-discovery-egress-controls
+  - threat: mcp-state-handle-hijack
+    countermeasures:
+      - mcp-state-handle-binding
+      - mcp-auth-enforcement
+  - threat: mcp-dns-rebinding
+    countermeasures:
+      - mcp-local-server-access-control
+      - mcp-auth-enforcement
+  - threat: mcp-missing-audit-trail
+    countermeasures:
+      - mcp-audit-logging
       - mcp-audit-logging
 
   # Guardrail threats
